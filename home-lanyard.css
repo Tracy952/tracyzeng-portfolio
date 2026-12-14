@@ -1,0 +1,27 @@
+.home-hero-visual{width:min(100%,430px)}
+.home-lanyard{position:relative;height:610px;isolation:isolate;perspective:1000px}
+.home-lanyard-drop{position:absolute;top:-66px;left:50%;width:min(100%,350px);transform:translateX(-50%)}
+.home-lanyard-swing{transform-origin:50% 0;transform:rotate(var(--lanyard-angle,0deg));transition:transform .55s cubic-bezier(.18,.75,.25,1)}
+.home-lanyard-strap{position:relative;width:25px;height:150px;margin:auto;border-radius:0 0 5px 5px;background:repeating-linear-gradient(90deg,#1677d9 0 5px,#378fe5 5px 8px,#1170d5 8px 16px,#4ca2eb 16px 19px,#1677d9 19px 25px);box-shadow:inset 2px 0 #ffffff33,inset -2px 0 #082f6450,2px 5px 10px #0c3f7720}
+.home-lanyard-strap:after{content:"TRACY ZENG  •  DESIGN";position:absolute;left:50%;top:64px;transform:translateX(-50%) rotate(90deg);white-space:nowrap;color:#fff;font-size:9px;font-weight:700;letter-spacing:.16em}
+.home-lanyard-clip{position:relative;width:47px;height:27px;margin:-2px auto 0;border-radius:8px;background:linear-gradient(90deg,#aeb8c4,#f3f6f8 42%,#aeb8c4);border:1px solid #87929f;box-shadow:0 4px 8px #1a27301f;z-index:2}
+.home-lanyard-clip:before{content:"";position:absolute;width:19px;height:9px;left:50%;top:-8px;transform:translateX(-50%);border:4px solid #9aa5b1;border-bottom:0;border-radius:8px 8px 0 0}
+.home-lanyard-clip:after{content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:22px;height:11px;background:#a4afbb;border-radius:0 0 6px 6px}
+.home-badge{position:relative;margin-top:4px;padding:12px;background:#fff;border:1px solid #e7e7eb;border-radius:20px;box-shadow:0 26px 58px #0b2b5326,0 5px 15px #0b2b5310;transform:translateZ(0)}
+.home-badge:before{content:"";position:absolute;left:50%;top:10px;transform:translateX(-50%);width:49px;height:8px;background:#e8ebef;border:1px solid #d5d9df;border-radius:999px}
+.home-badge-top{display:flex;justify-content:space-between;align-items:center;min-height:38px;padding:8px 8px 6px;color:#7a8490;font-size:10px;font-weight:700;letter-spacing:.18em}
+.home-badge-star{font-size:21px;line-height:1;color:#1677d9}
+.home-badge-photo{height:315px;overflow:hidden;border-radius:12px;background:#e8edf2}
+.home-hero-visual .home-badge-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 57%;filter:none}
+.home-badge-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:17px 7px 6px}
+.home-badge-bottom div{display:flex;flex-direction:column;gap:3px}
+.home-badge-bottom strong{font-size:23px;line-height:1.1;letter-spacing:-.04em}
+.home-badge-bottom span{color:#717781;font-size:11px;letter-spacing:.02em}
+.home-badge-mark{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#e8f3ff;color:#0877e4!important;font-size:22px!important;line-height:1}
+.home-lanyard.is-entering .home-lanyard-drop{animation:home-badge-drop 1.25s cubic-bezier(.18,.74,.28,1) both}
+.home-lanyard.is-entering .home-lanyard-swing{animation:home-badge-swing 1.75s ease-out both}
+@keyframes home-badge-drop{0%{transform:translate(-50%,-620px)}55%{transform:translate(-50%,23px)}72%{transform:translate(-50%,-12px)}88%{transform:translate(-50%,5px)}100%{transform:translate(-50%,0)}}
+@keyframes home-badge-swing{0%{transform:rotate(-10deg)}40%{transform:rotate(7deg)}63%{transform:rotate(-3deg)}82%{transform:rotate(1.5deg)}100%{transform:rotate(0)}}
+@media(max-width:800px){.home-hero-visual{width:min(76%,400px)}.home-lanyard{height:590px}}
+@media(max-width:520px){.home-hero{gap:0;padding-top:46px}.home-hero-visual{width:min(90%,360px)}.home-lanyard{height:495px}.home-lanyard-drop{top:0;width:min(100%,310px)}.home-lanyard-strap{height:45px}.home-badge-photo{height:260px}.home-badge-bottom strong{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.home-lanyard.is-entering .home-lanyard-drop,.home-lanyard.is-entering .home-lanyard-swing{animation:none}.home-lanyard-swing{transition:none}}
