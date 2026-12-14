@@ -23,6 +23,7 @@
   }
 
   let navigationId = 0;
+  let renderedFile = currentFile();
 
   async function show(file, { push = true, hash = '' } = {}) {
     const id = ++navigationId;
@@ -53,6 +54,7 @@
     pageScripts.forEach(script => script.remove());
     document.body.replaceChildren(...next.body.childNodes);
     document.title = next.title;
+    renderedFile = file;
     if (push) history.pushState({ portfolioPage: file }, '', pathFor(file) + hash);
     window.scrollTo(0, 0);
 
@@ -77,17 +79,37 @@
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute('download')) return;
+    const rawHref = link.getAttribute('href');
+    if (rawHref.startsWith('#')) {
+      const target = document.getElementById(decodeURIComponent(rawHref.slice(1)));
+      if (!target) return;
+      event.preventDefault();
+      history.pushState({ portfolioPage: renderedFile }, '', location.pathname + rawHref);
+      target.scrollIntoView();
+      return;
+    }
     const url = new URL(link.href);
     if (url.origin !== location.origin) return;
     const relative = url.pathname.slice(siteBase.pathname.length);
     const file = routes.has(relative) ? relative : files.get(relative);
-    if (!file || (file === currentFile() && url.hash)) return;
+    if (!file) return;
+    if (file === renderedFile && url.hash) {
+      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!target) return;
+      event.preventDefault();
+      history.pushState({ portfolioPage: file }, '', location.pathname + url.hash);
+      target.scrollIntoView();
+      return;
+    }
     event.preventDefault();
     show(file, { hash: url.hash }).catch(() => { location.href = link.href; });
   });
 
   window.addEventListener('popstate', () => {
     const file = fileForPath();
-    if (file) show(file, { push: false, hash: location.hash }).catch(() => location.reload());
+    if (file === renderedFile) {
+      if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+      else window.scrollTo(0, 0);
+    } else if (file) show(file, { push: false, hash: location.hash }).catch(() => location.reload());
   });
 })();
