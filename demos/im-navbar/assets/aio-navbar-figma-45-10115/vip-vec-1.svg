@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="10.6285" height="10.3785" viewBox="0 0 10.6285 10.3785" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Vector" filter="url(#filter0_i_0_232)">
+<path d="M10.6152 4.75635C10.3738 2.60732 9.33535 1.08608 7.6103 0.363063C5.56743 -0.493393 3.26979 0.196261 1.65635 2.10631C0.0429153 4.01696 0.0429153 7.24383 0.0429153 7.24383C-0.0201665 9.20361 -0.00318295 9.47596 0.0271448 10.3221L0.599127 10.3785L10.2343 5.03658L10.6285 4.9832C10.62 4.83823 10.6152 4.75574 10.6152 4.75574V4.75635Z" fill="url(#paint0_linear_0_232)"/>
+</g>
+<defs>
+<filter id="filter0_i_0_232" x="-0.771429" y="0" width="11.4" height="10.5714" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="-0.771429" dy="0.192857"/>
+<feGaussianBlur stdDeviation="0.514286"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.955596 0 0 0 0 0.909122 0 0 0 0 0.828851 0 0 0 0.6 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_232"/>
+</filter>
+<linearGradient id="paint0_linear_0_232" x1="-0.000150165" y1="5.18943" x2="10.6285" y2="5.18943" gradientUnits="userSpaceOnUse">
+<stop stop-color="#575757"/>
+<stop offset="1"/>
+</linearGradient>
+</defs>
+</svg>

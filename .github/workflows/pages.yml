@@ -3,8 +3,18 @@ on:
   push:
     branches: [main]
     paths:
-      - tracyzeng-site.zip
-      - tracyzeng-update.zip
+      - '**/*.html'
+      - '**/*.css'
+      - '**/*.js'
+      - '**/*.json'
+      - '**/*.svg'
+      - '**/*.png'
+      - '**/*.jpg'
+      - '**/*.jpeg'
+      - '**/*.webp'
+      - '**/*.gif'
+      - CNAME
+      - .nojekyll
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -25,14 +35,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Extract current website
+      - name: Prepare website
         run: |
+          test -f index.html
+          test -f CNAME
           mkdir public
-          unzip -q tracyzeng-site.zip -d public
-          unzip -q -o tracyzeng-update.zip -d public
-          test -f public/index.html
-          test -f public/about-gallery.js
-          test -f public/assets/about/tracy-iceland.png
+          cp *.html *.css *.js CNAME .nojekyll public/
+          cp -R assets demos public/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Input Optimization Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+      background: #f0f0f3;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; -webkit-font-smoothing: antialiased;
+    }
+    body.embedded { background: white; min-height: auto; }
+    body.embedded .demo-wrapper { padding: 0; gap: 0; }
+    body.embedded .info-panel { display: none; }
+    body.embedded .iphone-frame { box-shadow: none; }
+    .demo-wrapper { display: flex; gap: 48px; align-items: flex-start; padding: 40px; }
+
+    /* ===== iPhone Frame 428×926 ===== */
+    .iphone-frame {
+      width: 428px; height: 926px; background: white; border-radius: 48px;
+      box-shadow: 0 0 0 2px #e0e0e0, 0 20px 60px rgba(0,0,0,0.12), 0 8px 20px rgba(0,0,0,0.06);
+      position: relative; overflow: hidden; flex-shrink: 0;
+    }
+
+    /* ===== 顶部导航栏 94px ===== */
+    .top-bar { width:428px;height:94px;position:absolute;left:0;top:0;z-index:10; }
+    .top-bar-bg { width:428px;height:94px;position:absolute;left:0;top:0;background:rgba(255,255,255,0.90);backdrop-filter:blur(20px); }
+    .status-bar { width:428px;height:50px;position:absolute;left:0;top:0; }
+    .status-time-container { width:159.79px;height:44px;position:absolute;left:0;top:3px; }
+    .status-time { width:40px;position:absolute;left:58.77px;top:14.94px;text-align:center;font-size:17px;font-family:'SF Pro',-apple-system,sans-serif;font-weight:590;color:rgba(0,0,0,0.90); }
+    .status-icons-container { width:141px;height:44px;position:absolute;left:287px;top:3px; }
+    .status-battery { position:absolute;left:81px;top:18px; }
+    .status-wifi { position:absolute;left:56.70px;top:18.64px; }
+    .status-signal { position:absolute;left:30px;top:18.54px; }
+    .nav-bar { width:428px;height:44px;position:absolute;left:0;top:50px; }
+    .nav-left { width:278px;height:44px;position:absolute;left:0;top:0; }
+    .nav-menu-icon { position:absolute;left:10px;top:10px; }
+    .nav-title { position:absolute;left:44px;top:5.50px;font-size:24px;font-family:'Noto Serif',serif;font-weight:600;color:rgba(0,0,0,0.90); }
+    .nav-model-tag { width:72px;height:23px;position:absolute;left:196px;top:10.50px;border-radius:100px;border:1px solid #D7D7D9;display:flex;align-items:center;justify-content:center; }
+    .nav-model-text { position:absolute;left:8px;top:3px;font-size:14px;font-family:'SF Pro Display',-apple-system,sans-serif;color:rgba(60,60,67,0.55); }
+    .nav-model-arrow { position:absolute;left:52px;top:5.50px; }
+    .nav-right { width:100px;height:44px;position:absolute;left:328px;top:0; }
+    .nav-icon-1 { position:absolute;left:16px;top:10px; }
+    .nav-icon-2 { position:absolute;left:60px;top:10px; }
+
+    /* ===== 内容区域 ===== */
+    .content-area {
+      position: absolute; left: 0; top: 94px; width: 428px; bottom: 0;
+      display: flex; flex-direction: column;
+      transition: bottom 0.3s ease;
+    }
+
+    /* ===== 首页欢迎内容 ===== */
+    .home-content {
+      flex: 1; display: flex; flex-direction: column;
+      justify-content: center; padding: 0 19px; min-height: 0;
+      transition: all 0.35s ease;
+    }
+    .home-content.keyboard-up {
+      justify-content: flex-start;
+      padding-top: 40px;
+    }
+    .greeting-title {
+      font-size: 34px; font-family: 'Noto Serif', serif; font-weight: 600;
+      color: rgba(0,0,0,0.90); line-height: 1; margin-bottom: 10px;
+    }
+    .greeting-subtitle {
+      font-size: 17px; font-family: 'SF Pro Display', -apple-system, sans-serif;
+      font-weight: 400; color: rgba(0,0,0,0.90); line-height: 22px;
+      width: 343px; margin-bottom: 24px;
+    }
+
+    /* 建议气泡 */
+    .suggestion-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .suggestion-item {
+      display: inline-flex; align-items: center; align-self: flex-start;
+      padding: 9px 12px; border-radius: 12px;
+      border: 1px solid #E2E2E0;
+      font-size: 17px; font-family: 'SF Pro Display', -apple-system, sans-serif;
+      font-weight: 400; color: rgba(0,0,0,0.90); line-height: 22px;
+      cursor: pointer; transition: all 0.2s; white-space: nowrap;
+    }
+    .suggestion-item:hover { background: rgba(0,0,0,0.02); border-color: #ccc; }
+    .suggestion-item:active { transform: scale(0.98); background: rgba(0,0,0,0.04); }
+
+    .more-questions {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 14px; font-family: 'SF Pro Display', -apple-system, sans-serif;
+      color: #506B99; cursor: pointer; margin-top: 4px;
+    }
+    .more-questions:hover { opacity: 0.7; }
+    .more-questions svg { width: 20px; height: 20px; }
+
+    /* 聊天消息区域 */
+    .chat-messages {
+      flex: 1; overflow-y: auto; padding: 16px 19px; min-height: 0;
+      display: none;
+    }
+    .chat-messages::-webkit-scrollbar { display: none; }
+    .chat-messages.visible { display: block; }
+    .msg-row { display:flex; margin-bottom:12px; animation:msgSlideIn 0.35s ease-out; }
+    .msg-row.user { justify-content:flex-end; }
+    .msg-row.ai { justify-content:flex-start; }
+
+    /* User bubble — dark bg, Figma style */
+    .msg-row.user .msg-bubble {
+      max-width: 327px; padding: 10px 12px; border-radius: 16px;
+      background: rgba(0,0,0,0.75); color: white;
+      font-size: 17px; font-family: 'SF Pro Display', -apple-system, sans-serif;
+      line-height: 22px; word-break: break-word;
+    }
+    .msg-row.user .msg-time {
+      display: flex; align-items: center; justify-content: flex-end;
+      gap: 4px; padding-right: 12px; margin-top: 5px;
+      font-size: 12px; color: rgba(60,60,67,0.45);
+      font-family: 'SF Pro Display', -apple-system, sans-serif;
+    }
+
+    /* AI reply — structured card, Figma style */
+    .ark-card {
+      width: 320px; border-radius: 16px; overflow: hidden;
+      border: 0.5px solid #D7D7D9; background: white;
+      animation: msgSlideIn 0.35s ease-out;
+    }
+    .ark-card-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 12px; background: #F5F5F7;
+      font-size: 12px; color: rgba(60,60,67,0.45);
+      font-family: 'SF Pro Display', -apple-system, sans-serif;
+    }
+    .ark-card-header .header-label { flex: 1; }
+    .ark-card-header .header-more {
+      width: 16px; height: 16px; display: flex; align-items: center;
+      justify-content: center; cursor: pointer; color: rgba(60,60,67,0.45);
+    }
+    .ark-card-content {
+      padding: 12px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .ark-card-title {
+      font-size: 20px; font-weight: 600; color: rgba(0,0,0,0.90);
+      font-family: 'SF Pro Display', -apple-system, sans-serif;
+      line-height: 1;
+    }
+    .ark-card-desc {
+      font-size: 16px; color: rgba(0,0,0,0.90);
+      font-family: 'SF Pro Display', -apple-system, sans-serif;
+      line-height: 1.2; letter-spacing: 0.048px;
+    }
+    .ark-card-status {
+      display: flex; align-items: center; gap: 6px; margin-top: 4px;
+    }
+    .ark-card-status .status-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #38B858;
+    }
+    .ark-card-status .status-text {
+      font-size: 14px; color: #38B858;
+      font-family: 'SF Pro Display', -apple-system, sans-serif;
+    }
+
+    /* ===== 底部输入区域 ===== */
+    .input-section {
+      width: 428px; position: relative;
+      background: rgba(255,255,255,0.90);
+      backdrop-filter: blur(7px); flex-shrink: 0;
+    }
+
+    /* 选项浮层 */
+    .options-popup {
+      position: absolute; bottom: 100%; left: 16px; right: 16px;
+      margin-bottom: 8px; background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px); border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10), 0 0 0 0.5px rgba(0,0,0,0.06);
+      padding: 6px; z-index: 20; display: none;
+      animation: popupSlideUp 0.25s ease-out;
+    }
+    .options-popup.visible { display: block; }
+    .options-popup .opt-item {
+      padding: 12px 16px; border-radius: 12px; font-size: 16px;
+      color: rgba(0,0,0,0.85); cursor: pointer; transition: background 0.15s;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .options-popup .opt-item:hover { background: rgba(0,0,0,0.04); }
+    .options-popup .opt-item:active { background: rgba(0,0,0,0.08); }
+
+    /* 时间选择器弹层 */
+    .time-picker-popup {
+      position: absolute; bottom: 100%; left: 16px; right: 16px;
+      margin-bottom: 8px; background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(20px); border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.06);
+      padding: 20px; z-index: 25; display: none;
+      animation: popupSlideUp 0.25s ease-out;
+    }
+    .time-picker-popup.visible { display: block; }
+    .time-picker-popup .tp-title {
+      font-size: 15px; font-weight: 600; color: rgba(0,0,0,0.85);
+      margin-bottom: 16px; text-align: center;
+    }
+    .ios-time-picker {
+      display: flex; align-items: center; justify-content: center;
+      gap: 4px; height: 180px; position: relative; overflow: hidden;
+      -webkit-user-select: none; user-select: none;
+    }
+    .ios-time-picker .picker-highlight {
+      position: absolute; left: 12px; right: 12px; height: 36px;
+      top: 50%; transform: translateY(-50%);
+      background: rgba(118,118,128,0.08); border-radius: 10px;
+      pointer-events: none; z-index: 0;
+    }
+    .picker-column {
+      flex: 1; max-width: 80px; height: 180px; overflow: hidden;
+      position: relative; z-index: 1; cursor: grab;
+    }
+    .picker-column .picker-scroll { transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1); }
+    .picker-column .picker-item {
+      height: 36px; display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 400; color: rgba(0,0,0,0.20);
+      transition: color 0.2s, font-weight 0.2s;
+      font-family: -apple-system, 'SF Pro Display', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .picker-column .picker-item.selected { color: rgba(0,0,0,0.90); font-weight: 600; }
+    .picker-column .picker-item.near { color: rgba(0,0,0,0.40); }
+    .picker-separator { font-size: 22px; font-weight: 600; color: rgba(0,0,0,0.85); flex-shrink: 0; z-index: 1; }
+    .picker-period { flex: 1; max-width: 70px; height: 180px; overflow: hidden; position: relative; z-index: 1; cursor: grab; }
+    .picker-period .picker-scroll { transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1); }
+    .picker-period .picker-item {
+      height: 36px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 400; color: rgba(0,0,0,0.20);
+      transition: color 0.2s, font-weight 0.2s;
+      font-family: -apple-system, 'SF Pro Display', sans-serif;
+    }
+    .picker-period .picker-item.selected { color: rgba(0,0,0,0.90); font-weight: 600; }
+    .picker-period .picker-item.near { color: rgba(0,0,0,0.40); }
+    .tp-actions { display: flex; gap: 10px; margin-top: 16px; }
+    .tp-actions button {
+      flex: 1; height: 40px; border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+    }
+    .tp-cancel { background: rgba(118,118,128,0.08); color: rgba(0,0,0,0.55); }
+    .tp-cancel:active { background: rgba(118,118,128,0.16); }
+    .tp-confirm { background: linear-gradient(135deg, #007AFF, #5856D6); color: white; }
+    .tp-confirm:active { opacity: 0.85; }
+
+    /* 简洁输入栏（首页默认状态） */
+    .input-simple {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px; margin: 0 16px 8px;
+      background: #F5F5F7; border-radius: 24px;
+      border: 0.5px solid #E6E6E6; cursor: text;
+    }
+    .input-simple .attach-icon { width: 24px; height: 24px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .input-simple .attach-icon img { width: 24px; height: 24px; }
+    .input-simple .placeholder-text {
+      flex: 1; font-size: 17px; font-family: 'SF Pro Display', -apple-system, sans-serif;
+      color: rgba(60,60,67,0.45); line-height: 22px;
+    }
+    .input-simple .voice-icon { width: 24px; height: 24px; flex-shrink: 0; }
+    .input-simple .voice-icon img { width: 24px; height: 24px; }
+
+    /* 展开输入框（键盘弹出后的状态） */
+    .input-expanded {
+      display: none; padding: 8px 16px;
+    }
+    .input-expanded.visible { display: block; }
+    .input-box {
+      width: 100%; background: #F5F5F7; border-radius: 24px;
+      border: 0.5px solid #E6E6E6; padding: 10px 12px;
+    }
+    .input-rich {
+      min-height: 26px; line-height: 26px; font-size: 17px;
+      font-family: 'SF Pro Display', -apple-system, sans-serif;
+      font-weight: 400; color: rgba(0,0,0,0.90); outline: none;
+      cursor: text; display: flex; flex-wrap: wrap;
+      align-items: center; gap: 4px; padding: 2px 0;
+      position: relative;
+    }
+    .input-rich:empty::before {
+      content: 'Ask AI anything';
+      color: rgba(60,60,67,0.45); pointer-events: none;
+    }
+    /* 光标指示器 */
+    .input-cursor {
+      width: 1.5px; height: 18px; background: #2B6FFF;
+      display: inline-block; vertical-align: middle;
+      animation: cursorBlink 1s ease-in-out infinite;
+    }
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .slot-filled { font-weight: 600; color: rgba(0,0,0,0.90); display: inline; cursor: pointer; }
+    .slot-empty {
+      display: inline-flex; align-items: center; padding: 2px 12px;
+      border-radius: 20px; background: rgba(118,118,128,0.10);
+      color: rgba(60,60,67,0.55); font-size: 14px; font-weight: 400;
+      cursor: pointer; transition: all 0.2s; white-space: nowrap;
+      user-select: none; vertical-align: middle;
+    }
+    .slot-empty:hover { background: rgba(118,118,128,0.16); color: rgba(0,0,0,0.45); }
+    .slot-empty.active { background: rgba(88,86,214,0.12); color: #5856D6; }
+
+    .input-toolbar { display:flex;align-items:center;height:30px;margin-top:10px;gap:8px; }
+    .toolbar-attach { width:24px;height:24px;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer; }
+    .toolbar-attach img { width:24px;height:24px; }
+    .toolbar-websearch { width:112px;height:28px;background:rgba(118,118,128,0.10);border-radius:100px;display:flex;align-items:center;cursor:pointer;flex-shrink:0;position:relative; }
+    .toolbar-websearch img.ws-icon { position:absolute;left:10px;top:6px;width:16px;height:16px; }
+    .toolbar-websearch span { position:absolute;left:30px;top:5.50px;font-size:14px;font-family:'SF Pro Display',-apple-system,sans-serif;color:rgba(60,60,67,0.55); }
+    .toolbar-spacer { flex:1; }
+    .toolbar-voice { width:24px;height:24px;flex-shrink:0;cursor:pointer; }
+    .toolbar-voice img { width:24px;height:24px; }
+    .toolbar-send { width:28px;height:28px;flex-shrink:0;cursor:pointer; }
+    .toolbar-send img { width:28px;height:28px; }
+
+    /* ===== 底部 TabBar ===== */
+    .tabs-bar {
+      width: 428px; flex-shrink: 0;
+      background: rgba(255,255,255,0.90); backdrop-filter: blur(20px);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+    .tabs-bar.hidden { height: 0; opacity: 0; overflow: hidden; }
+    .tabs-bar-inner {
+      display: flex; align-items: center; height: 56px; padding: 0 16px;
+    }
+    .tab-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 2px; height: 100%; cursor: pointer;
+    }
+    .tab-item .tab-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; }
+    .tab-item .tab-label {
+      font-size: 12px; font-family: 'SF Pro Display', -apple-system, sans-serif;
+      font-weight: 600; text-align: center;
+    }
+    .tab-item.active .tab-label { color: rgba(0,0,0,0.90); }
+    .tab-item:not(.active) .tab-label { color: rgba(60,60,67,0.25); }
+    .tab-home-indicator {
+      height: 34px; display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 8px;
+    }
+    .tab-home-indicator .indicator-bar {
+      width: 148px; height: 5px; border-radius: 2.5px; background: black; opacity: 0;
+    }
+
+    /* 键盘 */
+    .keyboard-area { width:428px;flex-shrink:0;display:none; }
+    .keyboard-area.visible { display:block; }
+
+    .ios-keyboard {
+      background: #D1D3D9; padding: 6px 3px 0; width: 428px;
+    }
+    .kb-suggestion-bar {
+      display: flex; align-items: center; height: 44px;
+      background: #CFD1D7; margin: 0 -3px; padding: 0 4px;
+      margin-bottom: 6px;
+    }
+    .kb-suggestion-bar .sug {
+      flex: 1; text-align: center; font-size: 16px; color: #000;
+      font-family: -apple-system, sans-serif; cursor: pointer;
+      padding: 8px 0; border-radius: 6px;
+    }
+    .kb-suggestion-bar .sug:hover { background: rgba(255,255,255,0.3); }
+    .kb-suggestion-bar .sug-divider {
+      width: 1px; height: 22px; background: rgba(0,0,0,0.15); flex-shrink: 0;
+    }
+    .kb-row { display: flex; justify-content: center; gap: 6px; margin-bottom: 6px; }
+    .kb-key {
+      height: 42px; border-radius: 6px; background: white;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-family: -apple-system, 'SF Pro Display', sans-serif;
+      color: #000; cursor: pointer; -webkit-user-select: none; user-select: none;
+      transition: background 0.08s;
+      min-width: 34px; flex: 0 0 auto;
+    }
+    .kb-key:active { background: #B8B8BF; color: white; }
+    .kb-key.dark {
+      background: #A8AAB0; color: #000; font-size: 15px; font-weight: 500;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.25);
+    }
+    .kb-key.dark:active { background: #8E9096; }
+    .kb-key.space { flex: 1; font-size: 16px; }
+    .kb-key.send-key {
+      background: #007AFF; color: white; font-size: 16px; font-weight: 500;
+      min-width: 80px;
+    }
+    .kb-key.send-key:active { background: #005EC4; }
+    .kb-bottom-row {
+      display: flex; align-items: center; height: 50px;
+      padding: 4px 4px 8px;
+    }
+    .kb-bottom-row .kb-emoji { font-size: 20px; padding: 0 8px; cursor: pointer; }
+    .kb-bottom-row .kb-globe { font-size: 18px; padding: 0 8px; cursor: pointer; color: #555; }
+    .kb-bottom-row .kb-mic { margin-left: auto; font-size: 18px; padding: 0 8px; cursor: pointer; color: #555; }
+    .kb-home-bar {
+      display: flex; justify-content: center; padding: 8px 0 4px;
+    }
+    .kb-home-bar div {
+      width: 134px; height: 5px; border-radius: 3px; background: #000;
+    }
+
+    /* ===== 右侧面板 ===== */
+    .info-panel { width:360px; flex-shrink:0; padding-top:20px; }
+    .info-card { background:white;border-radius:20px;padding:24px;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,0,0,0.04); }
+    .info-card h3 { font-size:16px;font-weight:600;color:rgba(0,0,0,0.85);margin-bottom:16px;display:flex;align-items:center;gap:8px; }
+    .info-card h3 .badge { font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500; }
+    .info-card h3 .badge.subscribe { background:rgba(255,149,0,0.1);color:#FF9500; }
+    .dimension-row { display:flex;align-items:center;gap:10px;margin-bottom:10px; }
+    .dim-icon { width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0; }
+    .dim-info { flex:1;min-width:0; }
+    .dim-name { font-size:13px;font-weight:500;color:rgba(0,0,0,0.65); }
+    .dim-value { font-size:12px;color:rgba(0,0,0,0.35);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+    .dim-value.filled { color:#5856D6;font-weight:500; }
+    .dim-check { width:20px;height:20px;border-radius:50%;border:1.5px solid #E0E0E0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.3s; }
+    .dim-check.done { background:linear-gradient(135deg,#5856D6,#007AFF);border-color:transparent; }
+    .dim-check.done svg { opacity:1; }
+    .dim-check svg { width:12px;height:12px;opacity:0;transition:opacity 0.3s; }
+
+    .step-indicator {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+    }
+    .step-dot {
+      width: 28px; height: 28px; border-radius: 50%; display: flex;
+      align-items: center; justify-content: center; font-size: 13px;
+      font-weight: 600; transition: all 0.3s;
+    }
+    .step-dot.active { background: linear-gradient(135deg, #007AFF, #5856D6); color: white; }
+    .step-dot.done { background: #34C759; color: white; }
+    .step-dot.pending { background: #F5F5F7; color: rgba(0,0,0,0.3); }
+    .step-line { flex: 1; height: 2px; background: #F0F0F3; border-radius: 1px; }
+    .step-line.done { background: linear-gradient(90deg, #34C759, #007AFF); }
+
+    .flow-desc {
+      font-size: 13px; color: rgba(0,0,0,0.45); line-height: 1.5;
+      padding: 12px; background: #F9F9FB; border-radius: 10px;
+      margin-top: 12px;
+    }
+
+    /* Animations */
+    @keyframes msgSlideIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes popupSlideUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  </style>
+</head>
+<body>
+
+<div class="demo-wrapper">
+  <div class="iphone-frame">
+    <!-- 顶部导航 -->
+    <div class="top-bar">
+      <div class="top-bar-bg"></div>
+      <div class="status-bar">
+        <div class="status-time-container"><div class="status-time">9:00</div></div>
+        <div class="status-icons-container">
+          <div class="status-battery"><img src="assets/CodeBuddyAssets/3197_15361/1.svg" alt=""></div>
+          <div class="status-wifi"><img src="assets/CodeBuddyAssets/3197_15361/2.svg" alt=""></div>
+          <div class="status-signal"><img src="assets/CodeBuddyAssets/3197_15361/3.svg" alt=""></div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-left">
+          <div class="nav-menu-icon"><img src="assets/CodeBuddyAssets/3197_15361/4.svg" alt=""></div>
+          <div class="nav-title">AI&nbsp;Assistant</div>
+          <div class="nav-model-tag">
+            <div class="nav-model-text">Claude</div>
+            <div class="nav-model-arrow"><img src="assets/CodeBuddyAssets/3197_15361/5.svg" alt=""></div>
+          </div>
+        </div>
+        <div class="nav-right">
+          <div class="nav-icon-1"><img src="assets/CodeBuddyAssets/3197_15361/6.svg" alt=""></div>
+          <div class="nav-icon-2"><img src="assets/CodeBuddyAssets/3197_15361/7.svg" alt=""></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 内容区域 -->
+    <div class="content-area" id="contentArea">
+      <!-- 首页欢迎内容 -->
+      <div class="home-content" id="homeContent">
+        <div class="greeting-title">Hello Tracy 😄</div>
+        <div class="greeting-subtitle">I am your personal AI assistant, you can ask me questiones like this</div>
+        <div class="suggestion-list" id="suggestionList">
+          <div class="suggestion-item" onclick="useSuggestion(this)">What can you do?</div>
+          <div class="suggestion-item" onclick="useSuggestion(this)">Recap my messages from last week.</div>
+          <div class="suggestion-item" onclick="useSuggestion(this)">How to get personalized suggestions?</div>
+        </div>
+        <div class="more-questions" onclick="refreshSuggestions()">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M10 3.5A6.5 6.5 0 0 0 3.5 10H2a8 8 0 0 1 14.5-4.7V3h1.5v5h-5V6.5h2.7A6.48 6.48 0 0 0 10 3.5zM3 12v5h1.5v-2.3A6.48 6.48 0 0 0 10 16.5a6.5 6.5 0 0 0 6.5-6.5H18a8 8 0 0 1-14.5 4.7V17H2v-5h5v1.5H4.3z" fill="#506B99"/></svg>
+          <span>more questions</span>
+        </div>
+      </div>
+
+      <!-- 聊天消息区域 -->
+      <div class="chat-messages" id="chatMessages"></div>
+
+      <!-- 输入区域 -->
+      <div class="input-section" id="inputSection">
+        <!-- 选项浮层 -->
+        <div class="options-popup" id="optionsPopup"></div>
+        <!-- 时间选择器浮层 -->
+        <div class="time-picker-popup" id="timePickerPopup">
+          <div class="tp-title">Select Time</div>
+          <div class="ios-time-picker">
+            <div class="picker-highlight"></div>
+            <div class="picker-period" id="pickerPeriod">
+              <div class="picker-scroll" id="periodScroll"></div>
+            </div>
+            <div class="picker-column" id="pickerHour">
+              <div class="picker-scroll" id="hourScroll"></div>
+            </div>
+            <div class="picker-separator">:</div>
+            <div class="picker-column" id="pickerMinute">
+              <div class="picker-scroll" id="minuteScroll"></div>
+            </div>
+          </div>
+          <div class="tp-actions">
+            <button class="tp-cancel" onclick="closeTimePicker()">Cancel</button>
+            <button class="tp-confirm" onclick="confirmTime()">Confirm</button>
+          </div>
+        </div>
+
+        <!-- 简洁输入栏（默认首页状态） -->
+        <div class="input-simple" id="inputSimple">
+          <div class="attach-icon"><img src="assets/CodeBuddyAssets/3197_15361/8.svg" alt="attach"></div>
+          <div class="placeholder-text">Ask AI anything</div>
+          <div class="voice-icon"><img src="assets/CodeBuddyAssets/3197_15361/10.svg" alt="voice"></div>
+        </div>
+
+        <!-- 展开输入框（键盘弹出后） -->
+        <div class="input-expanded" id="inputExpanded">
+          <div class="input-box">
+            <div class="input-rich" id="inputRich" contenteditable="true"></div>
+            <div class="input-toolbar">
+              <div class="toolbar-attach"><img src="assets/CodeBuddyAssets/3197_15361/8.svg" alt="attach"></div>
+              <div class="toolbar-websearch">
+                <img class="ws-icon" src="assets/CodeBuddyAssets/3197_15361/9.svg" alt="">
+                <span>Web&nbsp;Search</span>
+              </div>
+              <div class="toolbar-spacer"></div>
+              <div class="toolbar-voice"><img src="assets/CodeBuddyAssets/3197_15361/10.svg" alt="voice"></div>
+              <div class="toolbar-send" id="sendBtn"><img src="assets/CodeBuddyAssets/3197_15361/11.svg" alt="send"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部 TabBar -->
+      <div class="tabs-bar" id="tabsBar">
+        <div class="tabs-bar-inner">
+          <div class="tab-item active">
+            <div class="tab-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2.5l-0.8 0.6c-3.2 2.4-5.4 4-6.5 5.2-1.1 1.2-1.7 2.6-1.7 4.2 0 2.4 1.2 4.2 3.2 5.1 1 0.4 2.1 0.4 3.1 0l0.7-0.3 0.7 0.3c1 0.4 2.1 0.4 3.1 0 2-0.9 3.2-2.7 3.2-5.1 0-1.6-0.6-3-1.7-4.2-1.1-1.2-3.3-2.8-6.5-5.2L12 2.5z" fill="rgba(0,0,0,0.9)"/></svg>
+            </div>
+            <div class="tab-label">My AI</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" fill="rgba(60,60,67,0.25)"/></svg>
+            </div>
+            <div class="tab-label">Chats</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="rgba(60,60,67,0.25)"/></svg>
+            </div>
+            <div class="tab-label">Me</div>
+          </div>
+        </div>
+        <div class="tab-home-indicator">
+          <div class="indicator-bar"></div>
+        </div>
+      </div>
+
+      <!-- Clickable Keyboard -->
+      <div class="keyboard-area" id="keyboardArea">
+        <div class="ios-keyboard" id="iosKeyboard">
+          <div class="kb-suggestion-bar">
+            <div class="sug" onclick="typeSuggestion('I')">I</div>
+            <div class="sug-divider"></div>
+            <div class="sug" onclick="typeSuggestion('The')">The</div>
+            <div class="sug-divider"></div>
+            <div class="sug" onclick="typeSuggestion('I\'m')">I'm</div>
+          </div>
+          <div class="kb-row" id="kbRow1"></div>
+          <div class="kb-row" id="kbRow2"></div>
+          <div class="kb-row" id="kbRow3"></div>
+          <div class="kb-row" id="kbRow4"></div>
+          <div class="kb-home-bar"><div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右侧面板 -->
+  <div class="info-panel">
+    <div class="info-card">
+      <h3>📬 创建订阅 <span class="badge subscribe" id="sceneBadge">流程演示</span></h3>
+      <div class="step-indicator" id="stepIndicator">
+        <div class="step-dot pending" id="step1">1</div>
+        <div class="step-line" id="stepLine1"></div>
+        <div class="step-dot pending" id="step2">2</div>
+        <div class="step-line" id="stepLine2"></div>
+        <div class="step-dot pending" id="step3">3</div>
+      </div>
+      <div id="dimensionList">
+        <div style="font-size:13px;color:rgba(0,0,0,0.35);text-align:center;padding:16px">点击输入框开始体验</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <h3>⌨️ 操作流程</h3>
+      <div style="font-size:13px;color:rgba(0,0,0,0.55);line-height:1.8">
+        <div style="display:flex;gap:8px;margin-bottom:6px"><span style="background:#F5F5F7;padding:2px 8px;border-radius:6px;font-weight:500;white-space:nowrap">第一步</span><span>点击输入框，弹出键盘</span></div>
+        <div style="display:flex;gap:8px;margin-bottom:6px"><span style="background:#F5F5F7;padding:2px 8px;border-radius:6px;font-weight:500;white-space:nowrap">第二步</span><span>输入 "I want to subscribe"，自动展开槽位</span></div>
+        <div style="display:flex;gap:8px;margin-bottom:6px"><span style="background:#F5F5F7;padding:2px 8px;border-radius:6px;font-weight:500;white-space:nowrap">第三步</span><span>逐个填写：Topic → Repeat → Time</span></div>
+        <div style="display:flex;gap:8px"><span style="background:#F5F5F7;padding:2px 8px;border-radius:6px;font-weight:500;white-space:nowrap">第四步</span><span>点击发送完成创建</span></div>
+      </div>
+    </div>
+    <div class="info-card">
+      <h3>💡 快捷操作</h3>
+      <div style="font-size:13px;color:rgba(0,0,0,0.55);line-height:1.8">
+        <div style="margin-bottom:4px">• 点击建议气泡，直接发送问题</div>
+        <div style="margin-bottom:4px">• 点击输入框激活键盘</div>
+        <div style="margin-bottom:4px">• 输入 "I want to subscribe" 触发智能槽位</div>
+        <div>• 点击槽位标签快速选择</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// DATA
+// ==========================================
+const SCENES = {
+  persona: {
+    name: 'AI Persona', badge: 'persona',
+    prefix: 'I want a',
+    trigger: 'I want a',
+    dimensions: [
+      { key:'role', label:'Role', icon:'👤', color:'#5856D6', bgColor:'rgba(88,86,214,0.08)',
+        options:['Friend','Mentor','Coach','Assistant','Expert','Partner'] },
+      { key:'personality', label:'Personality', icon:'🎭', color:'#FF2D55', bgColor:'rgba(255,45,85,0.08)',
+        options:['Gentle','Sarcastic','Humorous','Cool','Warm','Healing'] },
+      { key:'speakingStyle', label:'Style', icon:'💬', color:'#FF9500', bgColor:'rgba(255,149,0,0.08)',
+        options:['Concise','Casual','Professional','Poetic','Direct','Playful'] },
+      { key:'expertise', label:'Expertise', icon:'🎓', color:'#34C759', bgColor:'rgba(52,199,89,0.08)',
+        options:['Career','Study','Fitness','Fashion','Psychology','Finance'] },
+      { key:'relationship', label:'Bond', icon:'💕', color:'#AF52DE', bgColor:'rgba(175,82,222,0.08)',
+        options:['Best Friend','Big Brother','Sister','Teacher','Confidant','Buddy'] },
+    ]
+  },
+  createSubscribe: {
+    name: 'Create Subscription', badge: 'subscribe',
+    prefix: 'I want to subscribe',
+    trigger: 'I want to subscribe',
+    dimensions: [
+      { key:'subContent', label:'Topic', icon:'📋', color:'#FF9500', bgColor:'rgba(255,149,0,0.08)',
+        options:['Tech News','Weather Forecast','Stock Market'] },
+      { key:'subFrequency', label:'Repeat', icon:'🔄', color:'#007AFF', bgColor:'rgba(0,122,255,0.08)',
+        options:['Every Day','Every Weekday','Every Weekend'] },
+      { key:'subTimepoint', label:'Time', icon:'⏰', color:'#5856D6', bgColor:'rgba(88,86,214,0.08)',
+        options:[], timePicker: true },
+    ]
+  }
+};
+
+// ==========================================
+// STATE
+// ==========================================
+let currentScene = null;
+let selectedValues = {};
+let activeSlotKey = null;
+let isKeyboardVisible = false;
+let skippedSlots = new Set();
+let freeText = ''; // user's free-typed text in scene mode
+
+const inputRich = document.getElementById('inputRich');
+const optionsPopup = document.getElementById('optionsPopup');
+const chatMessages = document.getElementById('chatMessages');
+const sceneBadge = document.getElementById('sceneBadge');
+const dimensionList = document.getElementById('dimensionList');
+const sendBtn = document.getElementById('sendBtn');
+const homeContent = document.getElementById('homeContent');
+const inputSimple = document.getElementById('inputSimple');
+const inputExpanded = document.getElementById('inputExpanded');
+const tabsBar = document.getElementById('tabsBar');
+const keyboardArea = document.getElementById('keyboardArea');
+
+// ==========================================
+// 首页：点击输入框激活键盘
+// ==========================================
+function activateInput() {
+  if (isKeyboardVisible) return;
+  isKeyboardVisible = true;
+
+  // 切换到键盘模式
+  homeContent.classList.add('keyboard-up');
+  document.getElementById('suggestionList').style.display = 'none';
+  document.querySelector('.more-questions').style.display = 'none';
+
+  inputSimple.style.display = 'none';
+  inputExpanded.classList.add('visible');
+  tabsBar.classList.add('hidden');
+  keyboardArea.classList.add('visible');
+
+  // 聚焦输入框
+  setTimeout(() => {
+    inputRich.focus();
+  }, 100);
+
+  updateStepIndicator('typing');
+}
+
+function deactivateInput() {
+  if (!isKeyboardVisible) return;
+  if (currentScene) return; // 场景中不允许关闭
+
+  isKeyboardVisible = false;
+
+  homeContent.classList.remove('keyboard-up');
+  document.getElementById('suggestionList').style.display = '';
+  document.querySelector('.more-questions').style.display = '';
+
+  inputSimple.style.display = '';
+  inputExpanded.classList.remove('visible');
+  tabsBar.classList.remove('hidden');
+  keyboardArea.classList.remove('visible');
+
+  inputRich.innerHTML = '';
+  updateStepIndicator('home');
+}
+
+// ==========================================
+// 建议气泡点击
+// ==========================================
+function useSuggestion(el) {
+  const text = el.textContent;
+
+  // 隐藏首页内容，展示聊天
+  homeContent.style.display = 'none';
+  chatMessages.classList.add('visible');
+
+  addMessage('user', text);
+  setTimeout(() => {
+    addMessage('ai', "I'd be happy to help! Let me know what you'd like to explore.");
+  }, 600);
+}
+
+function refreshSuggestions() {
+  const suggestions = [
+    ['What can you do?', 'Recap my messages from last week.', 'How to get personalized suggestions?'],
+    ['Help me plan my day', 'Summarize recent news', 'Create a workout routine'],
+    ['Write a poem for me', 'Translate this text', 'Set a reminder for tomorrow'],
+  ];
+  const list = document.getElementById('suggestionList');
+  const random = suggestions[Math.floor(Math.random() * suggestions.length)];
+  list.innerHTML = random.map(s => `<div class="suggestion-item" onclick="useSuggestion(this)">${s}</div>`).join('');
+}
+
+// ==========================================
+// 渲染输入框内容
+// ==========================================
+function renderInputSlots() {
+  if (!currentScene) {
+    inputRich.innerHTML = '';
+    inputRich.contentEditable = 'true';
+    return;
+  }
+
+  inputRich.contentEditable = 'false';
+  const scene = SCENES[currentScene];
+
+  // Split dimensions into: filled, skipped (user is typing instead), and remaining unfilled
+  const filledDims = scene.dimensions.filter(d => selectedValues[d.key]);
+  const remainingDims = scene.dimensions.filter(d => !selectedValues[d.key] && !skippedSlots.has(d.key));
+
+  let html = `<span style="font-weight:400;color:rgba(0,0,0,0.90)">${scene.prefix}</span> `;
+
+  // Show filled values
+  filledDims.forEach(dim => {
+    html += `<span class="slot-filled" data-key="${dim.key}" onclick="openSlotOptions('${dim.key}')">${selectedValues[dim.key]}</span> `;
+  });
+
+  // Show user's free text (typed after dismissing a slot)
+  if (freeText) {
+    html += `<span style="font-weight:400;color:rgba(0,0,0,0.90)">${freeText}</span>`;
+  }
+
+  // Cursor
+  html += `<span class="input-cursor"></span> `;
+
+  // Show remaining unfilled slots after cursor
+  remainingDims.forEach((dim, i) => {
+    html += `<span class="slot-empty ${activeSlotKey === dim.key ? 'active' : ''}" data-key="${dim.key}" onclick="openSlotOptions('${dim.key}')">${dim.label}</span>`;
+    if (i < remainingDims.length - 1) html += ' ';
+  });
+
+  inputRich.innerHTML = html;
+}
+
+// ==========================================
+// 打开槽位选项浮层
+// ==========================================
+function openSlotOptions(dimKey) {
+  const scene = SCENES[currentScene];
+  const dim = scene.dimensions.find(d => d.key === dimKey);
+  if (!dim) return;
+
+  if (dim.timePicker) {
+    activeSlotKey = dimKey;
+    renderInputSlots();
+    optionsPopup.classList.remove('visible');
+    openTimePicker();
+    return;
+  }
+
+  activeSlotKey = dimKey;
+  renderInputSlots();
+
+  let html = '';
+  dim.options.forEach(opt => {
+    const isSelected = selectedValues[dimKey] === opt;
+    html += `<div class="opt-item" onclick="selectOption('${dimKey}','${opt}')" style="${isSelected ? 'background:rgba(88,86,214,0.06);' : ''}">
+      <span>${opt}</span>
+      ${isSelected ? '<span style="color:#5856D6;font-size:14px">✓</span>' : ''}
+    </div>`;
+  });
+
+  optionsPopup.innerHTML = html;
+  optionsPopup.classList.add('visible');
+  document.getElementById('timePickerPopup').classList.remove('visible');
+}
+
+function closeOptions() {
+  activeSlotKey = null;
+  optionsPopup.classList.remove('visible');
+  renderInputSlots();
+}
+
+// ==========================================
+// Dismiss active slot only (user typed instead of selecting)
+// ==========================================
+function dismissActiveSlot() {
+  if (!currentScene) return;
+
+  // Skip the current active slot
+  if (activeSlotKey) {
+    skippedSlots.add(activeSlotKey);
+  }
+
+  // Close popups
+  optionsPopup.classList.remove('visible');
+  document.getElementById('timePickerPopup').classList.remove('visible');
+  activeSlotKey = null;
+
+  renderInputSlots();
+  updateDimensionPanel();
+}
+
+// ==========================================
+// 选择选项
+// ==========================================
+function selectOption(dimKey, value) {
+  selectedValues[dimKey] = value;
+  activeSlotKey = null;
+  optionsPopup.classList.remove('visible');
+
+  renderInputSlots();
+  updateDimensionPanel();
+  updateStepIndicator('filling');
+
+  const scene = SCENES[currentScene];
+  const nextEmpty = scene.dimensions.find(d => !selectedValues[d.key] && !skippedSlots.has(d.key));
+  if (nextEmpty) {
+    setTimeout(() => openSlotOptions(nextEmpty.key), 300);
+  }
+}
+
+// ==========================================
+// 维度面板（右侧）
+// ==========================================
+function updateDimensionPanel() {
+  if (!currentScene) {
+    dimensionList.innerHTML = '<div style="font-size:13px;color:rgba(0,0,0,0.35);text-align:center;padding:16px">点击输入框开始体验</div>';
+    return;
+  }
+  const scene = SCENES[currentScene];
+  let html = '';
+  scene.dimensions.forEach(dim => {
+    const filled = !!selectedValues[dim.key];
+    const value = selectedValues[dim.key] || '未设定';
+    html += `
+      <div class="dimension-row">
+        <div class="dim-icon" style="background:${dim.bgColor}">${dim.icon}</div>
+        <div class="dim-info">
+          <div class="dim-name">${dim.label}</div>
+          <div class="dim-value ${filled?'filled':''}">${value}</div>
+        </div>
+        <div class="dim-check ${filled?'done':''}">
+          <svg viewBox="0 0 12 12"><path d="M2.5 6l3 3 4.5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </div>
+      </div>`;
+  });
+  dimensionList.innerHTML = html;
+}
+
+// ==========================================
+// 步骤指示器
+// ==========================================
+function updateStepIndicator(phase) {
+  const s1 = document.getElementById('step1');
+  const s2 = document.getElementById('step2');
+  const s3 = document.getElementById('step3');
+  const l1 = document.getElementById('stepLine1');
+  const l2 = document.getElementById('stepLine2');
+
+  if (phase === 'home') {
+    s1.className = 'step-dot pending'; s2.className = 'step-dot pending'; s3.className = 'step-dot pending';
+    l1.className = 'step-line'; l2.className = 'step-line';
+  } else if (phase === 'typing') {
+    s1.className = 'step-dot active'; s2.className = 'step-dot pending'; s3.className = 'step-dot pending';
+    l1.className = 'step-line'; l2.className = 'step-line';
+  } else if (phase === 'slots') {
+    s1.className = 'step-dot done'; s1.innerHTML = '✓';
+    s2.className = 'step-dot active'; s3.className = 'step-dot pending';
+    l1.className = 'step-line done'; l2.className = 'step-line';
+  } else if (phase === 'filling') {
+    s1.className = 'step-dot done'; s1.innerHTML = '✓';
+    s2.className = 'step-dot active'; s3.className = 'step-dot pending';
+    l1.className = 'step-line done'; l2.className = 'step-line';
+
+    // 检查是否全部填完
+    if (currentScene) {
+      const scene = SCENES[currentScene];
+      const allFilled = scene.dimensions.every(d => selectedValues[d.key]);
+      if (allFilled) {
+        s2.className = 'step-dot done'; s2.innerHTML = '✓';
+        s3.className = 'step-dot active';
+        l2.className = 'step-line done';
+      }
+    }
+  } else if (phase === 'done') {
+    s1.className = 'step-dot done'; s1.innerHTML = '✓';
+    s2.className = 'step-dot done'; s2.innerHTML = '✓';
+    s3.className = 'step-dot done'; s3.innerHTML = '✓';
+    l1.className = 'step-line done'; l2.className = 'step-line done';
+  }
+}
+
+// ==========================================
+// 发送
+// ==========================================
+function sendMessage() {
+  if (!currentScene) {
+    // 非场景模式，发送普通消息
+    const text = inputRich.textContent.trim();
+    if (!text) return;
+
+    homeContent.style.display = 'none';
+    chatMessages.classList.add('visible');
+    addMessage('user', text);
+    inputRich.innerHTML = '';
+
+    setTimeout(() => {
+      addMessage('ai', "I'd be happy to help with that! Let me know more details.");
+    }, 600);
+    return;
+  }
+
+  const scene = SCENES[currentScene];
+  const filledDims = scene.dimensions.filter(d => selectedValues[d.key]);
+  if (filledDims.length === 0 && !freeText) return;
+
+  let text = scene.prefix + ' ';
+  filledDims.forEach((d, i) => {
+    text += selectedValues[d.key];
+    if (i < filledDims.length - 1) text += ', ';
+  });
+  if (freeText) {
+    text += (filledDims.length > 0 ? ', ' : '') + freeText;
+  }
+
+  const sentScene = scene;
+  const sentText = text;
+
+  homeContent.style.display = 'none';
+  chatMessages.classList.add('visible');
+  addMessage('user', text);
+
+  currentScene = null;
+  selectedValues = {};
+  activeSlotKey = null;
+  skippedSlots.clear();
+  freeText = '';
+  optionsPopup.classList.remove('visible');
+  document.getElementById('timePickerPopup').classList.remove('visible');
+  inputRich.innerHTML = '';
+  inputRich.contentEditable = 'true';
+
+  updateStepIndicator('done');
+
+  setTimeout(() => {
+    addSubscriptionCard(sentScene, sentText);
+    updateDimensionPanel();
+  }, 600);
+}
+
+function addMessage(type, text) {
+  const row = document.createElement('div');
+  row.className = `msg-row ${type}`;
+  const now = new Date();
+  const timeStr = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+
+  if (type === 'user') {
+    row.innerHTML = `
+      <div style="display:flex;flex-direction:column;align-items:flex-end">
+        <div class="msg-bubble">${text}</div>
+        <div class="msg-time">
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M11.5 3.5l-4 4L5 5" stroke="rgba(60,60,67,0.45)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 3.5l-4 4L1.5 5" stroke="rgba(60,60,67,0.45)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>${timeStr}</span>
+        </div>
+      </div>`;
+  } else {
+    row.innerHTML = `<div class="msg-bubble" style="max-width:85%;padding:10px 16px;border-radius:16px;background:#F5F5F7;color:rgba(0,0,0,0.85);font-size:16px;line-height:1.5;border-bottom-left-radius:6px">${text}</div>`;
+  }
+  chatMessages.appendChild(row);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function addSubscriptionCard(scene, sentText) {
+  // Extract filled values
+  const topic = sentText.replace(scene.prefix + ' ', '').split(',')[0] || 'Subscription';
+  const details = sentText.replace(scene.prefix + ' ', '');
+
+  const row = document.createElement('div');
+  row.className = 'msg-row ai';
+  row.innerHTML = `
+    <div class="ark-card">
+      <div class="ark-card-header">
+        <span class="header-label">Subscription</span>
+        <div class="header-more">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <circle cx="4" cy="8" r="1.2" fill="rgba(60,60,67,0.45)"/>
+            <circle cx="8" cy="8" r="1.2" fill="rgba(60,60,67,0.45)"/>
+            <circle cx="12" cy="8" r="1.2" fill="rgba(60,60,67,0.45)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="ark-card-content">
+        <div class="ark-card-title">${topic.trim()}</div>
+        <div class="ark-card-desc">${details.trim()}, Start from tomorrow</div>
+        <div class="ark-card-status">
+          <div class="status-dot"></div>
+          <span class="status-text">Subscribed</span>
+        </div>
+      </div>
+    </div>`;
+  chatMessages.appendChild(row);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// ==========================================
+// iOS 风格时间滚轮选择器
+// ==========================================
+let pickerState = { period: 0, hour: 8, minute: 0 };
+const periods = ['AM', 'PM'];
+
+function openTimePicker() {
+  const popup = document.getElementById('timePickerPopup');
+  optionsPopup.classList.remove('visible');
+
+  initPickerColumn('pickerPeriod', 'periodScroll', periods, pickerState.period, (i) => { pickerState.period = i; });
+  const hours = Array.from({length:12}, (_,i) => String(i === 0 ? 12 : i));
+  initPickerColumn('pickerHour', 'hourScroll', hours, pickerState.hour, (i) => { pickerState.hour = i; });
+  const minutes = Array.from({length:60}, (_,i) => String(i).padStart(2,'0'));
+  initPickerColumn('pickerMinute', 'minuteScroll', minutes, pickerState.minute, (i) => { pickerState.minute = i; });
+
+  popup.classList.add('visible');
+}
+
+function initPickerColumn(containerId, scrollId, items, selectedIndex, onSelect) {
+  const container = document.getElementById(containerId);
+  const scrollEl = document.getElementById(scrollId);
+  const itemHeight = 36;
+  const centerOffset = 2;
+
+  let html = '';
+  for (let i = 0; i < centerOffset; i++) html += `<div class="picker-item" style="height:${itemHeight}px"></div>`;
+  items.forEach((item, i) => {
+    html += `<div class="picker-item" data-index="${i}" style="height:${itemHeight}px">${item}</div>`;
+  });
+  for (let i = 0; i < centerOffset; i++) html += `<div class="picker-item" style="height:${itemHeight}px"></div>`;
+  scrollEl.innerHTML = html;
+
+  let currentIndex = selectedIndex;
+
+  function scrollTo(index, animate) {
+    currentIndex = Math.max(0, Math.min(items.length - 1, index));
+    const offset = -currentIndex * itemHeight;
+    scrollEl.style.transition = animate ? 'transform 0.3s cubic-bezier(0.23, 1, 0.32, 1)' : 'none';
+    scrollEl.style.transform = `translateY(${offset}px)`;
+    updateStyles();
+    onSelect(currentIndex);
+  }
+
+  function updateStyles() {
+    scrollEl.querySelectorAll('.picker-item[data-index]').forEach(el => {
+      const idx = parseInt(el.dataset.index);
+      const diff = Math.abs(idx - currentIndex);
+      el.classList.toggle('selected', diff === 0);
+      el.classList.toggle('near', diff === 1);
+    });
+  }
+
+  let startY = 0, startOff = 0, isDragging = false;
+  function onStart(e) {
+    isDragging = true;
+    startY = e.touches ? e.touches[0].clientY : e.clientY;
+    startOff = -currentIndex * itemHeight;
+    scrollEl.style.transition = 'none';
+  }
+  function onMove(e) {
+    if (!isDragging) return;
+    e.preventDefault();
+    const y = e.touches ? e.touches[0].clientY : e.clientY;
+    scrollEl.style.transform = `translateY(${startOff + y - startY}px)`;
+  }
+  function onEnd() {
+    if (!isDragging) return;
+    isDragging = false;
+    const cur = parseFloat(scrollEl.style.transform.replace(/[^-\d.]/g, '')) || 0;
+    scrollTo(Math.round(-cur / itemHeight), true);
+  }
+
+  container.addEventListener('mousedown', onStart);
+  container.addEventListener('touchstart', onStart, {passive: true});
+  document.addEventListener('mousemove', onMove);
+  document.addEventListener('touchmove', onMove, {passive: false});
+  document.addEventListener('mouseup', onEnd);
+  document.addEventListener('touchend', onEnd);
+
+  scrollEl.addEventListener('click', (e) => {
+    const item = e.target.closest('.picker-item[data-index]');
+    if (item) scrollTo(parseInt(item.dataset.index), true);
+  });
+
+  scrollTo(selectedIndex, false);
+}
+
+function closeTimePicker() {
+  document.getElementById('timePickerPopup').classList.remove('visible');
+  activeSlotKey = null;
+  renderInputSlots();
+}
+
+function confirmTime() {
+  const period = periods[pickerState.period];
+  const hourVal = pickerState.hour === 0 ? 12 : pickerState.hour;
+  const minuteVal = String(pickerState.minute).padStart(2, '0');
+  const timeStr = `${period} ${hourVal}:${minuteVal}`;
+
+  selectedValues['subTimepoint'] = timeStr;
+  document.getElementById('timePickerPopup').classList.remove('visible');
+  activeSlotKey = null;
+
+  renderInputSlots();
+  updateDimensionPanel();
+  updateStepIndicator('filling');
+}
+
+// ==========================================
+// 输入监听 - 检测"我想要订阅"触发
+// ==========================================
+inputRich.addEventListener('input', function() {
+  if (currentScene) return;
+  const text = inputRich.textContent.trim();
+
+  for (const [key, scene] of Object.entries(SCENES)) {
+    if (scene.trigger && text.toLowerCase() === scene.trigger.toLowerCase()) {
+      currentScene = key;
+      selectedValues = {};
+      activeSlotKey = null;
+      skippedSlots.clear();
+      freeText = '';
+      sceneBadge.textContent = scene.name;
+
+      renderInputSlots();
+      updateDimensionPanel();
+      updateStepIndicator('slots');
+
+      // Update keyboard suggestion bar
+      const sugBar = document.querySelector('.kb-suggestion-bar');
+      if (sugBar) {
+        sugBar.innerHTML = `
+          <div class="sug" style="color:rgba(0,0,0,0.3);cursor:default">Tap a slot above to fill in</div>
+        `;
+      }
+
+      const firstDim = scene.dimensions[0];
+      if (firstDim) {
+        setTimeout(() => openSlotOptions(firstDim.key), 400);
+      }
+      return;
+    }
+  }
+});
+
+sendBtn.addEventListener('click', sendMessage);
+
+// 点击外部关闭选项（排除键盘区域）
+document.addEventListener('click', (e) => {
+  if (e.target.closest('.ios-keyboard')) return; // don't close when clicking keyboard
+  if (!e.target.closest('.options-popup') && !e.target.closest('.slot-empty') && !e.target.closest('.slot-filled')) {
+    if (optionsPopup.classList.contains('visible')) {
+      closeOptions();
+    }
+  }
+});
+
+// Enter 键发送 & 物理键盘支持
+document.addEventListener('keydown', (e) => {
+  if (!isKeyboardVisible) return;
+
+  // Enter to send
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+    return;
+  }
+
+  // In scene mode, intercept physical keyboard and use same logic as on-screen keyboard
+  if (currentScene) {
+    e.preventDefault();
+    if (e.key === 'Backspace') {
+      typeBackspace();
+    } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+      typeChar(e.key);
+    }
+    return;
+  }
+});
+
+// ==========================================
+// Clickable iOS Keyboard
+// ==========================================
+let isShifted = true; // start with shift on (capitalize first letter)
+
+function buildKeyboard() {
+  const rows = [
+    ['q','w','e','r','t','y','u','i','o','p'],
+    ['a','s','d','f','g','h','j','k','l'],
+    ['shift','z','x','c','v','b','n','m','del'],
+    ['123','emoji','globe','space','send']
+  ];
+
+  rows.forEach((row, ri) => {
+    const rowEl = document.getElementById(`kbRow${ri+1}`);
+    if (!rowEl) return;
+    rowEl.innerHTML = '';
+    row.forEach(key => {
+      const btn = document.createElement('div');
+      btn.className = 'kb-key';
+
+      if (key === 'shift') {
+        btn.classList.add('dark');
+        btn.style.minWidth = '42px';
+        btn.innerHTML = '⇧';
+        btn.onclick = () => { isShifted = !isShifted; buildKeyboard(); };
+      } else if (key === 'del') {
+        btn.classList.add('dark');
+        btn.style.minWidth = '42px';
+        btn.innerHTML = '⌫';
+        btn.onclick = () => typeBackspace();
+      } else if (key === 'space') {
+        btn.classList.add('space');
+        btn.textContent = 'space';
+        btn.onclick = () => typeChar(' ');
+      } else if (key === 'send') {
+        btn.classList.add('send-key');
+        btn.textContent = 'send';
+        btn.onclick = () => sendMessage();
+      } else if (key === '123') {
+        btn.classList.add('dark');
+        btn.style.minWidth = '42px';
+        btn.textContent = '123';
+      } else if (key === 'emoji') {
+        btn.classList.add('dark');
+        btn.style.minWidth = '34px'; btn.style.fontSize = '20px';
+        btn.textContent = '😊';
+      } else if (key === 'globe') {
+        btn.classList.add('dark');
+        btn.style.minWidth = '34px'; btn.style.fontSize = '16px';
+        btn.textContent = '🌐';
+      } else {
+        const ch = isShifted ? key.toUpperCase() : key;
+        btn.textContent = ch;
+        btn.style.flex = '1';
+        btn.onclick = () => {
+          typeChar(ch);
+          if (isShifted) { isShifted = false; buildKeyboard(); }
+        };
+      }
+      rowEl.appendChild(btn);
+    });
+  });
+}
+
+// ==========================================
+// Check if freeText matches any remaining slot's options
+// ==========================================
+function checkFreeTextMatchSlots() {
+  if (!currentScene) return;
+  const scene = SCENES[currentScene];
+  const ft = freeText.toLowerCase();
+
+  scene.dimensions.forEach(dim => {
+    if (selectedValues[dim.key] || skippedSlots.has(dim.key)) return;
+
+    // For time picker slots, match common time patterns
+    if (dim.timePicker) {
+      const timePatterns = /(\d{1,2}:\d{2}|\d{1,2}\s*(am|pm|AM|PM)|morning|afternoon|evening|night|noon|midnight)/i;
+      if (timePatterns.test(ft)) {
+        skippedSlots.add(dim.key);
+        updateDimensionPanel();
+      }
+      return;
+    }
+
+    // For regular slots, check if freeText contains any option
+    for (const opt of dim.options) {
+      if (ft.includes(opt.toLowerCase())) {
+        skippedSlots.add(dim.key);
+        updateDimensionPanel();
+        break;
+      }
+    }
+  });
+}
+
+function typeChar(ch) {
+  if (currentScene) {
+    // If a slot popup is showing, dismiss it (skip that slot) on first keystroke
+    if (activeSlotKey) {
+      dismissActiveSlot();
+    }
+    // Append char to freeText and re-render
+    freeText += ch;
+    checkFreeTextMatchSlots();
+    renderInputSlots();
+    return;
+  }
+
+  const sel = window.getSelection();
+  inputRich.focus();
+  const current = inputRich.textContent;
+  inputRich.textContent = current + ch;
+  const range = document.createRange();
+  range.selectNodeContents(inputRich);
+  range.collapse(false);
+  sel.removeAllRanges();
+  sel.addRange(range);
+
+  inputRich.dispatchEvent(new Event('input'));
+}
+
+function typeBackspace() {
+  if (currentScene) {
+    if (freeText.length > 0) {
+      freeText = freeText.slice(0, -1);
+      checkFreeTextMatchSlots();
+      renderInputSlots();
+    }
+    return;
+  }
+  const current = inputRich.textContent;
+  if (current.length > 0) {
+    inputRich.textContent = current.slice(0, -1);
+    const sel = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(inputRich);
+    range.collapse(false);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    inputRich.dispatchEvent(new Event('input'));
+  }
+}
+
+function typeSuggestion(word) {
+  if (currentScene) return;
+  const current = inputRich.textContent;
+  const needsSpace = current.length > 0 && !current.endsWith(' ');
+  inputRich.textContent = current + (needsSpace ? ' ' : '') + word;
+  const sel = window.getSelection();
+  const range = document.createRange();
+  range.selectNodeContents(inputRich);
+  range.collapse(false);
+  sel.removeAllRanges();
+  sel.addRange(range);
+  inputRich.dispatchEvent(new Event('input'));
+}
+
+// Build keyboard on load
+buildKeyboard();
+
+// Bind input simple click
+inputSimple.addEventListener('click', activateInput);
+
+// Detect iframe embed
+if (window !== window.parent) {
+  document.body.classList.add('embedded');
+}
+
+// Portfolio preview: replay the original subscription interaction automatically.
+if (new URLSearchParams(window.location.search).has('autoplay') &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+  (async () => {
+    await pause(1000);
+    activateInput();
+    await pause(700);
+    for (const char of 'I want to subscribe') {
+      typeChar(char);
+      await pause(105);
+    }
+    await pause(1200);
+    selectOption('subContent', 'Tech News');
+    await pause(1050);
+    selectOption('subFrequency', 'Every Day');
+    await pause(1050);
+    confirmTime();
+    await pause(3200);
+    window.location.reload();
+  })();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+.question-break{min-height:min(78svh,760px);background:#f5f7fb;color:#1d1d1f;display:grid;place-items:center;padding:84px 30px;scroll-margin-top:56px;border-block:1px solid #e8ecf2}
+.question-break-inner{width:min(100%,1060px)}
+.question-break-inner>span{display:block;color:#6e6e73;font-size:14px;letter-spacing:.04em;margin-bottom:28px}
+.question-break h2{font-size:clamp(42px,5.8vw,76px);line-height:1.24;letter-spacing:-.055em;margin:0;max-width:1000px;font-weight:600}
+.question-break h2 span{color:#0071e3;position:relative}
+.question-break h2 span:after{content:'';position:absolute;height:3px;background:#0071e3;bottom:-5px;left:0;right:0;border-radius:3px}
+.question-break p{color:#6e6e73;font-size:16px;margin:34px 0 22px}
+.question-break a{display:inline-block;color:#0071e3;font-size:16px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
+.reader-pause{background:#f5f5f7;border-radius:22px;padding:38px 42px;margin:50px 0 80px;display:flex;flex-direction:column;gap:10px}
+.reader-pause span{font-size:13px;color:#86868b;font-weight:600}
+.reader-pause strong{font-size:clamp(25px,3vw,37px);line-height:1.25;letter-spacing:-.04em;font-weight:600}
+.reader-pause small{font-size:15px;color:#6e6e73}
+@media(max-width:700px){.question-break{min-height:68svh;padding:72px 24px}.question-break h2{font-size:clamp(36px,9vw,46px)}.reader-pause{padding:28px 24px;margin:35px 0 55px}}

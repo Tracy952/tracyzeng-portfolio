@@ -1,0 +1,219 @@
+/*
+ * QQ-GenUI Color Tokens · 项目唯一颜色 Token 文件
+ *
+ * 本文件即颜色 Token 权威源（开发侧锁定，禁止增删 token 名）
+ * 主题：仅 Light（Dark 主题如有需要由客户端原生层处理，本工程不再维护）
+ *
+ * 用法（必须带降级值）：
+ *   color: var(--text_primary, #000000);
+ *   background: var(--bg_bottom_light, #FFFFFF);
+ *
+ * Token 共 146 个，按 12 大类组织：
+ *   文字 14（含 text_vip）· 背景 18（含 bg_toast_nonopaque）· 图标 10 · 品牌 4（含 brand_vip）· 反馈 4 · 填充 14
+ *   边框 5 · 蒙层 7（含 overlay_error）· 彩色 Tag 16 · 按钮 45（bg/text/border × primary/secondary/error/ghost/vip × default/pressed/disable）
+ *   气泡 7 · 阴影 2（shadow_menu / shadow_tooltip）
+ *
+ * 排序原则：
+ *   · 文字：按视觉层级紧邻排（primary→primary_light→secondary→secondary_light→tertiary）
+ *   · 背景：通用 bottom→middle→top 层级 + nav 专属 + aio 层级 + toast 专属
+ *   · 图标/填充/蒙层：通用→专属，alpha 递增
+ *   · 按钮：bg→text→border 三大维度，每维度 primary→secondary→error→ghost × default→pressed→disable
+ *
+ * 注释中的 rgba 为权威色值（已按注释百分比校准 alpha）。
+ */
+
+:root {
+
+  /* ==================== 文字 Text（14） ==================== */
+  --text_primary: rgba(0, 0, 0, 0.9);                  /* 主要文字 */
+  --text_primary_light: rgba(60, 60, 67, 0.76);        /* 浅色模式专用主要文字（仅特定主题生效） */
+  --text_secondary: rgba(60, 60, 67, 0.56);            /* 次要文字 */
+  --text_secondary_light: rgba(60, 60, 67, 0.25);      /* 浅色模式专用次要文字 */
+  --text_tertiary: rgba(60, 60, 67, 0.25);             /* 输入框预填占位的三级文字（如"请输入密码"） */
+  --text_nav_primary: rgba(0, 0, 0, 1);                /* 一级顶部导航栏的文字 */
+  --text_nav_secondary: rgba(0, 0, 0, 0.9);            /* 二级顶部导航栏的文字（AIO、设置、二三级页面） */
+  --text_tabbar_primary: rgba(0, 0, 0, 0.9);           /* 底部 Tab 栏文字 */
+  --text_allwhite_primary: rgba(255, 255, 255, 1);     /* 任何主题都保持白色的主要文字 */
+  --text_allwhite_secondary: rgba(255, 255, 255, 0.8); /* 任何主题都保持白色的次要文字 */
+  --text_allwhite_tertiary: rgba(255, 255, 255, 0.5);  /* 任何主题都保持白色的三级文字 */
+  --text_link: rgba(33, 76, 165, 1);                   /* 链接文字 */
+  --text_link_qzone: rgba(6, 32, 90, 0.8);             /* QQ 空间链接文字 */
+  --text_vip: rgba(185, 125, 51, 1);                   /* #B97D33 VIP 文字色：金底强调字 / 白底 VIP 标识等场景；与 --brand_vip #FEDF9C 金背景搭配 */
+
+  /* ==================== 背景 Background（18） ==================== */
+  /* 通用底层（light → standard → brand → dark 视觉深度递进） */
+  --bg_bottom_light: rgba(255, 255, 255, 1);           /* 底层背景：页面全局背景（偏白） */
+  --bg_bottom_standard: rgba(240, 240, 242, 1);        /* 底层背景：页面全局背景（有点灰） */
+  --bg_bottom_brand: rgba(240, 240, 242, 1);           /* 底层背景：带品牌色倾向的页面全局背景 */
+  --bg_bottom_dark: rgba(0, 0, 0, 1);                  /* 底层背景：纯深色页面全局背景 */
+  /* 通用中间层 */
+  --bg_middle_light: rgba(255, 255, 255, 1);           /* 中间层背景：白色半屏浮层、分享面板 */
+  --bg_middle_standard: rgba(245, 246, 250, 1);        /* 中间层背景（标准） */
+  /* 通用顶层 */
+  --bg_top_light: rgba(255, 255, 255, 1);              /* 顶层容器背景：弹窗 / 新手引导气泡 / Toast / 右上角加号面板 */
+  --bg_top_dark: rgba(0, 0, 0, 0.7);                   /* 顶层容器背景：暗色新手引导 */
+  /* 导航专属（顶部 → AIO → 底部） */
+  --bg_nav_primary: rgba(0, 153, 255, 1);              /* 一级导航栏背景 */
+  --bg_nav_secondary: rgba(255, 255, 255, 1);          /* 顶部二级 / 三级导航栏背景 */
+  --bg_nav_aio: rgba(240, 240, 242, 0.9);              /* AIO 导航栏背景 */
+  --bg_nav_bottom: rgba(243, 243, 247, 0.8);           /* 底部导航 / 底部操作区背景（消息列表 / 资料卡），高斯模糊 80 */
+  --bg_nav_bottom_aio: rgba(246, 246, 246, 0.8);       /* AIO 底部导航 */
+  /* AIO 背景层级 */
+  --bg_aio_01: rgba(240, 240, 242, 1);                 /* AIO 背景色层级 1 */
+  --bg_aio_02: rgba(240, 240, 242, 1);                 /* AIO 背景色层级 2 */
+  --bg_aio_03: rgba(240, 240, 242, 1);                 /* AIO 背景色层级 3 */
+  --bg_aio_04: rgba(240, 240, 242, 1);                 /* AIO 背景色层级 4 */
+  /* Toast 专属 */
+  --bg_toast_nonopaque: rgba(0, 0, 0, 0.6);            /* Toast 容器专属底色（半透明）：60% 黑色，配合 backdrop-filter blur(40px) */
+
+  /* ==================== 图标 Icon（10） ==================== */
+  /* 通用 */
+  --icon_primary: rgba(26, 26, 26, 1);                 /* 主要图标 */
+  --icon_secondary: rgba(146, 146, 150, 1);            /* 次要图标 */
+  --icon_tertiary: rgba(204, 204, 206, 1);             /* 极弱辅助图标，很少使用 */
+  --icon_allwhite_primary: rgba(255, 255, 255, 1);     /* 任何主题都保持白色的图标 */
+  /* 导航专属 */
+  --icon_nav_primary: rgba(0, 0, 0, 1);                /* 一级导航栏图标 */
+  --icon_nav_secondary: rgba(26, 26, 26, 1);           /* 二级导航栏图标 */
+  --icon_tabbar_primary: rgba(26, 26, 26, 1);          /* 底部 Tab 栏主图标 */
+  /* AIO 专属 */
+  --icon_aio_nav_active: rgba(0, 153, 255, 1);         /* AIO 导航激活态图标 */
+  --icon_aio_toolbar_active: rgba(0, 153, 255, 1);     /* AIO 工具栏激活态图标 */
+  --icon_aio_toolbar_normal: rgba(26, 26, 26, 1);      /* AIO 工具栏默认态图标 */
+
+  /* ==================== 品牌 Brand（4） ==================== */
+  --brand_standard: rgba(0, 153, 255, 1);              /* 标准品牌色 */
+  --brand_light: rgba(0, 153, 255, 0.2);               /* 浅品牌色 */
+  --on_brand_primary: rgba(255, 255, 255, 1);          /* 叠加在品牌色上的元素（开关圆形、checkbox 图标等，不含品牌按钮文字） */
+  --brand_vip: rgba(254, 223, 156, 1);                 /* #FEDF9C VIP 品牌色：商业化 / 会员 / 运营营销场景专用（金色） */
+
+  /* ==================== 反馈 Feedback（4 · 不追随主题） ==================== */
+  --feedback_normal: rgba(0, 153, 255, 1);             /* 普通反馈色（蓝） */
+  --feedback_success: rgba(21, 209, 115, 1);           /* 成功 */
+  --feedback_warning: rgba(255, 179, 0, 1);            /* 警示 */
+  --feedback_error: rgba(247, 76, 48, 1);              /* 强提醒 / 红点 / 删除 / 强提示 */
+
+  /* ==================== 填充 Fill（14） ==================== */
+  /* 通用 standard（按用途分组） */
+  --fill_standard_primary: rgba(13, 16, 49, 0.04);     /* 4% 蓝色，搜索框 / 输入框 / 轻量品牌色相填充 */
+  --fill_standard_secondary: rgba(0, 0, 0, 0.1);       /* 通用填充色：卡片、卡片上的卡片 */
+  --fill_standard_brand: rgba(0, 81, 254, 0.04);       /* 4% 蓝色，搜索框轻量品牌色背景填充 */
+  --fill_standard_quaternary: rgba(0, 0, 0, 0.15);     /* 15% 黑色，图片上的黑色半透明元素 */
+  --fill_standard_extra: rgba(0, 0, 0, 0.02);          /* 2% 黑色，频道卡片式列表 */
+  /* 通用 light */
+  --fill_light_primary: rgba(255, 255, 255, 1);        /* 100% 白色，通栏列表（增值主题为 0% 全透明） */
+  --fill_light_secondary: rgba(255, 255, 255, 1);      /* 通用填充：非通栏（卡片式）列表 / 卡片 / 白色搜索框 */
+  --fill_light_tertiary: rgba(255, 255, 255, 0.8);     /* 浅色第三级 */
+  /* 静态 allblack */
+  --fill_allblack_weak: rgba(102, 102, 102, 0.34);     /* 静态填充：全主题固定弱黑 */
+  --fill_allblack_medium: rgba(0, 0, 0, 0.34);         /* 静态填充：全主题固定中黑 */
+  --fill_allblack_strong: rgba(0, 0, 0, 0.5);          /* 静态填充：全主题固定强黑 */
+  /* 静态 allwhite */
+  --fill_allwhite_weak: rgba(255, 255, 255, 0.14);     /* 静态填充：全主题固定弱白 */
+  --fill_allwhite_medium: rgba(255, 255, 255, 0.2);    /* 静态填充：全主题固定中白 */
+  --fill_allwhite_strong: rgba(255, 255, 255, 0.3);    /* 静态填充：全主题固定强白 */
+
+  /* ==================== 边框 Border（5） ==================== */
+  /* 通用（默认分割线使用 --border_standard） */
+  --border_standard: rgba(0, 0, 0, 0.1);               /* 标准分割线（10% 黑，默认） */
+  --border_light: rgba(0, 0, 0, 0.05);                 /* 浅分割线（5% 黑） */
+  --border_superlight: rgba(255, 255, 255, 1);         /* 白色分割线 */
+  /* 静态 */
+  --border_allwhite_weak: rgba(255, 255, 255, 0.2);    /* 浅色分割线（全主题固定） */
+  --border_allwhite_strong: rgba(255, 255, 255, 0.8);  /* 强分割线（全主题固定） */
+
+  /* ==================== 蒙层 Overlay（7 · 按 alpha 递增） ==================== */
+  --overlay_light: rgba(0, 77, 255, 0.04);             /* 4% 蓝色，目前仅在消息置顶中常用 */
+  --overlay_surface_bg: rgba(0, 0, 0, 0.04);           /* 4% 黑色，容器上描述可操作控件背景色，夜间为白色半透明 */
+  --overlay_standard_primary: rgba(0, 0, 0, 0.1);      /* 10% 黑色，按下态（弹窗 / 浮层 / actionsheet / 列表）夜间为亮 */
+  --overlay_standard_secondary: rgba(0, 0, 0, 0.14);   /* 按下态次级浮层 */
+  --overlay_dark: rgba(0, 0, 0, 0.5);                  /* 50% 黑色，弹窗 / 浮层背后的蒙层 */
+  --overlay_surface_fg: rgba(0, 0, 0, 0.6);            /* 60% 黑色，容器上描述可操作控件前景色，夜间为白色 */
+  --overlay_error: #FFEFF1;                            /* 新增 Token：错误/警告通知栏底色 */
+
+  /* ==================== 新增 Token：彩色 Tag 系列（16） ==================== */
+  --tag_color_blue: #0099FF;                           /* 新增 Token：蓝色 Tag 文字/图标色 */
+  --tag_color_blue_bg: rgba(0, 153, 255, 0.10);       /* 新增 Token：蓝色 Tag 背景 */
+  --tag_color_navy_blue: #0066CC;                     /* 新增 Token：深蓝 Tag 文字/图标色 */
+  --tag_color_navy_blue_bg: rgba(51, 133, 255, 0.10); /* 新增 Token：深蓝 Tag 背景 */
+  --tag_color_purple: #8566FF;                        /* 新增 Token：紫色 Tag 文字/图标色 */
+  --tag_color_purple_bg: rgba(133, 102, 255, 0.10);   /* 新增 Token：紫色 Tag 背景 */
+  --tag_color_green: #15D173;                         /* 新增 Token：绿色 Tag 文字/图标色 */
+  --tag_color_green_bg: rgba(21, 209, 115, 0.10);     /* 新增 Token：绿色 Tag 背景 */
+  --tag_color_pink: #FF66B3;                          /* 新增 Token：粉红 Tag 文字/图标色 */
+  --tag_color_pink_bg: rgba(255, 102, 179, 0.10);     /* 新增 Token：粉红 Tag 背景 */
+  --tag_color_red: #FF5967;                           /* 新增 Token：红色 Tag 文字/图标色 */
+  --tag_color_red_bg: rgba(255, 89, 103, 0.10);       /* 新增 Token：红色 Tag 背景 */
+  --tag_color_orange: #FF8D40;                        /* 新增 Token：橙色 Tag 文字/图标色 */
+  --tag_color_orange_bg: rgba(255, 141, 64, 0.10);    /* 新增 Token：橙色 Tag 背景 */
+  --tag_color_yellow: #FFB300;                        /* 新增 Token：黄色 Tag 文字/图标色 */
+  --tag_color_yellow_bg: rgba(255, 179, 0, 0.10);     /* 新增 Token：黄色 Tag 背景 */
+
+  /* ==================== 按钮背景 Button BG（15） ==================== */
+  --button_bg_primary_default: rgba(0, 153, 255, 1);        /* 一级按钮背景 · 默认 */
+  --button_bg_primary_pressed: rgba(0, 138, 229, 1);        /* 一级按钮背景 · 按下 */
+  --button_bg_primary_disable: rgba(0, 153, 255, 0.5);      /* 一级按钮背景 · 不可点击 */
+  --button_bg_secondary_default: rgba(255, 255, 255, 0);    /* 二级按钮背景 · 默认 */
+  --button_bg_secondary_pressed: rgba(204, 204, 204, 0.3);  /* 二级按钮背景 · 按下 */
+  --button_bg_secondary_disable: rgba(255, 255, 255, 0);    /* 二级按钮背景 · 不可点击 */
+  --button_bg_error_default: rgba(255, 255, 255, 0);        /* 错误按钮背景 · 默认 */
+  --button_bg_error_pressed: rgba(204, 204, 204, 0.3);      /* 错误按钮背景 · 按下 */
+  --button_bg_error_disable: rgba(255, 255, 255, 0);        /* 错误按钮背景 · 不可点击 */
+  --button_bg_ghost_default: rgba(255, 255, 255, 0);        /* 幽灵按钮背景 · 默认 */
+  --button_bg_ghost_pressed: rgba(255, 255, 255, 0.2);      /* 幽灵按钮背景 · 按下 */
+  --button_bg_ghost_disable: rgba(255, 255, 255, 0);        /* 幽灵按钮背景 · 不可点击 */
+  --button_bg_vip_default: rgba(254, 223, 156, 1);          /* VIP 按钮背景 · 默认（商业化/会员/运营场景金色 #FEDF9C） */
+  --button_bg_vip_pressed: rgba(229, 200, 140, 1);          /* VIP 按钮背景 · 按下（默认色 HSL 亮度 -7%） */
+  --button_bg_vip_disable: rgba(254, 223, 156, 0.5);        /* VIP 按钮背景 · 不可点击（50% alpha，与 primary disable 对齐） */
+
+  /* ==================== 按钮文字 Button Text（15） ==================== */
+  --button_text_primary_default: rgba(255, 255, 255, 1);    /* 一级按钮文字 · 默认 */
+  --button_text_primary_pressed: rgba(255, 255, 255, 1);    /* 一级按钮文字 · 按下 */
+  --button_text_primary_disable: rgba(255, 255, 255, 0.5);  /* 一级按钮文字 · 不可点击 */
+  --button_text_secondary_default: rgba(0, 0, 0, 1);        /* 二级按钮文字 · 默认 */
+  --button_text_secondary_pressed: rgba(0, 0, 0, 1);        /* 二级按钮文字 · 按下 */
+  --button_text_secondary_disable: rgba(0, 0, 0, 0.3);      /* 二级按钮文字 · 不可点击 */
+  --button_text_error_default: rgba(247, 76, 48, 1);        /* 错误按钮文字 · 默认 */
+  --button_text_error_pressed: rgba(247, 76, 48, 1);        /* 错误按钮文字 · 按下 */
+  --button_text_error_disable: rgba(247, 76, 48, 0.3);      /* 错误按钮文字 · 不可点击 */
+  --button_text_ghost_default: rgba(255, 255, 255, 1);      /* 幽灵按钮文字 · 默认 */
+  --button_text_ghost_pressed: rgba(255, 255, 255, 1);      /* 幽灵按钮文字 · 按下 */
+  --button_text_ghost_disable: rgba(255, 255, 255, 0.3);    /* 幽灵按钮文字 · 不可点击 */
+  --button_text_vip_default: rgba(0, 0, 0, 1);              /* VIP 按钮文字 · 默认（金底纯黑字，对比度满足 WCAG AA） */
+  --button_text_vip_pressed: rgba(0, 0, 0, 1);              /* VIP 按钮文字 · 按下（同默认） */
+  --button_text_vip_disable: rgba(0, 0, 0, 0.5);            /* VIP 按钮文字 · 不可点击（50% 黑） */
+
+  /* ==================== 按钮描边 Button Border（15） ==================== */
+  --button_border_primary_default: rgba(255, 255, 255, 0);   /* 一级按钮描边 · 默认 */
+  --button_border_primary_pressed: rgba(255, 255, 255, 0);   /* 一级按钮描边 · 按下 */
+  --button_border_primary_disable: rgba(255, 255, 255, 0);   /* 一级按钮描边 · 不可点击 */
+  --button_border_secondary_default: rgba(60, 60, 67, 0.25); /* 二级按钮描边 · 默认 */
+  --button_border_secondary_pressed: rgba(60, 60, 67, 0.25); /* 二级按钮描边 · 按下 */
+  --button_border_secondary_disable: rgba(60, 60, 67, 0.12); /* 二级按钮描边 · 不可点击 */
+  --button_border_error_default: rgba(60, 60, 67, 0.25);     /* 错误按钮描边 · 默认 */
+  --button_border_error_pressed: rgba(60, 60, 67, 0.25);     /* 错误按钮描边 · 按下 */
+  --button_border_error_disable: rgba(60, 60, 67, 0.12);     /* 错误按钮描边 · 不可点击 */
+  --button_border_ghost_default: rgba(255, 255, 255, 0.5);   /* 幽灵按钮描边 · 默认 */
+  --button_border_ghost_pressed: rgba(255, 255, 255, 0.5);   /* 幽灵按钮描边 · 按下 */
+  --button_border_ghost_disable: rgba(255, 255, 255, 0.2);   /* 幽灵按钮描边 · 不可点击 */
+  --button_border_vip_default: rgba(255, 255, 255, 0);       /* VIP 按钮描边 · 默认（与 primary 一致：透明无描边） */
+  --button_border_vip_pressed: rgba(255, 255, 255, 0);       /* VIP 按钮描边 · 按下 */
+  --button_border_vip_disable: rgba(255, 255, 255, 0);       /* VIP 按钮描边 · 不可点击 */
+
+  /* ==================== 气泡 Bubble（7） ==================== */
+  --bubble_guest: rgba(255, 255, 255, 1);                   /* 访客气泡背景 */
+  --bubble_guest_text_primary: rgba(26, 28, 30, 1);         /* 访客气泡主文字 */
+  --bubble_guest_text_secondary: rgba(144, 144, 148, 1);    /* 访客气泡次文字 */
+  --bubble_host_top: rgba(0, 153, 255, 1);                  /* 本人气泡渐变顶色 */
+  --bubble_host_bottom: rgba(0, 153, 255, 1);               /* 本人气泡渐变底色 */
+  --bubble_host_text_primary: rgba(255, 255, 255, 1);       /* 本人气泡主文字 */
+  --bubble_host_text_link: rgba(255, 255, 255, 1);          /* 本人气泡链接文字 */
+
+  /* ==================== 阴影 Shadow（2） ====================
+   * QQ-GenUI 体系阴影使用极为克制：仅 Menu / Dropdown / Tooltip 弹层使用 box-shadow；
+   * Card / Dialog / ActionSheet / HSO / Toast 等通过背景色层级 + 圆角 + 描边建立分层。
+   * 原则：仅"悬浮/弹出"语义；Y 轴向下偏移 + 弱模糊 + 不透明度 ≤ 12%；禁止硬编码 box-shadow。
+   * ============================================================ */
+  --shadow_menu: 0 4px 12px rgba(0, 0, 0, 0.12);            /* 菜单/下拉浮层专属阴影（Menu、DataFilter Dropdown） */
+  --shadow_tooltip: 0 2px 6px rgba(0, 0, 0, 0.10);          /* 新增 Token：提示气泡 Tooltip 专属轻量阴影（比 menu 更浅、模糊更小，强调"贴附锚点"语义） */
+}

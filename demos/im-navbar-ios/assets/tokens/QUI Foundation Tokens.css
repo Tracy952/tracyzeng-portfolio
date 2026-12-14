@@ -1,0 +1,249 @@
+/*
+ * ============================================================
+ *  QQ-GenUI Tokens (CSS Custom Properties)
+ *  Source: json/index.json
+ * ============================================================
+ *
+ *  本文件定义设备参数、字体、间距、圆角等非颜色 Token。
+ *  颜色 Token（含阴影 shadow_menu / shadow_tooltip）详见 Tokens/QUI Color Tokens.css（仅 Light，146 个）。
+ *
+ *  使用方法：
+ *    1. 在 HTML 中引入 QUI Foundation Tokens.css + QUI Color Tokens.css
+ *    2. 通过 var(--token-name, 降级值) 使用所有样式变量
+ */
+
+/* ————————————————————————————————————
+   0. 设备与基础
+   ———————————————————————————————————— */
+:root {
+  /* 设备参数 (iPhone 14 Pro Max) */
+  --device-width: 428px;
+  --device-screen-height: 926px;
+  --device-status-bar-height: 54px;
+  --device-home-bar-height: 34px;
+  --device-home-bar-indicator-width: 144px;
+  --device-home-bar-indicator-height: 5px;
+  --device-home-bar-indicator-radius: 2.5px;
+  --device-platform: "iOS";
+  --device-font: "PingFang SC", -apple-system, "Helvetica Neue", sans-serif;
+}
+
+/* ————————————————————————————————————
+   1. 字体 Token (Typography) — 双系统
+   ————————————————————————————————————
+ *
+ * ══════════════════════════════════════════════════════════
+ * 双系统差异与适用边界（@MUST）
+ * ══════════════════════════════════════════════════════════
+ *
+ * QQ-GenUI 文字系统由两套独立的 Token 体系组成，**职责不可混用**：
+ *
+ *   ┌─────────────────────┬────────────────────────────────────────────┐
+ *   │ A. 组件文字系统      │ B. Markdown 文字系统                        │
+ *   ├─────────────────────┼────────────────────────────────────────────┤
+ *   │ 7 档 × R/M = 14 级  │ 7 级（h1/h2/h3_h6/body_bold/body/desc_bold/desc）│
+ *   │ 字重 400 / 500      │ 字重以 600 Semibold 为主，正文/描述 400      │
+ *   │ 行高 px 锁定        │ 行高 150% 弹性                              │
+ *   │ 命名: nav_titel_*   │ 命名: md_*                                  │
+ *   └─────────────────────┴────────────────────────────────────────────┘
+ *
+ * 【适用范围铁律 · 补集分配制】
+ *
+ *   规则：除 TextBlock 与 Markdown 内容外，页面上一切文字均走 A 系统。
+ *   ────────────────────────────────────────────────────────────────
+ *   ✅ B Markdown 文字系统  →  白名单（仅 2 类）
+ *        ① TextBlock 文本块组件渲染的文档型内容
+ *        ② Markdown 长文本内容（AI 输出 / 文章正文 / 富文本说明）
+ *
+ *   ✅ A 组件文字系统  →  兜底（B 之外的全部文字）
+ *        不论身处组件内部，还是页面散落的"裸文字"，一律必须走 A 系统。
+ *
+ *        ▸ 组件内文字（举例）：NavBar 标题 / Button 文案 / List 行标题
+ *        ▸ 页面非组件文字（举例）：空状态提示 / 引导浮层文案 / 页脚版权
+ *          （以上均必须走 A 系统，不得以"不属于任何组件"为由跳过）
+ *
+ *   ────────────────────────────────────────────────────────────────
+ *   📐 决策流（一步判定）：
+ *
+ *        是 TextBlock 或 Markdown 内容吗？
+ *          ├─ 是 → B 系统（md_*）
+ *          └─ 否 → A 系统（不必追问"它在哪个组件里"）
+ *
+ * 【@FORBIDDEN】
+ *   ⛔ 任何非 TextBlock / Markdown 文字使用 md_* token
+ *   ⛔ TextBlock / Markdown 内容使用 A 系统 token
+ *   ⛔ 同一文字节点混用 A、B 两套 token（字号走 A、字重走 B 等）
+ *   ⛔ 以"不属于任何组件 / 是页面裸文字"为由跳过 A 系统、用硬编码
+ *
+ * 关联 lint 规则：QUI_DESIGN_LINT_SKILL.md §4.6「Typography 双系统适用边界」
+ *
+ * ══════════════════════════════════════════════════════════
+ * A. 组件文字系统（7 档 × Regular/Medium = 14 级）
+ * ══════════════════════════════════════════════════════════
+ *
+ * 每档仅锁定 font-size + line-height，字重分 Regular(400) 和 Medium(500) 两档。
+ * 合法字号集：26 / 20 / 17 / 16 / 14 / 12 / 10 px
+ *
+ * 注：26px「超大字号标题」档常规组件慎用，仅大字标题等专属场景使用，
+ * 其他组件文字优先使用下方 6 档（20/17/16/14/12/10）。
+ *
+ *   Token                      字号   行高   字重   用途
+ *   nav_titel_large_regular    26px   32px   400    超大字号标题
+ *   nav_titel_large_medium     26px   32px   500    超大字号标题
+ *   nav_titel_regular          20px   28px   400    大字导航栏、大字标题
+ *   nav_titel_medium           20px   28px   500    大字导航栏、大字标题
+ *   titel_regular              17px   24px   400    一级标题、正文
+ *   titel_medium               17px   24px   500    一级标题、正文
+ *   titel_small_regular        16px   22px   400    仅用于特定场景
+ *   titel_small_medium         16px   22px   500    仅用于特定场景
+ *   description_regular        14px   20px   400    列表摘要、辅助说明、描述性文字
+ *   description_medium         14px   20px   500    列表摘要、辅助说明、描述性文字
+ *   tips_regular               12px   17px   400    提示性文字
+ *   tips_medium                12px   17px   500    提示性文字
+ *   tiny_regular               10px   14px   400    极小文字，仅特定场景
+ *   tiny_medium                10px   14px   500    极小文字，仅特定场景
+ *
+ * ══════════════════════════════════════════════════════════
+ * B. Markdown 文字系统（7 级）
+ * ══════════════════════════════════════════════════════════
+ *
+ *   Token             字号   行高    垂直边距   段落间距   字重          场景
+ *   md_h1             22px   150%   16、8      /         Semibold 600  一级标题
+ *   md_h2             20px   150%   12、8      /         Semibold 600  二级标题
+ *   md_h3_h6          18px   150%   12、8      /         Semibold 600  三、四...级标题
+ *                    ↑ 18px 仅用于多段落文档型内容（TextBlock H3/C3、Markdown h3-h6 标题），
+ *                      页面内零散原子化文字禁用 18px，须回退至 A 系统 17px（--typo-titel）
+ *   md_body_bold      17px   150%   8          16        Semibold 600  正文强调
+ *   md_body           17px   150%   8          16        Regular 400   正文
+ *   md_description_bold 14px   150%   8          16        Semibold 600  表格、代码等
+ *   md_description      14px   150%   8          16        Regular 400   思考、表格、代码等
+ *
+ */
+:root {
+  --font-family: "PingFang SC", -apple-system, "Helvetica Neue", sans-serif;
+
+  /* ── A. 组件文字系统 ── */
+  --typo-nav-titel-large: 26px;   /* 超大字号标题（仅大字标题专属场景） */
+  --typo-nav-titel:       20px;   /* 大字导航栏、大字标题 */
+  --typo-titel:           17px;   /* 一级标题、正文 */
+  --typo-titel-small:     16px;   /* 仅用于特定场景 */
+  --typo-description:     14px;   /* 列表摘要、辅助说明、描述性文字 */
+  --typo-tips:            12px;   /* 提示性文字 */
+  --typo-tiny:            10px;   /* 极小文字，仅特定场景 */
+
+  /* ── B. Markdown 文字系统 ── */
+  --typo-md-h1:           22px;   /* 新增 Token：Markdown 一级标题 */
+  --typo-md-h2:           20px;   /* 新增 Token：Markdown 二级标题 */
+  --typo-md-h3:           18px;   /* 新增 Token：Markdown 三~六级标题 */
+  --typo-md-body:         17px;   /* 新增 Token：Markdown 正文 */
+  --typo-md-description:  14px;   /* 新增 Token：Markdown 摘要/代码/表格 */
+  --typo-md-margin-title: 12px;   /* 新增 Token：标题垂直边距（上） */
+  --typo-md-margin-body:  8px;    /* 新增 Token：正文垂直边距 */
+  --typo-md-para-gap:     16px;   /* 新增 Token：段落间距 */
+}
+
+/* ————————————————————————————————————
+   2. 间距 Token (Spacing)
+   ———————————————————————————————————— */
+:root {
+  --spacing-page-padding:      16px;    /* 页面左右内边距 */
+  --spacing-icon-gap:          12px;    /* 图标与文字间距 */
+  --spacing-section-gap:       8px;     /* 区块间距 */
+  --spacing-grid-unit:         4px;     /* 4px 网格基准单位 */
+
+  /* 组件间距梯度（详见 DIVIDER_SPACING_COMPONENT_SPEC.md） */
+  --spacing-b1:                4px;     /* 组件内部：紧凑排列的辅助信息之间 */
+  --spacing-b2:                8px;     /* 组件内部：同组内容块之间、标签与内容之间 */
+  --spacing-b3:                12px;    /* 组件间：同类组件相邻 */
+  --spacing-b4:                16px;    /* 组件间：不同组件相邻（默认） */
+  --spacing-b5:                24px;    /* 组件间：不同功能模块之间 */
+  --spacing-b6:                32px;    /* 组件与页面：页面底部留白（可滑动场景除外） */
+
+  /* 组件内部间距 Token（基于 4px 网格）
+   *   --spacing-xs   4px   极小间距：标题↔副标题、右侧元素小 gap
+   *   --spacing-s    8px   小间距：键值行间距、头像↔信息 gap
+   *   --spacing-m   12px   中间距：区域间 gap、图标↔内容、分割线上间距
+   *   --spacing-l   16px   大间距：容器左右 padding、大区域四边 padding
+   *   --spacing-xl  24px   超大间距：章节前间距、大模块间距
+   *   --spacing-xxl 32px   最大间距：分组头尾左右 padding
+   */
+  --spacing-xs:  4px;
+  --spacing-s:   8px;
+  --spacing-m:  12px;
+  --spacing-l:  16px;
+  --spacing-xl: 24px;
+  --spacing-xxl: 32px;
+}
+
+/* ————————————————————————————————————
+   3. 圆角 Token (Radius)
+   ————————————————————————————————————
+ *
+ * 基于 4px 递增的 7 级圆角体系，覆盖从细边框到全圆的所有场景。
+ *
+ * ══════════════════════════════════════════════════════════
+ * 使用原则
+ * ══════════════════════════════════════════════════════════
+ *
+ * 【原则 1】尺寸越大，圆角越大
+ *   组件/容器视觉面积越大，应使用越大的圆角档位，
+ *   保持"大面柔和、小面精致"的视觉节奏。
+ *
+ * 【原则 2】同层级组件使用相同圆角
+ *   同一页面内相同层级的容器（如多张卡片、多个输入框）
+ *   必须使用同一圆角 Token，禁止混用。
+ *
+ * 【原则 3】内外层级递减
+ *   嵌套容器的内层圆角应 ≤ 外层圆角：
+ *     外层卡片 radius-l(16px) → 内层缩略图 radius-m(12px) → 内层标签 radius-s(8px)
+ *
+ * 【原则 4】全圆角仅用于等宽高元素
+ *   radius-full 仅适用于 width === height 的元素（头像、圆形按钮）。
+ *   非等宽高元素使用 radius-full 会变为椭圆，禁止这样做。
+ *
+ * 【原则 5】圆角平滑度 (Corner Smoothing)
+ *   Figma 设计稿中所有圆角均设置 corner-smoothing: 100%（超椭圆/Squircle），
+ *   使圆角过渡更加平滑自然，避免标准 border-radius 的"突变感"。
+ *   各平台实现方式：
+ *     - iOS:     CALayer.cornerCurve = .continuous（UIKit/SwiftUI 原生支持）
+ *     - Android: ShapeAppearance + CornerFamily.ROUNDED（Material 3）
+ *     - Web/CSS: 标准 CSS 暂无原生支持，使用 border-radius 近似；
+ *                如需精确还原可用 figma-squircle 等 JS 库生成 SVG 路径
+ *   HTML 预览文件中使用标准 border-radius，开发实现时请按平台加上平滑属性。
+ *
+ * ══════════════════════════════════════════════════════════
+ * Token 列表（共 7 级）
+ * ══════════════════════════════════════════════════════════
+ *
+ *   --radius-xs    4px   超小圆角：细边框、小尺寸组件、缩略图小圆角
+ *   --radius-s     8px   小圆角：搜索栏、标签 Tag、小卡片内元素
+ *   --radius-m    12px   中圆角：输入框、菜单、分段选择器、宫格缩略图、App 图标、Card 卡片容器
+ *   --radius-l    16px   大圆角：按钮（大）、对话框、操作面板、Toast
+ *   --radius-xl   20px   超大圆角：半屏浮层顶部、分段选择器外框
+ *   --radius-xxl  28px   超超大圆角：Input 输入栏
+ *   --radius-full 1000px 全圆角：头像、胶囊按钮
+ *
+ * ══════════════════════════════════════════════════════════
+ * 场景举例
+ * ══════════════════════════════════════════════════════════
+ *
+ *   | 场景                           | 推荐 Token     | 值     |
+ *   |-------------------------------|---------------|--------|
+ *   | 列表行内小缩略图               | radius-xs     | 4px    |
+ *   | 搜索栏、标签 Tag               | radius-s      | 8px    |
+ *   | 输入框、菜单、宫格缩略图、Card   | radius-m      | 12px   |
+ *   | 大按钮、对话框、操作面板         | radius-l      | 16px   |
+ *   | 半屏浮层顶部圆角               | radius-xl     | 20px   |
+ *   | Input 输入栏                 | radius-xxl    | 28px   |
+ *   | 头像、胶囊按钮                  | radius-full   | 1000px |
+ *
+ */
+:root {
+  --radius-xs:    4px;     /* 超小圆角：细边框、小缩略图 */
+  --radius-s:     8px;     /* 小圆角：搜索栏、标签 Tag */
+  --radius-m:    12px;     /* 中圆角：输入框、菜单、宫格缩略图、App 图标、Card 卡片容器 */
+  --radius-l:    16px;     /* 大圆角：按钮(大)、对话框、操作面板、Toast */
+  --radius-xl:   20px;     /* 超大圆角：半屏浮层顶部 */
+  --radius-xxl:  28px;     /* 超超大圆角：Input 输入栏（当前默认/输入态） */
+  --radius-full: 1000px;   /* 全圆角：头像、胶囊按钮 */
+}

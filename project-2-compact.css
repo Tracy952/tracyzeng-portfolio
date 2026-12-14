@@ -1,0 +1,39 @@
+.compact-rules .rebuilt-slide{min-height:0;padding-block:88px}
+.compact-rules .question-break{min-height:0;padding-block:88px}
+.compact-rules .question-break h2{font-size:clamp(38px,4.8vw,62px)}
+.compact-rules .rebuilt-final{padding-block:72px}
+.compact-rules .rule-final-principle{max-width:780px;margin:8px 0 32px;color:#6e6e73;font-size:18px;line-height:1.55}
+@media(max-width:760px){.compact-rules .rebuilt-slide{padding-block:60px}.compact-rules .question-break{padding-block:68px}.compact-rules .rule-final-principle{font-size:16px}}
+.qq-reader-hero{min-height:calc(100svh - 56px);padding-block:80px;align-items:stretch}
+.qq-reader-hero h1{font-size:clamp(48px,5.6vw,76px);line-height:1.1;margin:20px 0 24px}
+.qq-reader-hero>p{max-width:920px;font-size:clamp(19px,2vw,23px);line-height:1.55;margin:0;color:#6e6e73}
+.qq-case-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;margin-top:46px}
+.qq-case-map a{display:flex;flex-direction:column;align-items:flex-start;gap:11px;min-height:194px;padding:22px;border:1px solid #e0e2e7;border-radius:18px;background:#f8f9fb;color:#1d1d1f;transition:transform .2s,border-color .2s,box-shadow .2s}
+.qq-case-map a:hover{transform:translateY(-3px);border-color:#0071e3;box-shadow:0 12px 30px #15243a15;color:#1d1d1f}
+.qq-case-map a span{color:#0071e3;font-size:12px;font-weight:700}
+.qq-case-map a strong{font-size:24px;line-height:1.2;letter-spacing:-.04em}
+.qq-case-map a small{font-size:14px;line-height:1.5;color:#6e6e73}
+.qq-case-map a b{align-self:stretch;margin-top:auto;padding-top:13px;border-top:1px solid #dfe3e8;color:#0066cc;font-size:13px;font-weight:650}
+@media(max-width:760px){.qq-reader-hero{min-height:0;padding-block:72px}.qq-reader-hero h1{font-size:clamp(42px,9vw,60px)}.qq-case-map{grid-template-columns:1fr;margin-top:32px;gap:10px}.qq-case-map a{min-height:0;padding:17px;gap:7px}.qq-case-map a strong{font-size:21px}.qq-case-map a b{margin-top:5px;padding-top:10px}}
+.encounter-chapter{background:#f5f7fb;border-top:1px solid #e5e8ef;scroll-margin-top:56px;overflow:hidden}
+.encounter-chapter-inner{min-height:490px;display:grid;grid-template-columns:1fr 340px;gap:50px;align-items:center}
+.encounter-chapter-copy>span{display:block;color:#0071e3;font-size:14px;font-weight:700;letter-spacing:.04em}
+.encounter-chapter-copy h2{font-size:clamp(72px,10vw,132px);font-weight:700;line-height:1;letter-spacing:-.075em;margin:18px 0 20px}
+.encounter-chapter-copy p{font-size:clamp(22px,2.5vw,30px);line-height:1.45;letter-spacing:-.035em;max-width:640px;margin:0 0 42px}
+.encounter-chapter-copy small{display:block;color:#86868b;font-size:14px}
+.encounter-chapter-art{height:405px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;border-radius:32px 32px 0 0;box-shadow:0 22px 55px #24334d1c;background:#e8eaf0;align-self:end}
+.encounter-chapter-art img{display:block;width:286px;height:auto;box-shadow:0 10px 32px #0002}
+@media(max-width:760px){.encounter-chapter-inner{min-height:0;grid-template-columns:1fr 125px;gap:18px;padding-block:56px}.encounter-chapter-copy h2{font-size:64px}.encounter-chapter-copy p{font-size:20px;margin-bottom:24px}.encounter-chapter-art{height:205px;border-radius:18px 18px 0 0}.encounter-chapter-art img{width:145px}}
+.system-chapter{background:#f7f8fa}
+.system-chapter .encounter-chapter-copy h2{font-size:clamp(48px,6vw,82px);line-height:1.08;max-width:760px}
+.system-chapter-art{background:#e9edf3}
+.system-chapter-art img{width:320px}
+@media(max-width:760px){.system-chapter .encounter-chapter-copy h2{font-size:clamp(36px,7vw,52px)}.system-chapter-art img{width:165px}}
+.mute-result{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:800px;margin:34px 0 18px;padding:24px 0;border-top:1px solid #dcdfe5;border-bottom:1px solid #dcdfe5}
+.mute-result>div{display:flex;flex-direction:column;gap:10px}
+.mute-result span{font-size:14px;color:#6e6e73}
+.mute-result strong{font-size:clamp(38px,5vw,64px);line-height:1;letter-spacing:-.06em;color:#0071e3}
+.rebuilt-final .mute-result-conclusion{max-width:790px;font-size:18px;margin:0 0 16px}
+.rebuilt-final .mute-result-source{display:block;max-width:790px;color:#86868b;font-size:12px;line-height:1.6}
+.mute-result-source a{text-decoration:underline;text-underline-offset:2px}
+@media(max-width:760px){.mute-result{grid-template-columns:1fr;gap:24px}.mute-result strong{font-size:48px}}
