@@ -1,0 +1,34 @@
+:root{--ink:#151922;--accent:#145dda;--paper:#f6f8fb;--edge:#e1e6ef}
+body{color:var(--ink)}
+.topbar{border-color:var(--edge);background:rgba(255,255,255,.94)}
+.nav .brand{display:inline-flex;align-items:center;gap:9px;letter-spacing:-.035em;font-weight:700}
+.nav .brand:before{content:"✳";font:22px/1 Arial;color:var(--accent);transition:transform .55s}
+.nav .brand:hover:before{transform:rotate(90deg)}
+.nav .links a[aria-current=page]{color:var(--accent);font-weight:600}
+.shell .eyebrow,.intro-shell.shell .eyebrow{font-size:14px;letter-spacing:.015em;font-weight:650;color:var(--accent)}
+.shell :is(h1,h2,h3){text-wrap:balance}
+.shell p{text-wrap:pretty}
+.shell .lead{color:#596170}
+.home-hero .hero-actions .button{background:var(--accent);color:white;border:0;box-shadow:0 5px 14px #145dda1c}
+.home-hero .home-hero-note{color:#646e80}
+#projects,.footer{background:var(--paper)}
+#projects .card,.intro-links>a,.qq-case-map>a,.journey .journey-item,.shell .panel{border:1px solid var(--edge);border-radius:18px;box-shadow:none}
+#projects .card{background:white}
+.intro-links>a,.qq-case-map>a,.shell .panel{background:var(--paper)}
+#projects .card:hover,.intro-links>a:hover,.qq-case-map>a:hover{border-color:var(--accent);box-shadow:0 12px 32px #16396f0e}
+.footer{border-top:1px solid var(--edge)}
+.home-hero-visual{width:100%;min-width:0}
+.home-lanyard .cord{display:none}
+.home-lanyard:not(.live-pass):before{content:"";position:absolute;left:calc(50% - 16px);width:32px;height:var(--length);background:repeating-linear-gradient(45deg,#204898 0 1px,#2456b5 1px 3px)}
+.home-lanyard .foil{background:#e3ebfc}
+.home-lanyard .portrait{background:var(--accent)}
+.home-lanyard .reverse{background:white;gap:5%}
+.home-lanyard .reverse:after{display:none}
+.home-lanyard .reverse img{width:77%;height:auto;filter:none;image-rendering:pixelated}
+.home-lanyard .pass[aria-pressed=true]{transform:translateX(-50%)}
+.live-pass .pass{opacity:0;pointer-events:none}
+.live-pass:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.lanyard-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(5px 16px 14px #101d381c)}
+@media(max-width:800px){.home-hero-visual{max-width:460px}.home-lanyard{height:min(130vw,555px)}}
+@media(max-width:520px){.nav .brand:before{font-size:17px}.home-hero .hero-actions{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){.nav .brand:before{transition:none}}
