@@ -32,3 +32,7 @@ body{color:var(--ink)}
 @media(max-width:800px){.home-hero-visual{max-width:460px}.home-lanyard{height:min(130vw,555px)}}
 @media(max-width:520px){.nav .brand:before{font-size:17px}.home-hero .hero-actions{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){.nav .brand:before{transition:none}}
+.home-lanyard:not(.live-pass) .pass{aspect-ratio:auto}
+.home-lanyard:not(.live-pass) .turn{aspect-ratio:1.6/2.25}
+.home-lanyard:not(.live-pass) .reverse{box-shadow:0 0 0 1px var(--edge),0 18px 38px #14203e18}
+@media(max-width:800px){.home-lanyard:not(.live-pass){height:min(136vw,510px)}}
