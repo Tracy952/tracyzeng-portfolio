@@ -20,3 +20,10 @@ header.intro-shell.shell{display:flex;flex-direction:column;justify-content:cent
 @media(min-width:801px) and (max-width:1100px){.intro-shell.about-hero{gap:28px;grid-template-columns:1.4fr 1fr}}
 @media(max-width:800px){.intro-shell .about-hero-copy{text-align:left}.intro-shell .about-hero-facts{justify-content:flex-start}.intro-shell .about-doodle{margin-left:0}}
 @media(max-width:420px){.intro-shell.shell h1{font-size:9.4vw}}
+@media(max-width:520px){
+  header.intro-shell.shell h1{font-size:min(9vw,42px)}
+  .intro-shell.shell h1{line-height:1.16}
+}
+@media(max-width:359px){
+  header.intro-shell.shell h1 br{display:none}
+}
