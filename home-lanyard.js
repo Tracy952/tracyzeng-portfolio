@@ -38,13 +38,16 @@ SOFTWARE.
    button.setAttribute('aria-pressed',String(back));
    button.setAttribute('aria-label',back?'微信二维码，点击翻回正面':'点击翻面查看微信二维码');
  };
+ button.onkeydown=e=>{
+   if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)button.click()}
+ };
  button.onclick=()=>trigger?trigger():label(button.getAttribute('aria-pressed')!=='true');
  if(location.protocol==='file:')return;
  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js');
  if(!container.isConnected)return;
  const frontImage=container.querySelector('.portrait img').src;
- const backImage=container.querySelector('.reverse img').src;
- const photos=await Promise.all([frontImage,backImage].map(async src=>{
+ const backImage=container.querySelector('.reverse img:not(.qr-head)').src;
+ const photos=await Promise.all([frontImage,backImage,container.querySelector('.qr-head').src].map(async src=>{
    const im=new Image();im.src=src;await im.decode();return im;
  }));
  if(!container.isConnected || button.getAttribute('aria-pressed')==='true')return;
@@ -893,10 +896,12 @@ const settingsRef={current:{frontImage,backImage,imageFit:'cover',cardColor:'#f4
         ctx.save();ctx.scale(width/800,height/1125);
         ctx.fillStyle=i?'white':'#e3ebfc';ctx.fillRect(0,0,800,1125);
         ctx.fillStyle='#122340';ctx.textAlign='center';ctx.font='bold 25px Arial';
-        ctx.fillText(i?'TRACY    /    WECHAT':'PRODUCT   EXPERIENCE   DESIGNER',400,162);
+        if(!i)ctx.fillText('PRODUCT   EXPERIENCE   DESIGNER',400,162);
         if(i){
           ctx.imageSmoothingEnabled=false;
-          ctx.drawImage(photos[1],96,240,608,608);
+          ctx.drawImage(photos[1],96,285,608,608);
+          ctx.imageSmoothingEnabled=true;
+          ctx.drawImage(photos[2],322,102,156,151);
           ctx.font='bold 43px Arial';ctx.fillText('微信扫一扫',400,957);
           ctx.font='30px Arial';ctx.fillText('点击翻回正面  ↻',400,1030);
         }else{
@@ -931,7 +936,8 @@ const settingsRef={current:{frontImage,backImage,imageFit:'cover',cardColor:'#f4
       const minimumWidth = layout.width / 0.72;
       if (viewHeight * aspect < minimumWidth) viewHeight = minimumWidth / aspect;
       const viewWidth = viewHeight * aspect;
-      camera.aspect = aspect;
+      // Overscan without changing the apparent size of the card or the anchor.
+      camera.setViewOffset(view.width,view.height,-padX,0,view.width+2*padX,view.height+padY);
       camera.position.set(0, 0, viewHeight / 2 / Math.tan((FOV * Math.PI) / 360));
       camera.lookAt(0, 0, 0);
       camera.updateProjectionMatrix();
@@ -1141,6 +1147,19 @@ const settingsRef={current:{frontImage,backImage,imageFit:'cover',cardColor:'#f4
       };
     };
 
+    let impulse=0, prevX,prevY=window.scrollY;
+    const nudge=dx=>{
+      if(!visible||sim.grab||sim.turn||reducedMotion)return;
+      impulse=clamp(impulse+clamp(dx,-100,100)*.002,-.38,.38);
+    };
+    const move=e=>{
+      if(e.pointerType!=='mouse')return;
+      if(prevX!=null)nudge(e.clientX-prevX);
+      prevX=e.clientX;
+    };
+    const scroll=()=>{nudge((window.scrollY-prevY)*.8);prevY=window.scrollY};
+    window.addEventListener('pointermove',move,{passive:true});
+    window.addEventListener('scroll',scroll,{passive:true});
     const tick = now => {
       raf = 0;
       if (!alive) return;
@@ -1148,6 +1167,12 @@ const settingsRef={current:{frontImage,backImage,imageFit:'cover',cardColor:'#f4
       last = now;
       time += dt;
       const current = physics();
+      if(!sim.grab && !sim.turn && !reducedMotion){
+        const push=impulse*(1-Math.exp(-dt*14));
+        sim.body.velocity.x+=push;
+        sim.body.angular.z+=push*.32;
+        impulse-=push;
+      }else impulse=0;
       stepSimulation(sim, dt, current, time);
       const body = sim.body;
       if (!Number.isFinite(body.position.x + body.position.y + body.position.z + body.quaternion.w)) {
@@ -1258,11 +1283,15 @@ const settingsRef={current:{frontImage,backImage,imageFit:'cover',cardColor:'#f4
     canvas.addEventListener('lostpointercapture', onPointerUp);
     canvas.addEventListener('touchstart', onTouchStart, { passive: false });
 
+    let padX=0,padY=0;
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(view.width, view.height, false);
+      padX=Math.ceil(view.height*.48);
+      padY=Math.ceil(view.height*.24);
+      canvas.style.left=-padX+'px';
+      renderer.setSize(view.width+2*padX, view.height+padY, true);
       apply();
       render();
     };
@@ -1283,6 +1312,8 @@ const settingsRef={current:{frontImage,backImage,imageFit:'cover',cardColor:'#f4
     resize();
 
     return () => {
+      window.removeEventListener('pointermove',move);
+      window.removeEventListener('scroll',scroll);
       alive = false;
       cancelAnimationFrame(raf);
       applyRef.current = null;
