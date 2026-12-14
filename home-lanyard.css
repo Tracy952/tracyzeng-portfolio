@@ -1,29 +1,19 @@
-.home-lanyard{position:relative;height:610px;isolation:isolate;perspective:1000px}
-.home-lanyard-drop{position:absolute;top:-66px;left:50%;width:min(100%,350px);transform:translateX(-50%)}
-.home-lanyard-swing{transform-origin:50% 0;transform:rotate(var(--lanyard-angle,0deg));transition:transform .55s cubic-bezier(.18,.75,.25,1)}
-.home-lanyard-strap{position:relative;width:30px;height:151px;margin:auto;border-radius:0 0 7px 7px;background:repeating-linear-gradient(0deg,#ffffff1c 0 1px,#0b2f5f1c 1px 2px,transparent 2px 4px),repeating-linear-gradient(90deg,#0a4f99 0 1px,#0e65b7 1px 3px,#2c85d0 3px 5px,#146bb8 5px 7px),linear-gradient(90deg,#0b4484,#3092e2 45%,#0d559a);border-left:1px solid #073c78;border-right:1px solid #073c78;box-shadow:inset 3px 0 3px #061e4066,inset -3px 0 3px #09264377,0 7px 12px #0b315d34;filter:drop-shadow(1px 3px 2px #1d324638)}
-.home-lanyard-strap:before{content:"";position:absolute;inset:0 3px;border-left:1px dashed #a8d8ff9c;border-right:1px dashed #a8d8ff9c;opacity:.8;pointer-events:none}
-.home-lanyard-strap:after{content:"TRACY ZENG  •  DESIGN";position:absolute;left:50%;top:64px;transform:translateX(-50%) rotate(90deg);white-space:nowrap;color:#ecf8ff;text-shadow:0 1px 1px #103f73;font-size:9px;font-weight:700;letter-spacing:.16em}
-.home-lanyard-clip{position:relative;width:47px;height:27px;margin:-2px auto 0;border-radius:8px;background:linear-gradient(90deg,#8d98a2,#f9fbfd 36%,#b6c0c8 62%,#6b7782);border:1px solid #87929f;box-shadow:inset 0 1px #fff,0 4px 8px #1a27301f;z-index:2}
-.home-lanyard-clip:before{content:"";position:absolute;width:19px;height:9px;left:50%;top:-8px;transform:translateX(-50%);border:4px solid #9aa5b1;border-bottom:0;border-radius:8px 8px 0 0}
-.home-lanyard-clip:after{content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:22px;height:11px;background:linear-gradient(#dbe1e5,#8e9aa6);border-radius:0 0 6px 6px}
-.home-badge{position:relative;margin-top:4px;width:100%;aspect-ratio:1;padding:0;background:#d5dee5;border:6px solid #f7f8fa;border-radius:8px;overflow:hidden;box-shadow:0 26px 58px #0b2b5326,0 5px 15px #0b2b5310;transform:translateZ(0)}
-.home-badge:before{content:"";position:absolute;left:50%;top:7px;transform:translateX(-50%);width:50px;height:8px;background:#212b33b3;border:1px solid #ffffff8f;border-radius:999px;z-index:3;box-shadow:0 1px 3px #0005}
-.home-badge-photo{position:absolute;inset:0;overflow:hidden;background:#b2b8bc}
-.home-hero-visual .home-badge-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:52% 52%;filter:none}
-.home-badge:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0007 0%,transparent 24%,transparent 57%,#000b 100%);pointer-events:none}
-.home-badge-top,.home-badge-bottom{position:absolute;z-index:2;left:17px;right:17px;display:flex;justify-content:space-between;align-items:center;color:#fff}
-.home-badge-top{top:23px;font-size:10px;font-weight:800;letter-spacing:.17em;text-shadow:0 1px 3px #0008}
-.home-badge-star{font-size:23px;line-height:1;color:#fff}
-.home-badge-bottom{bottom:17px;gap:8px;text-shadow:0 1px 5px #0009}
-.home-badge-bottom div{display:flex;flex-direction:column;gap:4px}
-.home-badge-bottom strong{font-size:25px;line-height:1.1;letter-spacing:-.04em}
-.home-badge-bottom span{color:#fff;font-size:11px;letter-spacing:.02em}
-.home-badge-mark{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid #ffffffaa;border-radius:50%;color:#fff!important;font-size:22px!important;line-height:1}
-.home-lanyard.is-entering .home-lanyard-drop{animation:home-badge-drop 1.25s cubic-bezier(.18,.74,.28,1) both}
-.home-lanyard.is-entering .home-lanyard-swing{animation:home-badge-swing 1.75s ease-out both}
-@keyframes home-badge-drop{0%{transform:translate(-50%,-620px)}55%{transform:translate(-50%,23px)}72%{transform:translate(-50%,-12px)}88%{transform:translate(-50%,5px)}100%{transform:translate(-50%,0)}}
-@keyframes home-badge-swing{0%{transform:rotate(-10deg)}40%{transform:rotate(7deg)}63%{transform:rotate(-3deg)}82%{transform:rotate(1.5deg)}100%{transform:rotate(0)}}
-@media(max-width:800px){.home-hero-visual{width:min(76%,400px)}.home-lanyard{height:590px}}
-@media(max-width:520px){.home-hero{gap:0;padding-top:46px}.home-hero-visual{width:min(90%,360px)}.home-lanyard{height:495px}.home-lanyard-drop{top:0;width:min(100%,310px)}.home-lanyard-strap{height:45px}.home-badge-bottom strong{font-size:21px}}
-@media(prefers-reduced-motion:reduce){.home-lanyard.is-entering .home-lanyard-drop,.home-lanyard.is-entering .home-lanyard-swing{animation:none}.home-lanyard-swing{transition:none}}
+.home-hero{overflow:visible}
+body:has(.home-lanyard){overflow-x:clip}
+.home-lanyard{position:relative;height:550px;margin-top:-82px;user-select:none;--length:170px;--metal:linear-gradient(100deg,#575960,#eceef2 15%,#91949a 28%,white 44%,#b4b6bc 70%,#60616a 89%,#ddd)}
+.ribbon{position:absolute;left:calc(50% - 18px);width:36px;height:var(--length);transform-origin:50% 0;overflow:hidden;background:linear-gradient(90deg,#0007,transparent 13%,#fff2 43%,transparent 75%,#0006),repeating-linear-gradient(48deg,#ffffff20 0 1px,transparent 1px 3px),repeating-linear-gradient(-48deg,#0002 0 1px,transparent 1px 3px),#1346ad;box-shadow:3px 4px 9px #10224c26,inset 0 -8px 6px #00103888;border-radius:0 0 5px 5px}
+.ribbon span{position:absolute;inset:0 3px;border-inline:1px dashed #ffffff65;writing-mode:vertical-rl;text-align:center;white-space:nowrap;color:white;font:800 10px/28px Arial;letter-spacing:1.4px}
+.pass{position:absolute;top:var(--length);left:50%;width:min(82%,342px);transform:translateX(-50%) rotate(-4deg);transform-origin:50% 0;cursor:grab;touch-action:none;outline-offset:8px}
+.pass:active{cursor:grabbing}
+.clasp{position:absolute;z-index:2;top:-6px;left:calc(50% - 23px);width:46px;height:18px;border:1px solid #737782;border-radius:5px;background:var(--metal);box-shadow:inset 0 2px #fff9,0 2px 3px #0003}
+.clasp:before,.clasp:after{content:"";position:absolute;background:var(--metal);box-shadow:0 2px 4px #0005}
+.clasp:before{width:14px;height:23px;left:15px;top:16px}
+.clasp:after{width:38px;height:19px;left:3px;top:29px;border-radius:4px;border:1px solid #858891;background:radial-gradient(circle,#56575b 10%,#fff 14%,transparent 21%),var(--metal)}
+.foil{position:relative;margin-top:26px;aspect-ratio:1;overflow:hidden;border-radius:14px;background:linear-gradient(122deg,#ecfaff,#c7c7ff,#ffdeea,#fff7ca,#acf6fc,#ded6fc);background-size:170% 100%;background-position:var(--light,44%) center;box-shadow:0 2px 0 #9099ab,0 5px 8px #14203e1f,4px 25px 45px -10px #14203e40}
+.portrait{position:absolute;width:95%;bottom:0;left:2.5%;aspect-ratio:1;background:#f04624;clip-path:polygon(6% 100%,8% 71%,13% 62%,34% 56%,37% 52%,33% 44%,34% 28%,38% 16%,51% 5%,65% 6%,75% 10%,81% 23%,79% 30%,85% 42%,82% 62%,90% 67%,94% 89%,88% 100%)}
+.home-hero-visual .portrait img{filter:none;clip-path:polygon(10.8% 100%,10% 81%,12% 70%,16% 65%,38% 58%,41.5% 53%,38% 48%,36.8% 40%,38% 34%,36.5% 33%,40% 20%,47% 13%,56% 8.5%,70% 12%,77% 20%,75.5% 31%,80% 43%,78% 65%,84% 68%,87% 74%,88.5% 89%,84% 100%)}
+.foil:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px #ffffffaa,inset 0 0 5px #fff;background:linear-gradient(116deg,transparent 30%,#67ffed60 41%,#fff8 46%,#ff78f644 51%,#ffdf6050 55%,transparent 64%) var(--light,22%) center/240% 100%,repeating-linear-gradient(123deg,#fff1 0 1px,transparent 1px 3px);mix-blend-mode:screen;opacity:.6;pointer-events:none}
+.identity{position:absolute;inset:auto 0 0;padding:18% 6% 6%;background:linear-gradient(transparent,#090918ec);color:white;font:500 12px/1.5 Arial;text-align:left}
+.identity strong{display:block;font:bold clamp(25px,3vw,36px)/1.15 Arial;letter-spacing:-.06em}
+.seal{position:absolute;right:6%;bottom:6%;background:conic-gradient(#ffc3f8,#b6ffff,#fff7a8,#c0bbff,#ffc3f8);border-radius:50%;width:13%;aspect-ratio:1;display:grid;place-items:center;font:28px Arial;color:#222}
+@media(max-width:800px){.home-hero-visual{overflow:clip;width:100%}.home-lanyard{margin:0;height:min(112vw,510px);--length:105px}.ribbon span{font-size:8px;letter-spacing:0}.pass{width:min(78%,310px)}}
