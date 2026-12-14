@@ -42,6 +42,22 @@ jobs:
           mkdir public
           cp *.html *.css *.js CNAME .nojekyll public/
           cp -R assets demos public/
+          python3 - <<'PY'
+          from pathlib import Path
+
+          public = Path('public')
+          routes = {
+              'overseas-social': 'project-1.html',
+              'qq-basics': 'project-2.html',
+              'ai-workflow': 'project-3.html',
+              'about': 'about.html',
+          }
+          for slug, filename in routes.items():
+              page = public / slug / 'index.html'
+              page.parent.mkdir(parents=True, exist_ok=True)
+              html = (public / filename).read_text(encoding='utf-8')
+              page.write_text(html.replace('<head>', '<head><base href="../">', 1), encoding='utf-8')
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

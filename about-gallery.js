@@ -49,8 +49,13 @@
     }
   });
 
-  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }, { threshold: .25 }).observe(track);
-  window.setInterval(() => {
+  const observer = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }, { threshold: .25 });
+  observer.observe(track);
+  const timer = window.setInterval(() => {
     if (visible && !dragging && !reduceMotion.matches && Date.now() - lastManual > 6000) step(1, false);
   }, 4000);
+  window.addEventListener('portfolio:before-navigate', () => {
+    observer.disconnect();
+    window.clearInterval(timer);
+  }, { once: true });
 })();
