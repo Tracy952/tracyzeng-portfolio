@@ -17,7 +17,7 @@
    for(let j=(i%8);j<64;j+=8)f.fillRect(j,i,4,2);
    f.fillRect(4,i,1,3);f.fillRect(59,i,1,3);
  }
- f.translate(32,160);f.rotate(Math.PI/2);f.fillStyle='white';f.textAlign='center';f.font='bold 19px Arial';f.fillText('✳   TRACY ZENG   ✳',0,7);
+ f.translate(32,160);f.rotate(Math.PI/2);f.fillStyle='white';f.textAlign='center';f.font='bold 19px Arial';f.fillText('✳   TRACY   ✳',0,7);
  function draw(){
    ctx.clearRect(0,0,W,340);
    const h=L+y;
