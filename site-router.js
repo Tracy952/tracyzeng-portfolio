@@ -22,6 +22,21 @@
     history.replaceState({ portfolioPage: currentFile() }, '', pathFor(currentFile()) + location.hash);
   }
 
+  function normalizeLinks() {
+    document.querySelectorAll('a[href]').forEach(link => {
+      const raw = link.getAttribute('href');
+      if (raw.startsWith('#')) {
+        link.href = location.pathname + raw;
+        return;
+      }
+      const url = new URL(raw, siteBase);
+      if (url.origin !== siteBase.origin || !url.pathname.startsWith(siteBase.pathname)) return;
+      const relative = url.pathname.slice(siteBase.pathname.length);
+      if (routes.has(relative)) link.href = pathFor(relative) + url.hash;
+    });
+  }
+  normalizeLinks();
+
   let navigationId = 0;
   let renderedFile = currentFile();
 
@@ -59,7 +74,7 @@
     window.scrollTo(0, 0);
 
     for (const pageScript of pageScripts) {
-      if (pageScript.getAttribute('src') === 'site-router.js') continue;
+      if (pageScript.getAttribute('src')?.startsWith('site-router.js')) continue;
       const copy = document.createElement('script');
       if (pageScript.src) {
         copy.src = new URL(pageScript.getAttribute('src'), siteBase);
@@ -73,6 +88,7 @@
         document.body.append(copy);
       }
     }
+    normalizeLinks();
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
   }
 
