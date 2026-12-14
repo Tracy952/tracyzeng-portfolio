@@ -30,3 +30,8 @@ body:has(.home-lanyard){overflow-x:clip}
 .home-lanyard{height:630px;--length:150px}
 @media(max-width:800px){.home-hero-visual{width:100%;overflow:clip}.home-lanyard{margin:0;height:min(146vw,575px);--length:92px}.pass{width:min(63%,260px)}.reverse{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.turn{transition:none}}
+@media(max-width:800px){
+  .home-hero-visual{overflow:visible}
+  .home-lanyard{overflow:clip}
+  .pass{max-width:245px}
+}
