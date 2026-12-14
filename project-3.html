@@ -1,9 +1,9 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 提效：团队与个人工作流 · Tracy Zeng</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="project-3-nav.css?v=recorder-2"><link rel="stylesheet" href="agent-site.css"></head><body><header class="topbar"><nav class="shell nav" aria-label="主导航"><a class="brand" href="index.html">Tracy Zeng / Portfolio</a><div class="links"><a href="index.html" >首页</a><a href="project-1.html" >海外社交项目</a><a href="project-2.html" >QQ 基础</a><a href="project-3.html" aria-current=page>AI 提效</a><a href="about.html">关于我</a></div></nav></header><main><section class="shell case-cover ai-work-cover">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 提效：团队与个人工作流 · Tracy Zeng</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="project-3-nav.css?v=recorder-2"><link rel="stylesheet" href="agent-site.css"><link rel="stylesheet" href="record-story.css"></head><body><header class="topbar"><nav class="shell nav" aria-label="主导航"><a class="brand" href="index.html">Tracy Zeng / Portfolio</a><div class="links"><a href="index.html" >首页</a><a href="project-1.html" >海外社交项目</a><a href="project-2.html" >QQ 基础</a><a href="project-3.html" aria-current=page>AI 提效</a><a href="about.html">关于我</a></div></nav></header><main><section class="shell case-cover ai-work-cover">
   <div class="eyebrow">Selected work / 03</div>
   <h1>用 AI 改进团队与个人的设计工作</h1>
   <p class="lead">从团队级的设计记录员，到组内周报 Bot 和个人快速展示 Demo，展示我怎样把 AI 用进真实工作流。</p>
   <nav class="ai-work-map" aria-label="本页两大部分">
-    <a href="#agent"><span>01 / 团队级工作流</span><strong>搭建 AI 设计记录员</strong><small>串联资料、变更与决策</small></a>
+    <a href="#agent"><span>01 / 团队级工作流</span><strong>搭建 AI 设计记录员</strong><small>Agent 架构 · 读写验证 · 决策看板</small></a>
     <a href="#daily"><span>02 / 日常工作</span><strong>组内 Bot 与个人 Demo</strong><small>知识沉淀 · 快速展示</small></a>
   </nav>
 </section>
@@ -12,10 +12,63 @@
   <div class="case-content">
     <section class="story-section ai-part ai-agent-part" id="agent">
       <div class="eyebrow">01 / TEAM AI AGENT</div>
-      <h2>搭建团队的「设计记录员」</h2>
-      <p class="ai-part-lead">我独立搭建这套 Agent，想解决一个设计团队常见的问题：改稿时，我们能否迅速找到上次为什么这样定？</p>
+      <h2>我为团队搭建设计记录员</h2>
+      <p class="ai-part-lead">改稿时，同事常问“上次为什么放弃这个方案？”我把散落在群聊、纪要和需求单里的设计决定串起来，让每次改动都能追溯到当时的讨论。</p>
+      <div class="record-story">
+        <div class="roles">
+          <div><small>全程咨询</small>设计顾问</div>
+          <div><small>探索与生图</small>设计审查员</div>
+          <div><small>查找规范</small>设计规范助手</div>
+          <div><small>展示前检查</small>设计质检员</div>
+          <div class="owner"><strong>设计记录员 · 我负责</strong><span>贯穿各阶段，关联需求版本、会议结论与其他 Agent 的答复</span></div>
+        </div>
+        <section>
+          <small>01 / 系统架构</small>
+          <h3>一份项目历史，支持记录、查询和复盘</h3>
+          <p>我让设计师在网页或企微群聊、私聊里直接发材料。系统先判断这次要做什么，再决定能否写入项目历史。</p>
+          <div class="route">
+            <div class="wide"><b>网页 Agent　/　企微 Bot</b>AI 纪要 · 腾讯文档 · 需求单 · 设计稿 · 个人想法</div>
+            <strong>↓　Prompt 判断意图</strong>
+            <div><b>记录变更</b>读取有权限的原文<br>提取变化、原因与状态</div>
+            <div><b>查询进展</b>按项目或组件检索<br>返回结论和原文</div>
+            <div><b>仅整理</b>输出临时草稿<br>不写入项目历史</div>
+            <div class="storage"><b>Skill 与读写脚本</b>比对来源与事实 · 去重 · 追加版本 · 回查</div>
+            <div class="board"><b>决策看板</b>按项目看演变　/　按组件查经验</div>
+          </div>
+        </section>
+        <section>
+          <small>02 / 看板交互示例 · 虚构数据</small>
+          <h3>同一次改色，能回答两个问题</h3>
+          <div class="sample">
+            <input id="by-project" type="radio" name="lookup" checked><label for="by-project">按项目看</label>
+            <input id="by-color" type="radio" name="lookup"><label for="by-color">按组件查</label>
+            <div class="project-view"><strong>活动报名页为什么换掉了浅灰色？</strong>
+              <div><b>V1 · 提案</b>用浅灰色弱化次要按钮，突出“立即报名”。</div>
+              <div><b>V2 · 评审</b>“查看详情”看起来像禁用状态，会上提出加深文字。</div>
+              <div><b>V3 · 已确认</b>保留浅灰底，改用深色文字。依据为第二轮评审纪要。</div>
+            </div>
+            <div class="color-view"><strong>其他项目也遇到过按钮颜色的问题吗？</strong>
+              <div><b>报名页 · 已确认</b>次要按钮保留深色文字，避免被误认为不可用。</div>
+              <div><b>订单页 · 讨论中</b>有人建议用灰色弱化“修改地址”，尚未评审。</div>
+              <div><b>记录员建议</b>先对照可用与禁用两种状态。报名页的决定只适用于该项目。</div>
+            </div>
+          </div>
+        </section>
+        <section>
+          <small>03 / 我的工程实践</small>
+          <h3>机器人说“已记录”，我怎么验证？</h3>
+          <p>我用 AI 编码工具搭建记录流程，自己定义输入、写入条件和验收用例。调试时，我从聊天回执一路查到 Skill、写入脚本和实际保存的记录。</p>
+          <div class="checks">
+            <div><b>01　同一份纪要发了两次</b>只按链接去重，会漏掉原文更新。我让系统同时比对来源和设计事实。原样重发应新增 0 条，补充结论后只追加变化，旧版仍可查。</div>
+            <div><b>02　记录已保存，远端还没更新</b>我最初把保存成功和远端同步绑在一起。排查后发现同步在后台执行，于是把三个状态分开验证。</div>
+            <div class="states"><span>写入记录<br>核对新增内容</span>→<span>后台同步<br>检查远端版本</span>→<span>企微提醒<br>确认发送结果</span></div>
+            <div><b>03　讨论过，是否就算定案？</b>早期看板会把有迭代历史的方案标成“已决定”。我把判定依据改为原文中的明确结论，保留待确认项，并让读者从搜索结果直接打开原文。</div>
+          </div>
+          <p><b>验证进展</b>　纪要提交、重复提交、更新追加和知识库回查已在测试环境跑通。内部看板已上线，支持搜索、按设计维度浏览和查看项目历史。</p>
+        </section>
+      </div>
       <div class="agent-site" aria-label="我搭建的 AI 设计伙伴官网展示">
-        <div class="agent-site-heading"><div><span class="eyebrow">实际交付 / AI 设计伙伴官网</span><h3>从角色入口，到设计记录员的能力介绍。</h3></div><p>我独立搭建官网界面：用角色卡帮助团队认识不同伙伴，并在设计记录员页面展示会议记录、过程归档、行动项与复盘能力。</p></div>
+        <div class="agent-site-heading"><div><span class="eyebrow">我搭建的 AI 设计伙伴官网</span><h3>从角色名片发起对话</h3></div><p>我把五位伙伴做成可翻转的名片。翻到背面了解分工，打开详情就能查看能力、发起对话。</p></div>
         <button class="agent-site-stage" type="button" aria-label="放大查看官网截图"><img src="assets/agent-site-home.jpg" alt="AI 设计伙伴官网首页，展示五位设计伙伴角色卡与对话输入框"><span>点击放大 ↗</span></button>
         <div class="agent-site-views" role="group" aria-label="切换官网页面">
           <button class="is-active" type="button" data-agent-image="assets/agent-site-home.jpg" data-agent-alt="AI 设计伙伴官网首页，展示五位设计伙伴角色卡与对话输入框" aria-pressed="true"><b>01</b> 角色入口</button>
@@ -24,10 +77,6 @@
         </div>
       </div>
       <dialog class="agent-site-dialog" aria-label="官网截图放大查看"><button class="agent-site-close" type="button" aria-label="关闭放大图片">×</button><img src="assets/agent-site-home.jpg" alt="AI 设计伙伴官网首页"></dialog>
-      <div class="recorder-thesis" aria-label="设计记录员的产品判断"><span>从问题到机会</span><div><b>资料散落，最终稿保留了结果，却常丢了判断依据。</b><p>我把目标从“汇总更多材料”收敛为“记录变化，并在下一次设计判断前找回原因与原文”。</p></div></div>
-      <div class="recorder-block"><div class="recorder-block-head"><span>01 / 系统框架</span><h3>让每次变更都有来处，也有去处。</h3></div><div class="recorder-architecture" role="img" aria-label="设计材料由主动提交进入记录员，经过意图识别、事实提取与来源关联，追加到项目历史，再通过问答和看板回查；讨论状态与推断不会被误写为正式决定。"><div class="recorder-source"><small>输入 · 从真实工作流进入</small><div>会议纪要</div><div>需求与文档</div><div>设计稿与临时想法</div></div><div class="recorder-pipeline"><div class="recorder-stage"><em>01</em><b>识别意图</b><small>记录 / 查询 / 只读</small></div><div class="recorder-stage"><em>02</em><b>提取设计事实</b><small>问题 · 方案 · 变化 · 依据</small></div><div class="recorder-stage"><em>03</em><b>关联并追加</b><small>项目归属 · 来源 · 历史版本</small></div></div><div class="recorder-output"><small>输出 · 在需要时找回</small><strong>项目决策脉络</strong><p>为什么改？<br>当时决定了什么？<br>还有什么没有定？</p></div></div><div class="recorder-guardrail"><b>关键边界</b><span>只追加，不覆盖旧记录</span><span>讨论与推断不冒充定案</span><span>找不到依据就明确说没有</span></div></div>
-      <div class="recorder-block"><div class="recorder-block-head"><span>02 / 我怎样一个人搭建</span><h3>用真实任务驱动 Vibe Coding。</h3></div><div class="recorder-build" aria-label="独立搭建的四步迭代"><div><span>定义问题</span><b>先写用户任务</b><p>从“存资料”转向“改稿前查历史原因”，确定记录与回查两个核心场景。</p></div><div><span>搭建最小链路</span><b>设计规则，再写原型</b><p>我定义记录结构、状态边界与输出规则，借助 AI 编码工具搭起 Bot、记录流和看板。</p></div><div><span>用反例验收</span><b>同时检查回复和数据</b><p>用重复提交、修改后再提交、未定案、只读和写入失败等情形，核对真实入库与检索结果。</p></div><div><span>根据反馈收敛</span><b>把复杂留在系统里</b><p>删去长回执与密集卡片，让设计师先看到最近变化、未定事项与原文入口。</p></div></div><div class="recorder-decision"><span>最重要的取舍</span><strong>“已记录”必须是可验证的事实，而不是一句看起来成功的回复。</strong></div></div>
-      <div class="recorder-progress"><span>当前阶段</span><p>纪要的提交、去重、更新后追加与知识库回查已在测试中跑通；看板已形成可用的项目历史入口。跨来源自动发现、检索准确性与团队实际使用仍在持续验证。</p></div>
     </section>
     <section class="story-section ai-part ai-daily-part" id="daily">
       <div class="eyebrow">02 / DAILY AI PRACTICE</div>
