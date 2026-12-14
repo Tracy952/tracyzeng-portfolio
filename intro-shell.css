@@ -1,0 +1,22 @@
+.intro-shell.shell{min-height:calc(100svh - 56px);padding-block:80px;align-items:stretch}
+.intro-shell.shell h1{font-size:clamp(48px,5.6vw,76px);line-height:1.1;margin:20px 0 24px}
+.intro-shell .lead{max-width:920px;font-size:clamp(19px,2vw,23px);line-height:1.55;margin:0;color:#6e6e73}
+.intro-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;margin-top:46px}
+.intro-links a{display:flex;flex-direction:column;align-items:flex-start;gap:11px;min-height:194px;padding:22px;border:1px solid #e0e2e7;border-radius:18px;background:#f8f9fb;color:#1d1d1f;transition:transform .2s,border-color .2s,box-shadow .2s}
+.intro-links a:hover{transform:translateY(-3px);border-color:#0071e3;box-shadow:0 12px 30px #15243a15;color:#1d1d1f}
+.intro-links a span{color:#0071e3;font-size:12px;font-weight:700}
+.intro-links a strong{font-size:24px;line-height:1.2;letter-spacing:-.04em}
+.intro-links a small{font-size:14px;line-height:1.5;color:#6e6e73}
+.intro-links a b{align-self:stretch;margin-top:auto;padding-top:13px;border-top:1px solid #dfe3e8;color:#0066cc;font-size:13px;font-weight:650}
+@media(max-width:760px){.intro-shell.shell{min-height:0;padding-block:72px}.intro-shell.shell h1{font-size:clamp(42px,9vw,60px)}.intro-links{grid-template-columns:1fr;margin-top:32px;gap:10px}.intro-links a{min-height:0;padding:17px;gap:7px}.intro-links a strong{font-size:21px}.intro-links a b{margin-top:5px;padding-top:10px}}
+
+.intro-shell.shell{text-align:left;align-items:center}
+header.intro-shell.shell{display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+.intro-shell.shell .eyebrow{color:#6e6e73;font-size:14px;font-weight:600}
+.intro-shell.shell h1{letter-spacing:-.065em;text-wrap:balance;max-width:none}
+.intro-shell.shell .lead{letter-spacing:-.035em;text-wrap:pretty;margin:0;max-width:920px;font-size:clamp(19px,2vw,23px);line-height:1.55}
+.intro-links a{text-decoration:none}
+@media(min-width:761px){.intro-links.duo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:801px) and (max-width:1100px){.intro-shell.about-hero{gap:28px;grid-template-columns:1.4fr 1fr}}
+@media(max-width:800px){.intro-shell .about-hero-copy{text-align:left}.intro-shell .about-hero-facts{justify-content:flex-start}.intro-shell .about-doodle{margin-left:0}}
+@media(max-width:420px){.intro-shell.shell h1{font-size:9.4vw}}
