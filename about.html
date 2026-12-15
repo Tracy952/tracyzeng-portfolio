@@ -6,8 +6,11 @@
   <meta name="description" content="关于 Tracy：跨文化协作、体验设计与生活记录。">
   <title>关于我 · Tracy</title>
   <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="about-vivid.css">
-<link rel="stylesheet" href="intro-shell.css"><link rel="stylesheet" href="studio.css?v=moi-4"><link rel="stylesheet" href="vlogs.css?v=8"><link rel="stylesheet" href="reading-nav.css"></head>
+<link rel="stylesheet" href="intro-shell.css"><link rel="stylesheet" href="studio.css?v=moi-4"><link rel="stylesheet" href="vlogs.css?v=8"><link rel="stylesheet" href="reading-nav.css">
+  <link rel="stylesheet" href="assets/about/flight/intro.css">
+</head>
 <body>
+  <script src="assets/about/flight/intro.js"></script>
   <header class="topbar">
     <nav class="shell nav" aria-label="主导航">
       <a class="brand" href="index.html">Tracy / Portfolio</a>
@@ -26,7 +29,7 @@
         <div class="moi-greeting"><span class="doodle-avatar home-doodle" role="img" aria-label="Tracy 的手绘头像，偶尔眨眼"><img src="assets/about/tracy-doodle.svg" alt=""><svg class="doodle-blink" viewBox="0 0 189.227 183.49" aria-hidden="true"><path d="M58 74h24v17H58zM102 72h23v17h-23z" fill="#fff"/><path d="M60 81q9 5 19-1M104 80q9 5 18-1" fill="none" stroke="#111" stroke-width="2.7" stroke-linecap="round"/></svg></span><span class="moi-bubble" lang="fi">Moi!</span></div>
 <p class="tracy-greeting">嗨，我是 <span class="tracy-sign">Tracy<svg aria-hidden="true" viewBox="0 0 200 28" fill="none"><path d="M4 19 Q80 -1 194 9 Q125 10 72 24" stroke="#ff8037" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tracy-wave" aria-hidden="true">👋</span></p>
 <h1>带着好奇心<br>走进不同的世界</h1>
-        <p class="lead">四国学习、全球志愿服务，旅行走过 24 个国家。<br>我喜欢认识不同背景的人，也擅长在新环境中协作。</p>
+        <p class="lead"><span>四国学习、全球志愿服务，</span><span>旅行走过 24 个国家。</span><br><span>我喜欢认识不同背景的人，</span><span>也擅长在新环境中协作。</span></p>
         <div class="about-hero-facts"><span>🌏 四国学习</span><span>🤝 全球志愿者</span><span>✈️ 24 国旅行</span></div>
       </div>
       <div class="about-hero-visual iceland"><img src="assets/about/tracy-iceland.png" alt="Tracy 在旅途中与马合影"></div>
@@ -108,5 +111,29 @@
     </section>
   </main>
   <footer class="footer"><div class="shell"><span>© 2026 Tracy</span><a href="index.html">返回首页</a></div></footer>
+<div id="travel-intro" role="dialog" aria-label="Tracy 的旅行开场动画" aria-modal="true" hidden>
+  <div class="cloth" aria-hidden="true">
+    <div class="air"><canvas></canvas></div>
+    <span class="say-moi" lang="fi">Moi!</span>
+  </div>
+  <svg class="hem" width="100%" height="100%" aria-hidden="true" preserveAspectRatio="none">
+    <defs><filter id="softEdge" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+    <path class="shade" filter="url(#softEdge)"></path>
+    <path class="piping"></path>
+    <path class="seam"></path>
+    <path class="cord-shadow"></path>
+    <path class="cord"></path>
+    <path class="fibres"></path>
+    <g class="eyelet">
+      <circle r="9.5" fill="#869fbd" opacity=".41" cy="1.5"/>
+      <circle r="8.5" fill="#fff6db" stroke="#ae7538" stroke-width="1"/>
+      <circle r="5.4" fill="#825231" stroke="#e5ac61" stroke-width="2.8"/>
+    </g>
+  </svg>
+  <button class="skip-flight" type="button">跳过动画 <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m5 5 5 5-5 5m9-10v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<button type="button" id="trip-replay" aria-label="重播旅行开场" title="重播旅行开场" hidden>
+ <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M20.7 3.3c-.6-.6-2.2-.2-3.4.9L13.4 8 4 6.5 2.6 8l7.2 3.9-4 4.5-3-.1-.9 1 3.6 1.3 1.2 3.5 1.1-1-.1-2.9 4.5-4 3.8 7.2 1.5-1.5-1.4-9.4 3.7-3.8c1.1-1.2 1.5-2.8.9-3.4Z"/></svg>
+</button>
 <script src="vlogs.js?v=8" defer></script><script src="about-gallery.js" defer></script><script src="reading-nav.js" defer></script><script src="site-router.js?v=3" defer></script></body>
 </html>
