@@ -42,12 +42,22 @@ SOFTWARE.
    if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)button.click()}
  };
  button.onclick=()=>trigger?trigger():label(button.getAttribute('aria-pressed')!=='true');
- if(location.protocol==='file:')return;
- const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js');
+ const local = location.protocol === 'file:';
+ const loadScript = src => new Promise((resolve, reject) => {
+   const script = document.createElement('script');
+   script.src = src;
+   script.onload = resolve;
+   script.onerror = reject;
+   document.head.append(script);
+ });
+ if (!window.TracyThree) await loadScript('assets/three-lanyard.js');
+ const THREE = window.TracyThree;
+ if (local && !window.tracyPassImages) await loadScript('assets/pass-preview.js');
  if(!container.isConnected)return;
  const frontImage=container.querySelector('.portrait img').src;
  const backImage=container.querySelector('.reverse img:not(.qr-head)').src;
- const photos=await Promise.all([frontImage,backImage,container.querySelector('.qr-head').src].map(async src=>{
+ const sources = local ? window.tracyPassImages : [frontImage,backImage,container.querySelector('.qr-head').src];
+ const photos=await Promise.all(sources.map(async src=>{
    const im=new Image();im.src=src;await im.decode();return im;
  }));
  if(!container.isConnected || button.getAttribute('aria-pressed')==='true')return;
