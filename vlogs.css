@@ -11,7 +11,7 @@
 .film-track strong{font-size:17px;line-height:1.4;text-wrap:balance}
 .film-profile .still{display:flex;align-items:center;justify-content:center;gap:12px;background:#edf4ff;color:#145dda}
 .film-profile .still img{width:20%;height:auto;object-fit:contain}
-.film-controls span{margin-right:auto;font-size:14px;color:#646e80}
+.gallery-controls.film-controls{justify-content:flex-end}
 .vlogs dialog{width:min(94vw,960px,140vh);padding:0 16px 16px;border:0;border-radius:18px;margin:auto}
 .vlogs dialog::backdrop{background:#10131bd9}
 .vlogs dialog a{color:#145dda}

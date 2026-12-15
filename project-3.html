@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 提效：团队与个人工作流 · Tracy</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="project-3-nav.css?v=recorder-2"><link rel="stylesheet" href="agent-site.css"><link rel="stylesheet" href="record-story.css"><link rel="stylesheet" href="intro-shell.css"><link rel="stylesheet" href="studio.css?v=portrait-3"></head><body><header class="topbar"><nav class="shell nav" aria-label="主导航"><a class="brand" href="index.html">Tracy / Portfolio</a><div class="links"><a href="index.html" >首页</a><a href="project-1.html" >海外社交项目</a><a href="project-2.html" >QQ 基础</a><a href="project-3.html" aria-current=page>AI 提效</a><a href="about.html">关于我</a></div></nav></header><main><header class="shell intro-shell"><span class="eyebrow">AI 提效 / Selected work 03</span><h1>用 AI 改进团队与个人的设计工作</h1><p class="lead">我为团队搭建设计记录员，在小组里用 Bot 整理周报，也用 AI 快速开发交互原型，让同事直接体验不同方案。</p><nav class="intro-links duo" aria-label="案例目录"><a href="#agent"><span>01 / 团队工作流</span><strong>搭建 AI 设计记录员</strong><small>从 Agent 架构到设计决策看板</small><b>查看案例 ↗</b></a><a href="#daily"><span>02 / 日常 AI 实践</span><strong>周报 Bot 与交互原型</strong><small>整理组内分享，快速比较导航栏方案</small><b>查看案例 ↗</b></a></nav></header>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 提效：团队与个人工作流 · Tracy</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="project-3-nav.css?v=recorder-2"><link rel="stylesheet" href="agent-site.css"><link rel="stylesheet" href="record-story.css"><link rel="stylesheet" href="intro-shell.css"><link rel="stylesheet" href="studio.css?v=portrait-3"><link rel="stylesheet" href="reading-nav.css"></head><body><header class="topbar"><nav class="shell nav" aria-label="主导航"><a class="brand" href="index.html">Tracy / Portfolio</a><div class="links"><a href="index.html" >首页</a><a href="project-1.html" >海外社交项目</a><a href="project-2.html" >QQ 基础</a><a href="project-3.html" aria-current=page>AI 提效</a><a href="about.html">关于我</a></div></nav></header><main><header class="shell intro-shell"><span class="eyebrow">AI 提效 / Selected work 03</span><h1>用 AI 改进团队与个人的设计工作</h1><p class="lead">我为团队搭建设计记录员，在小组里用 Bot 整理周报，也用 AI 快速开发交互原型，方便同事试用。</p><nav class="intro-links duo" aria-label="案例目录"><a href="#agent"><span>01 / 团队工作流</span><strong>搭建 AI 设计记录员</strong><small>从 Agent 架构到设计决策看板</small><b>查看案例 ↗</b></a><a href="#daily"><span>02 / 日常 AI 实践</span><strong>周报 Bot 与交互原型</strong><small>整理组内分享，快速比较导航栏方案</small><b>查看案例 ↗</b></a></nav></header><nav class="case-toc reading-nav" aria-label="本页目录"><span>本页目录</span><a href="#agent"><strong>设计记录员</strong></a><a href="#architecture"><strong>系统架构</strong></a><a href="#history"><strong>决策追溯</strong></a><a href="#evaluation"><strong>记录验证</strong></a><a href="#daily"><strong>日常实践 · 周报 Bot</strong></a><a href="#daily-exploration"><strong>IM 导航栏原型</strong></a></nav>
 <div class="case-layout shell">
-  <aside class="case-toc" aria-label="本页目录"><span>本页目录</span><a href="#agent">01 团队工作流</a><a href="#daily">02 日常 AI 实践</a></aside>
+
   <div class="case-content">
     <section class="story-section ai-part ai-agent-part" id="agent">
       <div class="eyebrow">01 / TEAM AI AGENT</div>
@@ -14,7 +14,7 @@
           <div><small>展示前检查</small>设计质检员</div>
           <div class="owner"><strong>设计记录员 · 我负责</strong><span>贯穿各阶段，关联需求版本、会议结论与其他 Agent 的答复</span></div>
         </div>
-        <section>
+        <section id="architecture">
           <small>01 / 系统架构</small>
           <h3>一份项目历史，支持记录、查询和复盘</h3>
           <p>我让设计师在网页或企微群聊、私聊里直接发材料。系统先判断这次要做什么，再决定能否写入项目历史。</p>
@@ -28,7 +28,7 @@
             <div class="board"><b>决策看板</b>按项目看演变　/　按组件查经验</div>
           </div>
         </section>
-        <section>
+        <section id="history">
           <small>02 / 看板交互示例 · 虚构数据</small>
           <h3>同一次改色，能回答两个问题</h3>
           <div class="sample">
@@ -46,21 +46,21 @@
             </div>
           </div>
         </section>
-        <section>
+        <section id="evaluation">
           <small>03 / 我的工程实践</small>
           <h3>机器人说“已记录”，我怎么验证？</h3>
-          <p>我用 AI 编码工具搭建记录流程，自己定义输入、写入条件和验收用例。调试时，我从聊天回执一路查到 Skill、写入脚本和实际保存的记录。</p>
+          <p>我用 AI 编码工具搭建记录流程，自己定义输入、写入条件和验收用例。调试时，我从聊天回执一路查到 Skill、写入脚本和<span class="phrase-end">实际保存的记录。</span></p>
           <div class="checks">
             <div><b>01　同一份纪要发了两次</b>只按链接去重，会漏掉原文更新。我让系统同时比对来源和设计事实。原样重发应新增 0 条，补充结论后只追加变化，旧版仍可查。</div>
             <div><b>02　记录已保存，远端还没更新</b>我最初把保存成功和远端同步绑在一起。排查后发现同步在后台执行，于是把三个状态分开验证。</div>
             <div class="states"><span>写入记录<br>核对新增内容</span>→<span>后台同步<br>检查远端版本</span>→<span>企微提醒<br>确认发送结果</span></div>
             <div><b>03　讨论过，是否就算定案？</b>早期看板会把有迭代历史的方案标成“已决定”。我把判定依据改为原文中的明确结论，保留待确认项，并让读者从搜索结果直接打开原文。</div>
           </div>
-          <p><b>验证进展</b>　纪要提交、重复提交、更新追加和知识库回查已在测试环境跑通。内部看板已上线，支持搜索、按设计维度浏览和查看项目历史。</p>
+          <p><b>验证进展</b>　纪要提交、重复提交、更新追加和知识库回查已在测试环境跑通。内部看板已上线，支持搜索、按设计维度浏览和<span class="phrase-end">查看项目历史。</span></p>
         </section>
       </div>
       <div class="agent-site" aria-label="我搭建的 AI 设计伙伴官网展示">
-        <div class="agent-site-heading"><div><span class="eyebrow">我搭建的 AI 设计伙伴官网</span><h3>从角色名片发起对话</h3></div><p>我把五位伙伴做成可翻转的名片。翻到背面了解分工，打开详情就能查看能力、发起对话。</p></div>
+        <div class="agent-site-heading"><div><span class="eyebrow">我搭建的 AI 设计伙伴官网</span><h3>从角色名片发起对话</h3></div><p>我把五位伙伴做成可翻转的名片。翻到背面了解分工，打开详情就能查看能力、<span class="phrase-end">发起对话。</span></p></div>
         <button class="agent-site-stage" type="button" aria-label="放大查看官网截图"><img src="assets/agent-site-home.jpg" alt="AI 设计伙伴官网首页，展示五位设计伙伴角色卡与对话输入框"><span>点击放大 ↗</span></button>
         <div class="agent-site-views" role="group" aria-label="切换官网页面">
           <button class="is-active" type="button" data-agent-image="assets/agent-site-home.jpg" data-agent-alt="AI 设计伙伴官网首页，展示五位设计伙伴角色卡与对话输入框" aria-pressed="true"><b>01</b> 角色入口</button>
@@ -77,4 +77,4 @@
       <div class="ai-daily-panel" id="daily-exploration"><div class="ai-case-heading"><span class="ai-case-number">02</span><div><span class="eyebrow">个人原型开发 / IM 导航栏 Demo</span><h3>把导航栏方案，变成可操作的 Demo。</h3></div></div><section class="ai-nav-case" id="im-navbar"><p>用 AI 做可操作原型，快速比较导航栏在不同条件下的表现。</p><div class="ai-nav-demo-label"><span>01 / 现有视觉 · 参数化交互演练</span><p>调节宽度和展示元素，比较布局适配。</p></div><iframe class="ai-nav-preview" src="demos/im-navbar/index.html?portfolio=1" title="IM 导航栏交互 Demo：可调内容宽度、Avatar 尺寸、秋秋人状态与入口尺寸、展示元素" loading="lazy"></iframe><div class="ai-nav-demo-label"><span>02 / 个人探索 · iOS 27 视觉适配</span><p>思考未来系统视觉语言与组件下，QQ AIO 导航栏如何适配。</p></div><iframe class="ai-nav-ios-preview" src="demos/im-navbar-ios/index.html?portfolio=1" title="iOS 27 视觉适配个人探索 Demo，可切换展示模式、边界场景与折叠机制" loading="lazy"></iframe></section></div>
     </section>
   </div>
-</div></main><footer class="footer"><div class="shell"><a href="project-2.html">上一个板块</a><a href="index.html">返回首页</a></div></footer><script src="project-3-frame.js"></script><script src="agent-site.js"></script><script src="site-router.js?v=3" defer></script></body></html>
+</div></main><footer class="footer"><div class="shell"><a href="project-2.html">上一个板块</a><a href="index.html">返回首页</a></div></footer><script src="project-3-frame.js"></script><script src="agent-site.js"></script><script src="reading-nav.js" defer></script><script src="site-router.js?v=3" defer></script></body></html>

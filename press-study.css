@@ -15,3 +15,64 @@
 .press-heat figure:last-child img{outline:2px solid #0071e3;outline-offset:2px}
 .press-heat figure:last-child figcaption{color:#006ad9}
 @container(max-width:680px){.press-heat{grid-template-columns:1fr 1fr;row-gap:24px}.press-pair{padding:20px 2%;gap:4px}}
+
+/* Keep the reading column and its local navigation together. */
+body .case-layout.overseas-layout.shell {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+.overseas-layout.shell .case-toc {
+  position: sticky;
+  top: 80px;
+  flex-flow: column nowrap;
+  align-items: flex-start;
+  gap: 0;
+  padding: 12px 0;
+  border: 0;
+}
+.overseas-layout .case-toc a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+.overseas-layout .case-toc a::before {
+  content: "";
+  width: 12px;
+  border-top: 2px solid currentColor;
+}
+.overseas-layout .press-study :is(h3,h4) > span {
+  display: inline-block;
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  body .case-layout.overseas-layout.shell { display: block; }
+  .overseas-layout.shell .case-toc {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0 20px;
+  }
+  .overseas-layout.shell .case-toc span { grid-column: 1 / -1; }
+}
+
+.project-retrospective .retrospective-detail {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--edge, #ddd);
+}
+.project-retrospective .retrospective-detail h4 {
+  margin: 0 0 8px;
+  font-size: clamp(18px, 2vw, 23px);
+  text-wrap: balance;
+}
+.project-retrospective .retrospective-detail p {
+  margin: 0;
+  max-width: 46em;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+@media (max-width: 680px) { header.intro-shell.shell h1.overseas-title { font-size: min(6.8vw, 44px); line-height: 1.25; } header.intro-shell.shell h1.overseas-title br { display: inline; } }
