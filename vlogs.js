@@ -5,9 +5,16 @@
  const count=root.querySelector('.film-controls span');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let timer,visible=false;
- const second=()=>track.scrollLeft>(track.scrollWidth-track.clientWidth)/2;
- function advance(){
-   track.scrollTo({left:second()?0:track.scrollWidth,behavior:reduced.matches?'instant':'smooth'});
+ const cards=Array.from(track.children);
+ const pad=n=>String(n).padStart(2,'0');
+ const pos=i=>Math.min(track.scrollWidth-track.clientWidth,cards[i].offsetLeft-cards[0].offsetLeft);
+ function current(){
+   const distance=i=>Math.abs(track.scrollLeft-pos(i));
+   return cards.reduce((best,_,i)=>distance(i)<distance(best)?i:best,0);
+ }
+ function advance(direction=1){
+   const next=(current()+direction+cards.length)%cards.length;
+   track.scrollTo({left:pos(next),behavior:reduced.matches?'instant':'smooth'});
    schedule();
  }
  function schedule(){
@@ -18,9 +25,9 @@
      else advance();
    },6000);
  }
- track.onscroll=()=>{count.textContent=second()?'02 / 02':'01 / 02';schedule()};
- root.querySelectorAll('.film-controls button').forEach(b=>b.onclick=advance);
- track.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();advance()}};
+ track.onscroll=()=>{count.textContent=pad(current()+1)+' / '+pad(cards.length);schedule()};
+ root.querySelectorAll('.film-controls button').forEach((b,i)=>b.onclick=()=>advance(i?1:-1));
+ track.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();advance(e.key==='ArrowLeft'?-1:1)}};
  track.onclick=e=>{
    const link=e.target.closest('[data-bv]');
    if(!link||e.ctrlKey||e.metaKey||e.shiftKey||!dialog.showModal)return;
