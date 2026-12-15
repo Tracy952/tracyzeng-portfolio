@@ -76,3 +76,33 @@ body .case-layout.overseas-layout.shell {
 }
 
 @media (max-width: 680px) { header.intro-shell.shell h1.overseas-title { font-size: min(6.8vw, 44px); line-height: 1.25; } header.intro-shell.shell h1.overseas-title br { display: inline; } }
+
+.edit-grid.message-scenes {
+  grid-template-columns: repeat(5, minmax(170px, 1fr));
+  gap: clamp(26px, 2.7cqw, 38px);
+  margin: 24px -6px 22px;
+  padding: 18px 16px 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #c7cfda transparent;
+}
+.edit-grid.message-scenes figure {display:block;scroll-snap-align:start}
+.edit-grid.message-scenes figcaption {margin:24px 0 6px;font-size:clamp(16px,1.65cqw,19px)}
+.message-scenes button {
+  display:block; width:100%; max-width:246px; margin:0 auto; padding:0;
+  border:0; background:transparent; border-radius:12% / 5.55%; cursor:zoom-in;
+}
+.message-scenes button:focus-visible {outline-offset:9px}
+.scene-detail {padding:12px;border:none;background:none;overflow:visible}
+.scene-detail::backdrop {background:#0e1526bc}
+.scene-detail button {
+  position:absolute;top:16px;right:-50px;width:42px;height:42px;
+  border:0;background:white;border-radius:50%;font-size:21px;cursor:pointer;
+}
+.press-study .scene-detail img {width:min(75vw,39vh,428px)}
+@container(max-width:620px){
+  .edit-grid.message-scenes {grid-template-columns:repeat(5,clamp(180px,57cqw,220px))}
+  .scene-detail button {top:-40px;right:0}
+}
