@@ -79,8 +79,10 @@ body .case-layout.shell{display:block}
  transform:none
 }
 .home-hero .home-hero-visual,.home-hero .home-lanyard{overflow:visible}
-.home-hero-copy{position:relative;z-index:1;pointer-events:none}
-.home-hero-copy>*{pointer-events:auto}
+.home-hero-copy{position:relative;z-index:auto}
+.home-hero-copy .hero-actions a{position:relative;z-index:3}
+.home-hero-visual{position:relative;z-index:2}
+.home-lanyard .lanyard-canvas{max-width:none;right:auto;bottom:auto;pointer-events:none}
 .home-lanyard .reverse .qr-head{width:18%;height:auto;image-rendering:auto}
 .home-lanyard .reverse{gap:3%;padding-top:6%}
 .home-lanyard .reverse img:not(.qr-head){width:72%}

@@ -937,7 +937,7 @@ const settingsRef={current:{frontImage,backImage,imageFit:'cover',cardColor:'#f4
       if (viewHeight * aspect < minimumWidth) viewHeight = minimumWidth / aspect;
       const viewWidth = viewHeight * aspect;
       // Overscan without changing the apparent size of the card or the anchor.
-      camera.setViewOffset(view.width,view.height,-padX,0,view.width+2*padX,view.height+padY);
+      camera.setViewOffset(view.width,view.height,-padX,0,stageWidth,view.height+padY);
       camera.position.set(0, 0, viewHeight / 2 / Math.tan((FOV * Math.PI) / 360));
       camera.lookAt(0, 0, 0);
       camera.updateProjectionMatrix();
@@ -1210,7 +1210,7 @@ const settingsRef={current:{frontImage,backImage,imageFit:'cover',cardColor:'#f4
     };
 
     const setCursor = value => {
-      if (canvas.style.cursor !== value) canvas.style.cursor = value;
+      if (hero.style.cursor !== value) hero.style.cursor = value;
     };
 
     const flip = point => {
@@ -1227,7 +1227,9 @@ const settingsRef={current:{frontImage,backImage,imageFit:'cover',cardColor:'#f4
     };
 
     trigger=()=>flip(sim.body.position);
+    const hero=container.closest('.home-hero');
     const onPointerDown = event => {
+      if(event.target.closest('a')) return;
       if (!settingsRef.current.interactive || event.button > 0) return;
       toPointer(event);
       const hit = pickCard();
@@ -1276,28 +1278,33 @@ const settingsRef={current:{frontImage,backImage,imageFit:'cover',cardColor:'#f4
       if (pickCard()) event.preventDefault();
     };
 
-    canvas.addEventListener('pointerdown', onPointerDown);
-    canvas.addEventListener('pointermove', onPointerMove);
-    canvas.addEventListener('pointerup', onPointerUp);
-    canvas.addEventListener('pointercancel', onPointerUp);
-    canvas.addEventListener('lostpointercapture', onPointerUp);
-    canvas.addEventListener('touchstart', onTouchStart, { passive: false });
+    hero.addEventListener('pointerdown', onPointerDown);
+    hero.addEventListener('pointermove', onPointerMove);
+    hero.addEventListener('pointerup', onPointerUp);
+    hero.addEventListener('pointercancel', onPointerUp);
+    hero.addEventListener('lostpointercapture', onPointerUp);
+    hero.addEventListener('touchstart', onTouchStart, { passive: false });
 
-    let padX=0,padY=0;
+    let padX=0,padY=0,stageWidth=0;
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      padX=Math.ceil(view.height*.48);
-      padY=Math.ceil(view.height*.24);
+      // Use viewport edges instead of the right column as the render bounds.
+      const bounds=container.getBoundingClientRect();
+      stageWidth=document.documentElement.clientWidth;
+      padX=bounds.left;
+      padY=Math.ceil(view.height*.36);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,2,4096/stageWidth));
+      applied.framingKey='';
       canvas.style.left=-padX+'px';
-      renderer.setSize(view.width+2*padX, view.height+padY, true);
+      renderer.setSize(stageWidth, view.height+padY, true);
       apply();
       render();
     };
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
+    resizeObserver.observe(document.documentElement);
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) start();
@@ -1320,12 +1327,12 @@ const settingsRef={current:{frontImage,backImage,imageFit:'cover',cardColor:'#f4
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
-      canvas.removeEventListener('pointerdown', onPointerDown);
-      canvas.removeEventListener('pointermove', onPointerMove);
-      canvas.removeEventListener('pointerup', onPointerUp);
-      canvas.removeEventListener('pointercancel', onPointerUp);
-      canvas.removeEventListener('lostpointercapture', onPointerUp);
-      canvas.removeEventListener('touchstart', onTouchStart);
+      hero.removeEventListener('pointerdown', onPointerDown);
+      hero.removeEventListener('pointermove', onPointerMove);
+      hero.removeEventListener('pointerup', onPointerUp);
+      hero.removeEventListener('pointercancel', onPointerUp);
+      hero.removeEventListener('lostpointercapture', onPointerUp);
+      hero.removeEventListener('touchstart', onTouchStart);
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
       [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
       [frontTexture, backTexture, strapTexture, grain, weave].forEach(texture => texture.dispose());
