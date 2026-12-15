@@ -672,6 +672,8 @@ const SCENES = {
 // ==========================================
 // STATE
 // ==========================================
+const autoPreview = new URLSearchParams(location.search).has('autoplay') &&
+  !matchMedia('(prefers-reduced-motion: reduce)').matches;
 let currentScene = null;
 let selectedValues = {};
 let activeSlotKey = null;
@@ -710,7 +712,7 @@ function activateInput() {
 
   // 聚焦输入框
   setTimeout(() => {
-    inputRich.focus();
+    if (!autoPreview) inputRich.focus({preventScroll:true});
   }, 100);
 
   updateStepIndicator('typing');
@@ -1356,7 +1358,7 @@ function typeChar(ch) {
   }
 
   const sel = window.getSelection();
-  inputRich.focus();
+  inputRich.focus({preventScroll:true});
   const current = inputRich.textContent;
   inputRich.textContent = current + ch;
   const range = document.createRange();
@@ -1416,15 +1418,20 @@ if (window !== window.parent) {
 }
 
 // Portfolio preview: replay the original subscription interaction automatically.
-if (new URLSearchParams(window.location.search).has('autoplay') &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (autoPreview) {
+  const bar = document.querySelector('.kb-suggestion-bar');
+  const suggestions = bar?.innerHTML;
+  inputRich.contentEditable = 'false';
+  document.body.inert = true;
   const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
   (async () => {
+    while (true) {
     await pause(1000);
     activateInput();
     await pause(700);
     for (const char of 'I want to subscribe') {
-      typeChar(char);
+      inputRich.textContent += char;
+      inputRich.dispatchEvent(new Event('input'));
       await pause(105);
     }
     await pause(1200);
@@ -1434,7 +1441,16 @@ if (new URLSearchParams(window.location.search).has('autoplay') &&
     await pause(1050);
     confirmTime();
     await pause(3200);
-    window.location.reload();
+    currentScene = null;
+    selectedValues = {};
+    activeSlotKey = null;
+    skippedSlots.clear();
+    freeText = '';
+    optionsPopup.classList.remove('visible');
+    document.getElementById('timePickerPopup').classList.remove('visible');
+    if (bar) bar.innerHTML = suggestions;
+    deactivateInput();
+    }
   })();
 }
 </script>
