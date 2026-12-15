@@ -1,55 +1,20 @@
-(()=>{
- const root=document.querySelector('.vlogs');
- if(!root)return;
- const track=root.querySelector('.film-track'),dialog=root.querySelector('dialog');
- const count=root.querySelector('.film-controls span');
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let timer,visible=false;
- const cards=Array.from(track.children);
- const pad=n=>String(n).padStart(2,'0');
- const pos=i=>Math.min(track.scrollWidth-track.clientWidth,cards[i].offsetLeft-cards[0].offsetLeft);
- function current(){
-   const distance=i=>Math.abs(track.scrollLeft-pos(i));
-   return cards.reduce((best,_,i)=>distance(i)<distance(best)?i:best,0);
- }
- function advance(direction=1){
-   const next=(current()+direction+cards.length)%cards.length;
-   track.scrollTo({left:pos(next),behavior:reduced.matches?'instant':'smooth'});
-   schedule();
- }
- function schedule(){
-   clearTimeout(timer);
-   if(!root.isConnected||!visible||reduced.matches||dialog.open)return;
-   timer=setTimeout(()=>{
-     if(document.hidden||track.matches(':hover,:focus-within'))schedule();
-     else advance();
-   },6000);
- }
- track.onscroll=()=>{count.textContent=pad(current()+1)+' / '+pad(cards.length);schedule()};
- root.querySelectorAll('.film-controls button').forEach((b,i)=>b.onclick=()=>advance(i?1:-1));
- track.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();advance(e.key==='ArrowLeft'?-1:1)}};
- track.onclick=e=>{
-   const link=e.target.closest('[data-bv]');
-   if(!link||e.ctrlKey||e.metaKey||e.shiftKey||!dialog.showModal)return;
-   e.preventDefault();
-   clearTimeout(timer);
-   const player=document.createElement('iframe');
-   player.title=link.querySelector('strong').textContent;
-   player.allow='fullscreen; autoplay; picture-in-picture';
-   player.src='https://player.bilibili.com/player.html?bvid='+link.dataset.bv+'&page=1&autoplay=1&danmaku=0';
-   dialog.querySelector('a').href=link.href;
-   dialog.append(player);
-   dialog.showModal();
- };
- dialog.querySelector('button').onclick=()=>dialog.close();
- dialog.onclose=()=>{dialog.querySelector('iframe')?.remove();document.activeElement?.blur();schedule()};
- const observer=new IntersectionObserver(([entry])=>{
-   if(!root.isConnected)observer.disconnect();
-   visible=entry.isIntersecting;schedule();
- });
- observer.observe(track);
-})();
-
-.film-track{position:relative}
-.film-profile .still{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;background:#edf4ff;color:#145dda;font-size:clamp(18px,2.4vw,34px)}
-.film-profile .still img{width:24%;height:auto;object-fit:contain}
+.film-heading,.film-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.film-heading h2{margin:12px 0}
+.film-track{position:relative;display:flex;flex-flow:row nowrap;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:26px 0 18px;padding-bottom:6px}
+.film-track::-webkit-scrollbar{display:none}
+.film-track>a{display:block;flex:0 0 clamp(245px,26vw,334px);min-width:0;scroll-snap-align:start;outline-offset:-3px}
+.film-track>a:last-child{scroll-snap-align:end}
+.still{display:block;position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:14px;background:#edf0f5}
+.still img{display:block;width:100%;height:100%;object-fit:cover}
+.still i{position:absolute;bottom:10px;left:10px;padding:6px 10px;background:#111b;color:white;border-radius:24px;font:600 12px system-ui}
+.film-track small{display:block;color:#145dda;margin:13px 0 5px;font-size:12px}
+.film-track strong{font-size:17px;line-height:1.4;text-wrap:balance}
+.film-profile .still{display:flex;align-items:center;justify-content:center;gap:12px;background:#edf4ff;color:#145dda}
+.film-profile .still img{width:20%;height:auto;object-fit:contain}
+.film-controls span{margin-right:auto;font-size:14px;color:#646e80}
+.vlogs dialog{width:min(94vw,960px,140vh);padding:0 16px 16px;border:0;border-radius:18px;margin:auto}
+.vlogs dialog::backdrop{background:#10131bd9}
+.vlogs dialog a{color:#145dda}
+.vlogs dialog button{cursor:pointer;border:0;background:none;font-size:30px;height:52px;color:#222}
+.vlogs iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:black}
+@media(max-width:500px){.film-track>a{flex-basis:72%}.film-track strong{font-size:16px}.film-track{gap:12px}}
