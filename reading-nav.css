@@ -67,7 +67,7 @@ main :is(section,article,.ai-daily-panel):target {scroll-margin-top:80px}
     opacity: 0;
     pointer-events: none;
     transform: translateX(-6px);
-    transition: opacity .15s, transform .2s;
+    transition: transform .2s;
   }
   .case-toc a:is(:hover,:focus-visible) + a + a::before,
   .case-toc a:has(+ a + a:is(:hover,:focus-visible))::before { width: 20px; }
@@ -86,3 +86,4 @@ main :is(section,article,.ai-daily-panel):target {scroll-margin-top:80px}
   .reading-nav.case-toc a::before,
   .reading-nav.case-toc a strong { transition: none; }
 }
+@starting-style { .reading-nav.case-toc a strong { opacity: 0; } }

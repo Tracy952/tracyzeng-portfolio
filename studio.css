@@ -269,3 +269,87 @@ main .case-layout .story-section .retrospective-detail p {max-width:none}
   .about-hero-copy .about-hero-facts span {font-size:clamp(11px,3.3vw,14px);padding:8px 2cqi}
 }
 #outlook h2 { font-size: min(48px, calc((100vw - 2 * var(--page-edge)) / 12)); }
+
+/* Each adjacent section supplies half the space around its divider. */
+main { --section-inset: clamp(36px, 5vw, 64px); }
+main > .section,
+main > .atlas,
+main .case-layout .case-content > .story-section,
+main.case-page .compact-rules :is(.rebuilt-slide,.question-break),
+main.case-page :is(.online-one-screen,.online-results-screen,.case-direction) {
+  padding-block: var(--section-inset);
+}
+main.case-page :is(.online-one-screen,.online-results-screen) { min-height: 0; }
+main > .about-gallery { padding-block: 12px var(--section-inset); }
+main .case-content > .story-section > :last-child,
+main .press-study > :last-child { margin-bottom: 0; }
+main .overseas-layout .press-study { margin-block: 40px 0; padding-bottom: 40px; }
+main .overseas-layout .press-study:last-child { padding-bottom: 0; border-bottom: 0; }
+main .case-content .record-story section { margin-block: 48px; }
+main .case-content .agent-site { margin-bottom: 0; }
+main .case-content .project-retrospective > h3 { margin-top: 32px; }
+main .ai-daily-part .ai-daily-panel + .ai-daily-panel {
+  margin-top: var(--section-inset);
+  padding-top: var(--section-inset);
+}
+
+/* Project covers */
+main header.shell.project-opening {
+  display: grid;
+  grid-template-columns: 55% 42%;
+  gap: clamp(28px,4vh,48px) 3%;
+  align-items: center;
+  align-content: center;
+  padding-block: clamp(40px,6vh,76px);
+  min-height: 0;
+  text-align: left;
+}
+.project-opening .opening-copy { container-type:inline-size; min-width:0; }
+main header.shell.project-opening .opening-copy h1 {
+  font-size: min(7.65cqi,56px);
+  line-height:1.23;
+  letter-spacing:-.05em;
+  margin:18px 0 22px;
+  text-wrap:balance;
+}
+main header.shell.project-opening .opening-copy h1 br {display:inline}
+main header.shell.project-opening .opening-copy p {
+  margin:0;
+  color:#586277;
+  font-size:clamp(16px,1.55vw,20px);
+  line-height:1.72;
+  text-wrap:pretty;
+}
+main .project-opening > nav {grid-column:1/-1;margin:0}
+main .project-opening > nav a {min-height:0;gap:9px;padding:20px}
+.project-art {
+  margin:0;
+  display:grid;
+  place-items:center;
+  width:100%;
+  min-height:clamp(320px,34vw,450px);
+}
+.project-art img {display:block; height:auto}
+main .project-art.social-art {
+  --phone-width: clamp(174px, 18vw, 232px);
+  min-height: 0;
+  height: calc(1.58 * var(--phone-width) + 12px);
+  align-items: start;
+  padding-top: 12px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(black 87%, transparent);
+  mask-image: linear-gradient(black 87%, transparent);
+}
+.social-art img {
+  width:var(--phone-width);
+  border-radius:12% / 5.55%;
+  box-shadow:0 0 0 4px #191a1c,0 0 0 6px #bfc2c6,0 16px 36px #14243a1a;
+}
+.group-art img {width:62%; max-width:310px}
+.partner-art img {width:100%;border-radius:14px;box-shadow:0 0 0 1px #e6e9ee,0 14px 38px #19294212}
+@media(max-width:800px){
+  main header.shell.project-opening {grid-template-columns:100%;padding-block:44px;gap:26px}
+  main .project-art {min-height:0;justify-self:center;width:min(100%,450px)}
+  .group-art img {max-width:190px}
+  main header.shell.project-opening .opening-copy h1 {font-size:min(7.8cqi,43px)}
+}
