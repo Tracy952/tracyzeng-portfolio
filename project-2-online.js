@@ -1,5 +1,5 @@
 (() => {
-  const section = document.querySelector('#feedback');
+  const section = document.querySelector('#feedback-detail');
   if (!section) return;
   const image = section.querySelector('.online-annotated-image');
   const source = image?.querySelector('.friend-display');

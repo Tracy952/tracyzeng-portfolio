@@ -37,3 +37,201 @@
 .rebuilt-final .mute-result-source{display:block;max-width:790px;color:#86868b;font-size:12px;line-height:1.6}
 .mute-result-source a{text-decoration:underline;text-underline-offset:2px}
 @media(max-width:760px){.mute-result{grid-template-columns:1fr;gap:24px}.mute-result strong{font-size:48px}}
+
+/* Keep the decision and its evidence on the page; supporting screens open in place. */
+.qq-brief .qq-section-intro {
+  margin: -12px 0 clamp(22px, 3vw, 34px);
+  color: #465163;
+  font-size: clamp(16px, 1.6vw, 20px);
+  line-height: 1.72;
+}
+.qq-brief .qq-user-quote {
+  margin: 28px 0;
+  padding-inline-start: 16px;
+  border-inline-start: 3px solid #c2d8fa;
+}
+.qq-user-quote p { margin: 0; }
+.qq-user-quote cite {
+  display: block;
+  margin-top: 8px;
+  color: #566170;
+  font-size: 13px;
+  font-style: normal;
+}
+.qq-brief details.qq-detail {
+  margin: 24px 0 0;
+  border: 0;
+  border-top: 1px solid #dce2ea;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+}
+.qq-brief details.qq-detail + details.qq-detail { margin-top: 0; }
+.qq-detail > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: #235a9f;
+}
+.qq-detail > summary::-webkit-details-marker { display: none; }
+.qq-detail > summary::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  box-sizing: border-box;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: rotate(-45deg);
+}
+.qq-detail[open] > summary::before { transform: rotate(45deg); }
+.qq-detail > summary:focus-visible { outline: 2px solid #006ccd; outline-offset: 3px; }
+.qq-detail > summary:hover { color: #003d80; }
+.qq-detail-body { padding-block: 12px 22px; }
+.qq-detail .exact-current-flow { max-width: 600px; margin-inline: auto; }
+.qq-detail-body h3 { font-size: 20px; margin: 12px 0 26px; }
+.qq-detail-body .phone-compare + h3 { margin-top: 48px; }
+.qq-detail .first-plan-phones { margin-inline: auto; }
+.qq-detail .online-results-scale { margin: 0; padding: 0; border: 0; }
+.qq-brief .qq-rule-note {
+  margin: clamp(28px, 4vw, 44px) 0 0;
+  line-height: 1.7;
+  font-size: 17px;
+}
+.qq-rule-note strong { margin-inline-end: .8em; }
+@media (max-width: 600px) {
+  .qq-brief .qq-section-intro { margin-top: 0; }
+  .qq-brief .qq-rule-note { font-size: 16px; }
+}
+
+/* Each annotation is anchored to a row within its own phone screen. */
+.mute-comparison {
+  container-type: inline-size;
+  padding-block: clamp(28px, 4vw, 54px);
+  border-top: 1px solid #dce2ea;
+}
+.mute-comparison h3 {
+  margin: 0 0 clamp(36px, 4vw, 52px);
+  font-size: clamp(21px, 2.4vw, 32px);
+  line-height: 1.3;
+}
+.mute-pair {
+  --phone: clamp(148px, 21cqi, 230px);
+  --reach: clamp(14px, 3cqi, 36px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(16px, 4cqi, 48px);
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.mute-side {
+  --ink: #b83b30;
+  --band: 255, 67, 57;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--phone);
+  column-gap: calc(var(--reach) + 10px);
+  position: relative;
+  margin: 0;
+  min-width: 0;
+}
+.mute-after {
+  --ink: #087738;
+  --band: 31, 207, 94;
+  grid-template-columns: var(--phone) minmax(0, 1fr);
+}
+.mute-device { position: relative; grid-area: 1 / 2; }
+.mute-after .mute-device { grid-column: 1; }
+/* The exported comparison screens already include the device outline. */
+.mute-comparison .mute-side .mute-device img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.mute-label {
+  color: var(--ink);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+.mute-after .mute-label { right: auto; left: 0; }
+.mute-highlight {
+  position: absolute;
+  pointer-events: none;
+  top: var(--top);
+  height: var(--height);
+  width: calc(var(--coverage, 100%) + var(--reach));
+}
+.mute-before .mute-highlight {
+  left: calc(0px - var(--reach));
+  border-left: 3px solid rgb(var(--band));
+  background: linear-gradient(90deg, rgba(var(--band), .43), rgba(var(--band), 0));
+}
+.mute-after .mute-highlight {
+  right: calc(0px - var(--reach));
+  border-right: 3px solid rgb(var(--band));
+  background: linear-gradient(270deg, rgba(var(--band), .43), rgba(var(--band), 0));
+}
+.mute-side figcaption {
+  grid-area: 1 / 1;
+  position: relative;
+  align-self: start;
+  top: calc(var(--top) + var(--height) / 2);
+  transform: translateY(-.8em);
+  text-align: right;
+  color: var(--ink);
+  font-size: clamp(15px, 1.7cqi, 20px);
+  line-height: 1.5;
+  font-weight: 600;
+}
+.mute-after figcaption { grid-column: 2; text-align: left; }
+.mute-side figcaption p { font: inherit; color: inherit; margin: 0; text-wrap: pretty; }
+.mute-mode-list {
+  display: grid;
+  gap: 5px;
+  max-width: 200px;
+  margin: 12px 0 0 auto;
+  padding: 0;
+  list-style: none;
+  color: #545862;
+  font-size: 12px;
+  font-weight: 400;
+}
+.mute-mode-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 5px 9px;
+  background: white;
+  border: 1px solid #e1e1e4;
+  border-radius: 5px;
+}
+[data-comparison="periods"] .mute-before { --top: 37%; --height: 7%; }
+[data-comparison="periods"] .mute-after { --top: 37%; --height: 23.5%; }
+[data-comparison="repeat"] .mute-before { --top: 35.5%; --height: 48.4%; }
+[data-comparison="repeat"] .mute-after { --top: 28.6%; --height: 55.4%; }
+[data-comparison="pause"] .mute-before { --top: 30%; --height: 13%; --coverage: 85%; }
+[data-comparison="pause"] .mute-after { --top: 37%; --height: 8%; --coverage: 37%; }
+@container (max-width: 650px) {
+  .mute-pair { --reach: 5px; gap: 14px; max-width: 470px; padding-inline: 5px; }
+  .mute-side { display: flex; flex-direction: column; }
+  .mute-side figcaption {
+    position: static;
+    transform: none;
+    margin-top: 12px;
+    text-align: left;
+    font-size: 15px;
+  }
+  .mute-mode-list { margin-inline: 0; text-align: left; }
+}
