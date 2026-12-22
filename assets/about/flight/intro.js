@@ -40,6 +40,8 @@
     return new Promise((resolve, reject) => {
       const asset = document.createElement('script');
       asset.src = new URL(filename, script.src);
+      // The full-screen intro needs these scripts before the photos below it.
+      asset.fetchPriority = 'high';
       asset.onload = resolve;
       asset.onerror = reject;
       document.head.append(asset);
