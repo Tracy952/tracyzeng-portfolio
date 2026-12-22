@@ -19,7 +19,7 @@ const flat=color=>new THREE.MeshBasicMaterial({color});
 function mesh(parent,geometry,mat,x=0,y=0,z=0){
   const obj=new THREE.Mesh(geometry,mat);parent.add(obj);obj.position.set(x,y,z);return obj
 }
-const sphere=new THREE.SphereGeometry(1,36,26);
+const sphere=new THREE.SphereGeometry(1,24,16);
 function oval(parent,mat,x,y,z,w,h=w,d=w,rot=0){
   const o=mesh(parent,sphere,mat,x,y,z);o.scale.set(w,h,d);o.rotation.z=rot;return o
 }
@@ -339,7 +339,7 @@ cap.rotation.z=.043;
 function knit(color,profile,grooves,depth){
   const c=new THREE.CatmullRomCurve3(profile.map(([y,r])=>V(r,y,0)),false,'catmullrom',.42);
   color.side=THREE.DoubleSide;
-  patch(cap,color,grooves*6,profile.length*6,(u,v)=>{
+  patch(cap,color,grooves*4,profile.length*4,(u,v)=>{
     const p=c.getPoint(v),phi=tau*u;
     const grain=cos(phi*grooves+.55*v)*depth*p.x;
     return [sin(phi)*(p.x+grain),p.y+.125*cos(phi)*(1-v)**.65,cos(phi)*(p.x+grain)*.995];
@@ -456,18 +456,25 @@ for(const s of [-1,1]){
   for(let i=0;i<4;i++){
     const x=(i-1.5)*.061*s,h=[.15,.174,.16,.119][i];
     const base=group(hand,x,.154-abs(x)*.28,0);
-    base.rotation.z=-x*2.54;
-    mesh(base,new THREE.CapsuleGeometry(.036,h,7,12),skinLight,0,h*.51,0);
-    fingers.push(base)
+    const tip=group(base,0,h*.55,0);
+    mesh(base,new THREE.CapsuleGeometry(.036,h*.55,4,12),skinLight,0,h*.275,0);
+    mesh(tip,new THREE.CapsuleGeometry(.035,h*.45,4,12),skinLight,0,h*.225,0);
+    fingers.push({base,tip});
   }
-  oval(hand,skinLight,-s*.125,.071,.025,.055,.109,.055,s*.72);
+  const thumb=oval(hand,skinLight,-s*.125,.071,.025,.055,.109,.055,s*.72);
   palms.push(hand);
   const shoulder=V(s*.426,.694,.006);
-  hands.push((elbow,wrist,rx,ry,rz,curl=0,palmSize=1)=>{
-    const e=V(...elbow),w=V(...wrist);
+  hands.push((e,w,rx,ry,rz,curl,palmSize)=>{
     joint.position.copy(e);upper(shoulder,e);lower(e,e.clone().lerp(w,.756));sleeve(e.clone().lerp(w,.742),e.clone().lerp(w,.907));
     hand.scale.setScalar(palmSize*1.095);hand.position.copy(w);hand.rotation.set(rx,ry,rz,'ZXY');
-    fingers.forEach((f,i)=>{f.rotation.x=curl*(.87+i*.09); f.rotation.z=-f.position.x*(2.63-curl)})
+    fingers.forEach(({base,tip},i)=>{
+      const bend=curl*(.82+i*.1);
+      base.rotation.x=.72*bend;
+      tip.rotation.x=.94*bend;
+      base.rotation.z=-base.position.x*(2.63-1.58*curl);
+    });
+    thumb.position.set(s*(-.125+.046*curl),.071+.028*curl,.025+.054*curl);
+    thumb.rotation.z=s*(.72-.8*curl);
   })
 }
 // Solve the thigh and calf from a planted shoe. Shape one continuous denim
@@ -479,8 +486,10 @@ function placeLeg(l,top,ankle,direction,pitch,yaw,load){
   line.normalize();
   const forward=V(sin(direction),0,cos(direction));
   const bend=forward.addScaledVector(line,-forward.dot(line)).normalize();
-  const half=Math.min(.585,length*.5);
-  const knee=top.clone().lerp(ankle,.5).addScaledVector(bend,sqrt(.585**2-half**2));
+  // Soften the last few degrees of extension instead of snapping the knee straight.
+  const bendSquared=.585**2-.25*length**2;
+  const kneeOffset=sqrt((bendSquared+Math.hypot(bendSquared,.014))*.5);
+  const knee=top.clone().lerp(ankle,.5).addScaledVector(bend,kneeOffset);
   const pos=pants.geometry.attributes.position;
   const q=V();
   // Round the bend using two short quadratic spans.
@@ -576,6 +585,7 @@ function resize(){
   camera.aspect=aspect;camera.fov=360/pi*Math.atan(.5*F/D);
   camera.setViewOffset(W,H,0,H*(.5-horizon),W,H);
   camera.updateProjectionMatrix();camera.updateMatrixWorld();
+  planFootsteps();
 }
 function atScreen(x,y,z,out){
  const k=(D-z)/D;
@@ -653,7 +663,33 @@ function track(u){
  if(small)pt.x*=.885;
  return pt;
 }
-const trotStart=1.245,arrived=3.97;
+const trotStart=1.245,arrived=3.97,stepCount=11;
+const footprints=[];
+
+// Keep a steady cadence. Acceleration changes the stride length, not the beat.
+function strideAt(u){
+  const ease=.198;
+  const distance=(u<ease?.5*u*u/ease:u>1-ease?1-ease-.5*(1-u)**2/ease:u-.5*ease)/(1-ease);
+  const pos=track(distance),tangent=path.getTangentAt(distance);
+  const yaw=Math.atan2(tangent.x,tangent.z)*pulse(u,0,.226,.72,1);
+  pos.x+=.262*step(lerp(trotStart,arrived,u),trotStart,1.72)*(1-step(u,.2,.456));
+  return {pos,yaw,size:.867+.133*smooth(u)};
+}
+
+// Centre each planted foot under the passing hip, including on the turn.
+function planFootsteps(){
+  for(let i=0;i<stepCount;i++){
+    const u=i===0?0:i===stepCount-1?1:(i+.5)/stepCount;
+    footprints[i]=strideAt(u);
+  }
+}
+
+function footPosition(side,index){
+  const {pos,yaw,size}=footprints[Math.max(0,Math.min(stepCount-1,index))];
+  const spread=side*.251*size;
+  return V(pos.x+spread*cos(yaw),0,pos.z-spread*sin(yaw));
+}
+
 function draw(t){
   const u=sat((t-trotStart)/(arrived-trotStart));
   const approach=smooth(u),wave=pulse(t,3.676,4.044,4.823,5.214);
@@ -663,31 +699,25 @@ function draw(t){
   const peek=pulse(t,.112,.732,1.177,1.704);
   const leanIn=step(t,.118,.773)*(1-step(t,1.31,1.83));
   const nodDown=bell(t,1.348,.162);
-  // Smooth acceleration and braking, with a steady stride in between.
-  const ease=.198;
-  const dash=(u<ease?.5*u*u/ease:u>1-ease?1-ease-.5*(1-u)**2/ease:u-.5*ease)/(1-ease);
-  const stepCount=11;
-  const phase=dash*stepCount,cycle=phase*pi;
-  const k=Math.min(stepCount-1,Math.floor(phase)),f=phase-k,swing=k%2?-1:1;
+  const phase=u*stepCount,cycle=phase*pi;
   const speed=pulse(u,.02,.214,.79,.988);
-  const bump=sin(f*pi)**2*speed,sway=cos(cycle)*speed;
+  const bump=cos(cycle+.2)**2*speed,sway=cos(cycle)*speed;
+  const weight=-sin(cycle)*speed;
   const landing=bell(t,3.858,.102)-.528*bell(t,4.054,.117);
   const turn=step(t,4.867,5.354);
   const handBeat=(t-4.032)*14.11+.37*sin(6.58*t);
   const hello=wave*sin(handBeat),after=wave*sin(handBeat-.704);
 
   sky(t,approach);
-  const pos=track(dash),tangent=path.getTangentAt(dash);
-  const size=.867+.133*approach;
+  const {pos,yaw,size}=strideAt(u);
   const base=pos.clone();
-  pos.x+=-1.218*(1-step(t,.129,.792))+.262*step(t,1.16,1.72)*(1-step(u,.2,.456))+.051*sway+(small?.042:-.092)*wave+.318*turn;
-  pos.y+=.08*bump-.084*speed-.16*nodDown-.097*landing+.011*sin(3.47*t)-.758*(1-step(t,.102,.65))+.203*peek;
+  pos.x+=-1.218*(1-step(t,.129,.792))+.035*weight+(small?.042:-.092)*wave+.318*turn;
+  pos.y+=.047*bump-.084*speed-.16*nodDown-.097*landing+.011*sin(3.47*t)-.758*(1-step(t,.102,.65))+.203*peek;
   pos.z+=.175*bell(t,4.019,.165)+.062*wave-1.312*step(t,4.93,5.738);
   root.scale.setScalar(size);root.position.copy(pos);
-  const yaw=Math.atan2(tangent.x,tangent.z)*pulse(u,0,.226,.72,1);
   const turnBody=yaw*.733+.14*turn-.06*pull;
-  hip.rotation.set(0,turnBody-.157*sway,.06*sway);
-  torso.rotation.set(.179*speed+.042*wave-.307*pull,turnBody+.172*sway,-.764*peek-.035*sway+.117*wave-.088*stretch-.24*pull,'ZXY');
+  hip.rotation.set(0,turnBody+.145*sway,.045*weight);
+  torso.rotation.set(.15*speed+.042*wave-.307*pull,turnBody-.105*sway,-.764*peek-.031*weight+.117*wave-.088*stretch-.24*pull,'ZXY');
   neck.rotation.set(.094*nodDown-.14*speed+.1*landing-.269*turn+.321*pull+.025*sin(3*t),-.49*turnBody-.414*peek+.354*turn-.195*pull+.036*hello,.187*peek+.026*sway+.089*wave+.129*stretch-.145*pull,'ZXY');
   const grin=.53+.43*peek+.266*speed+.56*wave+.325*stretch;
   lips.scale.set(.9+.114*grin,grin,1);
@@ -709,45 +739,63 @@ function draw(t){
   device.position.y=.277+.061*bump;
   endScarf.rotation.z=-.212+.179*speed*sin(cycle-.723)+.057*after;
   for(const l of shoes){
-    const s=l.side,active=s===swing;
-    const behind=track((k-1)/stepCount),ahead=track((k+1)/stepCount);
-    // The planted shoe stays in world space. Only the swinging shoe travels.
-    const placement=active?behind.lerp(ahead,smooth(f)):track(k/stepCount);
-    placement.lerp(track(1),step(phase,stepCount-1.48,stepCount));
+    const s=l.side;
+    const first=s>0?1:0;
+    const last=first+2*Math.floor((phase-first-.5)/2);
+    // Roll off the toe just before the other heel lands.
+    const f=sat((phase-last-.81)/1.38);
+    const placement=footPosition(s,last).lerp(footPosition(s,last+2),smooth(f));
     const offset=placement.sub(base).multiplyScalar(1/size);
-    const swingY=active?sin(f*pi)**2:0;
+    const swingY=sin(f*pi)**2*speed;
     const theta=turnBody+.14*s;
     const jump=step(t,5.12,5.78);
-    const ankle=V(.251*s*cos(turnBody)+offset.x-.061*sway+.173*jump,.116+.31*swingY*speed-.08*bump+.084*speed+.14*nodDown+(s<0?.36:.14)*jump,offset.z-.24*s*sin(turnBody)-.038*bump-(s<0?.45:.215)*jump);
+    const ankle=V(
+      offset.x-.035*weight/size+.173*jump,
+      .116+(.29+.1*cos(f*pi))*swingY+(.084*speed-.047*bump)/size+.14*nodDown+(s<0?.36:.14)*jump,
+      offset.z-(s<0?.45:.215)*jump
+    );
     const top=V(.208*s*cos(hip.rotation.y),1.179,-.208*s*sin(hip.rotation.y));
-    placeLeg(l,top,ankle,theta,.415*jump+swingY*(.61-.87*f),theta,1-swingY);
+    placeLeg(l,top,ankle,theta,.415*jump+swingY*(.26+.66*cos(f*pi)),theta,1-swingY);
     l.contact.material.opacity*=1-stretch;
   }
   const waveLift=pulse(t,3.435,3.947,4.872,5.31);
+  const waveElbow=pulse(t,3.395,3.875,4.835,5.27);
+  const wavePalm=pulse(t,3.49,3.986,4.921,5.365);
+  const reachElbow=step(t,4.988,5.72);
+  const reachPalm=step(t,5.09,5.785);
   for(const s of [-1,1]){
-    const pump=s*speed*cos(cycle-.406);
-    let elbow=V(s*.657,.347+.053*abs(pump),-.057+.344*pump);
-    let wrist=V(s*.591,-.041+.396*speed+.291*pump,.159+.475*speed+.253*pump);
-    let rz=s*2.873,rx=-.35-.53*speed,ry=-s*.84,curl=.628,palm=1;
+    // The shoulder leads the pendulum. The forearm and relaxed wrist follow.
+    const swing=delay=>s*speed*cos(cycle-delay);
+    const upperAngle=-.16+.75*swing(.08)+.042*sin(3.47*t);
+    const lowerAngle=.49+.77*speed+.75*swing(.42);
+    const elbow=V(s*(.634+.042*speed),.694-.42*cos(upperAngle),.006+.42*sin(upperAngle));
+    const wrist=elbow.clone().add(V(-s*(.044+.064*swing(.42)),-.48*cos(lowerAngle),.48*sin(lowerAngle)));
+    let rx=.38+.85*speed+.73*swing(.69);
+    let ry=s*(1.15+.19*speed+.09*swing(.62));
+    let rz=-s*(pi+.09+.13*swing(.54));
+    let curl=.44+.39*speed+.086*swing(.86)+.032*sin(3.47*t);
+    let palm=1;
     if(s<0){
-      elbow.lerp(V(-.929,.802+.063*after,.269),waveLift);
-      wrist.lerp(V(-1.306+.076*after,1.38+.058*hello,1.014+.09*after),waveLift);
-
-      rz=lerp(3.408,.177+.538*hello,waveLift);
-      rx=lerp(rx,-.076,waveLift);ry=lerp(ry,-.046,waveLift);
-      curl=lerp(curl,.038+.017*hello,waveLift);palm+=wave*.164;
-      elbow.x-=.22*sin(waveLift*pi);wrist.x-=.34*sin(waveLift*pi);
+      const sweep=wave*sin(handBeat+.45);
+      elbow.lerp(V(-.91-.044*sweep,.802+.044*sweep,.269),waveElbow);
+      wrist.lerp(V(-1.226-.118*hello,1.38-.056*hello,.96+.066*sweep),waveLift);
+      rz=lerp(rz,.16+.48*after,wavePalm);
+      rx=lerp(rx,-.055+.13*hello,wavePalm);
+      ry=lerp(ry,-.046+.21*after,wavePalm);
+      curl=lerp(curl,.068+.046*after,wavePalm);
+      palm+=wave*.164;
+      elbow.x-=.22*sin(waveElbow*pi);wrist.x-=.34*sin(waveLift*pi);
       wrist.x-=.272*stretch;wrist.y+=.177*stretch;
     }else{
-      elbow.lerp(V(.95,.845-.183*pull,.108),stretch);
+      elbow.lerp(V(.95,.845-.183*pull,.108),reachElbow);
       wrist.lerp(V(1.286,1.593-.412*pull,.47),stretch);
-      elbow.x+=.281*sin(stretch*pi);wrist.x+=.639*sin(stretch*pi);
-      rx=lerp(rx,.098,stretch)+.42*grasp;ry=lerp(ry,-.173,stretch);
-      rz=lerp(rz,-.41-.206*pull,stretch);
-      curl=lerp(curl,.137,stretch)+1.34*grasp;
+      elbow.x+=.281*sin(reachElbow*pi);wrist.x+=.639*sin(stretch*pi);
+      rx=lerp(rx,.098,reachPalm)+.42*grasp;ry=lerp(ry,-.173,reachPalm);
+      rz=lerp(rz,-.41-.206*pull,reachPalm);
+      curl=lerp(curl,.1,reachPalm)+1.16*grasp;
     }
     wrist.z+=.113*leanIn;
-    hands[s===1?1:0](elbow.toArray(),wrist.toArray(),rx,ry,rz,curl,palm);
+    hands[s===1?1:0](elbow,wrist,rx,ry,rz,curl,palm);
   }
   // Match the grasp to the 3D ring at the precise projected fingertip.
   root.updateMatrixWorld(true);
