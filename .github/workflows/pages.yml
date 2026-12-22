@@ -9,6 +9,7 @@ on:
       - '**/*.json'
       - '**/*.svg'
       - '**/*.png'
+      - '**/*.ico'
       - '**/*.jpg'
       - '**/*.jpeg'
       - '**/*.webp'
@@ -40,7 +41,7 @@ jobs:
           test -f index.html
           test -f CNAME
           mkdir public
-          cp *.html *.css *.js CNAME .nojekyll public/
+          cp *.html *.css *.js favicon.ico apple-touch-icon.png CNAME .nojekyll public/
           cp -R assets demos public/
           python3 - <<'PY'
           from pathlib import Path
