@@ -6,6 +6,10 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const visitKey = 'tracy.about.flightPlayed';
   const stores = ['localStorage', 'sessionStorage'];
+  const sceneScripts = [
+    ['engine.min.js', 'THREE'],
+    ['trip.js', 'createTracyFlight']
+  ];
   const lifetime = new AbortController();
   const { signal } = lifetime;
   const routed = document.readyState !== 'loading';
@@ -105,7 +109,7 @@
       skip.focus({preventScroll: true});
       try {
         // Returning visitors only load the 3D scene when they request a replay.
-        loading ??= Promise.all([load('engine.min.js', 'THREE'), load('trip.js', 'createTracyFlight')]);
+        loading ??= Promise.all(sceneScripts.map(([file, name]) => load(file, name)));
         await loading;
         if (current !== attempt) return;
         scene ??= window.createTracyFlight(curtain);
@@ -172,7 +176,18 @@
   // Direct loads run before the markup, in-site navigation runs after replacement.
   if (routed) mount();
   else {
-    if (shouldAutoplay()) root.classList.add('trip-waiting');
+    if (shouldAutoplay()) {
+      root.classList.add('trip-waiting');
+      // Start the first visit's downloads before the gallery enters the request queue.
+      for (const [file] of sceneScripts) {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'script';
+        link.fetchPriority = 'high';
+        link.href = new URL(file, script.src);
+        document.head.append(link);
+      }
+    }
     document.addEventListener('DOMContentLoaded', mount, {once: true, signal});
   }
 })();
