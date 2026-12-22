@@ -40,14 +40,10 @@
   .overseas-layout.shell .reading-nav.case-toc > span { display: none; }
 }
 
-/* The full-width cover sits above a shared reading column. */
+/* The project content uses the site's shared shell below the full-width cover. */
 .wtalk-story {
-  --reading-width: 50rem;
   --wtalk-blue: #5075ed;
   --chapter-space: clamp(28px, 4vw, 52px);
-}
-body .wtalk-story > .shell {
-  width: min(calc(100% - 2 * var(--page-edge)), var(--reading-width));
 }
 body .wtalk-story > .overseas-layout.shell { display: block; }
 body .wtalk-story > .wtalk-opening {
@@ -56,24 +52,28 @@ body .wtalk-story > .wtalk-opening {
   scroll-margin-top: 75px;
 }
 .wtalk-intro {
-  width: min(calc(100% - 2 * var(--page-edge)), var(--reading-width));
-  margin: clamp(30px, 4vw, 52px) auto 0;
+  margin-top: clamp(38px, 5vw, 64px);
 }
 .wtalk-intro h1 {
-  font-size: clamp(27px, 3.2vw, 39px);
-  line-height: 1.16;
+  margin: 18px 0 20px;
+  color: #1d1d1f;
+  font-size: clamp(43px, 4.25vw, 56px);
+  line-height: 1.23;
   letter-spacing: -.05em;
-  margin: 7px 0 10px;
 }
-.wtalk-intro .project-period {
-  display: inline-block;
-  margin-inline-start: 12px;
-  color: #596371;
-  font-size: 13px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
+.wtalk-intro p {
+  margin: 0;
+  font-size: clamp(16px, 1.55vw, 20px);
+  line-height: 1.72;
+  color: #586277;
 }
-.wtalk-intro p, .wtalk-story .chapter-heading > p,
+@media (max-width: 800px) {
+  .wtalk-intro h1 {
+    font-size: clamp(30px, 8.8vw, 43px);
+    margin: 14px 0 16px;
+  }
+}
+.wtalk-story .chapter-heading > p,
 #menu-case section > p, .wtalk-story .wtalk-ending p {
   color: #444b56;
   font-size: clamp(16px, 1.45vw, 17px);
@@ -291,16 +291,26 @@ body .wtalk-story > .wtalk-opening {
   .wtalk-hero-cards li, .wtalk-store-qr { transition: none; }
 }
 
-/* Group the three figures by reporting period. */
+/* Project overview and case links share the reading column. */
 main.wtalk-story .case-content > :is(.wtalk-scope, .wtalk-questions) {
   border-top: 0;
-  padding-block: clamp(32px, 4.1vw, 52px) 0;
+  padding-block: clamp(28px, 3.5vw, 44px) 0;
 }
 .wtalk-story :is(.wtalk-scope, .wtalk-questions) h2 {
   margin: 0;
-  font-size: clamp(24px, 2.4vw, 30px);
-  line-height: 1.28;
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1.35;
   letter-spacing: -.035em;
+}
+.scope-heading-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.project-period {
+  color: #606a7d;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
 .wtalk-scope .scope-role {
   margin: 12px 0 0;
@@ -372,12 +382,6 @@ main.wtalk-story .case-content > :is(.wtalk-scope, .wtalk-questions) {
   line-height: 1.45;
   letter-spacing: -.02em;
 }
-.scope-result p {
-  margin: 4px 0 0;
-  font-size: 14px;
-  color: #636b77;
-  line-height: 1.55;
-}
 @media (max-width: 740px) {
   .wtalk-scope .scope-role { font-size: clamp(14px, 4.25vw, 16px); }
   .scope-role span { letter-spacing: -.03em; }
@@ -394,109 +398,81 @@ main.wtalk-story .case-content > :is(.wtalk-scope, .wtalk-questions) {
   .scope-result strong { margin: 0; font-size: clamp(28px, 8vw, 36px); }
   .scope-result small { font-size: 12px; }
   .scope-result h3 { font-size: 15px; }
-  .scope-result p { font-size: 13px; margin-top: 2px; }
 }
-
-/* The three questions share one visual hierarchy. Only available cases have a jump arrow. */
 main.wtalk-story .case-content > .wtalk-questions {
   padding-bottom: var(--chapter-space);
 }
 .question-index {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 1.2vw, 16px);
-  margin: 20px 0 0;
+  gap: 14px;
+  margin: 18px 0 0;
   padding: 0;
   list-style: none;
 }
-.question-index li {
-  --question-color: #3469dd;
-  --question-bg: #f1f6ff;
-}
-.question-index li:nth-child(2) {
-  --question-color: #8054d2;
-  --question-bg: #f6f3ff;
-}
-.question-index li:nth-child(3) {
-  --question-color: #d35777;
-  --question-bg: #fff3f6;
-}
 .question-item {
-  display: grid;
-  grid-template-rows: 1fr auto auto;
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
   height: 100%;
-  padding: clamp(16px, 1.6vw, 20px);
-  background: var(--question-bg);
-  border: 1px solid transparent;
-  border-radius: 16px;
-  color: var(--ink);
+  padding: clamp(15px, 1.75vw, 20px);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  background: var(--paper);
+  color: #1d1d1f;
 }
-.question-icon {
-  margin: 0 0 24px -3px;
-  color: var(--question-color);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.85;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.question-topic {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
 }
 .question-item h3 {
   margin: 0;
-  font-size: clamp(16px, 1.6vw, 18px);
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: -.025em;
+  font-size: clamp(17px, 1.85vw, 20px);
+  line-height: 1.3;
+  letter-spacing: -.04em;
 }
 .question-cases {
-  margin-top: 5px;
-  color: #5f6573;
   font-size: 14px;
   line-height: 1.5;
+  color: #626977;
 }
-.question-arrow {
-  position: absolute;
-  top: 19px;
-  right: 18px;
-  width: 18px;
-  height: 18px;
-  color: var(--question-color);
+.question-action {
+  align-self: stretch;
+  margin-top: auto;
+  padding-top: 13px;
+  border-top: 1px solid #dfe3e8;
+  font-size: 13px;
+  font-weight: 650;
+  color: #69717e;
 }
+a.question-item .question-action { color: #0066cc; }
 a.question-item:is(:hover, :focus-visible) {
-  color: var(--question-color);
-  border-color: color-mix(in srgb, var(--question-color) 30%, transparent);
+  border-color: var(--accent);
+  box-shadow: 0 12px 32px #16396f0e;
 }
 @media (prefers-reduced-motion: no-preference) {
-  a.question-item { transition: transform .22s, color .2s, border-color .2s; }
-  .question-arrow { transition: transform .22s; }
+  a.question-item { transition: transform .2s, border-color .2s, box-shadow .2s; }
   a.question-item:is(:hover, :focus-visible) { transform: translateY(-3px); }
-  a.question-item:is(:hover, :focus-visible) .question-arrow { transform: rotate(45deg) translate(2px, 2px); }
 }
 @media (max-width: 740px) {
   .wtalk-story .wtalk-questions h2 { font-size: clamp(20px, 5.65vw, 24px); }
   .question-index { grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
   .question-item {
-    grid-template-columns: 30px minmax(0, 1fr) 16px;
-    grid-template-rows: auto auto;
-    gap: 2px clamp(8px, 3vw, 14px);
-    padding: 14px clamp(12px, 4vw, 18px);
-    border-radius: 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    padding: 14px 16px;
+    gap: 5px 12px;
   }
-  .question-icon {
+  .question-item h3, .question-cases { grid-column: 1 / -1; }
+  .question-item h3 { font-size: 20px; }
+  .question-action {
+    grid-area: 1 / 2;
     margin: 0;
-    width: 30px;
-    height: 30px;
-    grid-row: 1 / 3;
-    align-self: center;
-  }
-  .question-cases { grid-column: 2; margin: 0; font-size: 13px; }
-  .question-arrow {
-    position: static;
-    grid-column: 3;
-    grid-row: 1 / 3;
-    align-self: center;
-    width: 16px;
-    height: 16px;
+    padding: 0;
+    border: 0;
   }
 }
 .wtalk-case-group > h2[id] { scroll-margin-top: 110px; }
