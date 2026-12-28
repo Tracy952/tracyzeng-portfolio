@@ -1,8 +1,7 @@
 (() => {
   if (location.protocol === 'file:') return;
 
-  const script = document.currentScript;
-  const siteBase = new URL('.', script.src);
+  const siteBase = new URL('.', document.currentScript.src);
   const routes = new Map([
     ['index.html', ''],
     ['project-1.html', 'overseas-social/'],
@@ -11,76 +10,112 @@
     ['about.html', 'about/'],
   ]);
   const files = new Map([...routes].map(([file, path]) => [path, file]));
-  const base = document.createElement('base');
+  const base = document.querySelector('base') || document.createElement('base');
   base.href = siteBase.href;
   document.head.prepend(base);
 
   const pathFor = file => new URL(routes.get(file), siteBase).pathname;
-  const fileForPath = () => files.get(location.pathname.slice(siteBase.pathname.length));
-  const currentFile = () => fileForPath() || location.pathname.split('/').pop();
-  if (routes.has(currentFile()) && location.pathname !== pathFor(currentFile())) {
-    history.replaceState({ portfolioPage: currentFile() }, '', pathFor(currentFile()) + location.hash);
+  function fileFor(url) {
+    if (url.origin !== siteBase.origin || !url.pathname.startsWith(siteBase.pathname)) return;
+    const relative = url.pathname.slice(siteBase.pathname.length);
+    return routes.has(relative) ? relative : files.get(relative);
   }
+
+  let renderedFile = fileFor(location);
+  if (!renderedFile) return;
+  let navigationId = 0;
+  let entry = history.state?.portfolioEntry ?? 0;
+  let activeStyles = [...document.head.querySelectorAll('link[rel="stylesheet"]')];
+  const positions = new Map();
+  const state = () => ({ portfolioPage: renderedFile, portfolioEntry: entry });
+  history.replaceState(state(), '', pathFor(renderedFile) + location.search + location.hash);
 
   function normalizeLinks() {
     document.querySelectorAll('a[href]').forEach(link => {
       const raw = link.getAttribute('href');
       if (raw.startsWith('#')) {
-        link.href = location.pathname + raw;
+        link.href = pathFor(renderedFile) + raw;
         return;
       }
       const url = new URL(raw, siteBase);
-      if (url.origin !== siteBase.origin || !url.pathname.startsWith(siteBase.pathname)) return;
-      const relative = url.pathname.slice(siteBase.pathname.length);
-      if (routes.has(relative)) link.href = pathFor(relative) + url.hash;
+      const file = fileFor(url);
+      if (file) link.href = pathFor(file) + url.search + url.hash;
     });
   }
   normalizeLinks();
 
-  let navigationId = 0;
-  let renderedFile = currentFile();
+  // Remember a reading position only for actual history traversal, never for a new link.
+  function positionPage(file, hash, previousEntry, smooth = false) {
+    renderedFile = file;
+    if (previousEntry == null) {
+      entry++;
+      history.pushState(state(), '', pathFor(file) + hash);
+    } else {
+      entry = previousEntry;
+    }
+    const saved = previousEntry == null ? undefined : positions.get(entry);
+    const target = hash && document.getElementById(hash.slice(1));
+    if (saved == null && target) {
+      const animate = smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: animate ? 'smooth' : 'instant' });
+    } else {
+      window.scrollTo({ left: 0, top: saved ?? 0, behavior: 'instant' });
+    }
+  }
 
-  async function show(file, { push = true, hash = '' } = {}) {
-    const id = ++navigationId;
+  async function show(file, hash, previousEntry, id) {
     const response = await fetch(new URL(file, siteBase));
     if (!response.ok) throw new Error(`Page unavailable: ${file}`);
     const next = new DOMParser().parseFromString(await response.text(), 'text/html');
-    const nextStyles = [...next.head.querySelectorAll('link[rel="stylesheet"]')];
-    const loadedStyles = await Promise.all(nextStyles.map(link => new Promise((resolve, reject) => {
+    if (id !== navigationId) return;
+
+    // Keep the current page's layout intact until the new styles and content are ready.
+    const styles = [...next.head.querySelectorAll('link[rel="stylesheet"]')].map(link => {
       const copy = document.createElement('link');
       copy.rel = 'stylesheet';
       copy.href = new URL(link.getAttribute('href'), siteBase);
-      copy.dataset.portfolioPageStyle = '';
-      copy.onload = () => resolve(copy);
-      copy.onerror = reject;
-      document.head.append(copy);
-    })));
+      copy.media = 'not all';
+      return copy;
+    });
+    try {
+      await Promise.all(styles.map(link => new Promise((resolve, reject) => {
+        link.onload = resolve;
+        link.onerror = reject;
+        document.head.append(link);
+      })));
+    } catch (error) {
+      styles.forEach(link => link.remove());
+      throw error;
+    }
     if (id !== navigationId) {
-      loadedStyles.forEach(link => link.remove());
+      styles.forEach(link => link.remove());
       return;
     }
 
-    window.dispatchEvent(new Event('portfolio:before-navigate'));
-    document.head.querySelectorAll('link[rel="stylesheet"]:not([data-portfolio-page-style])').forEach(link => link.remove());
-    document.head.querySelectorAll('link[data-portfolio-page-style]').forEach(link => {
-      if (!loadedStyles.includes(link)) link.remove();
-    });
     const pageScripts = [...next.body.querySelectorAll('script')];
     pageScripts.forEach(script => script.remove());
+    positions.set(entry, window.scrollY);
+    window.dispatchEvent(new Event('portfolio:before-navigate'));
+    // Changing the link's media attribute can re-fetch uncached CSS during the swap.
+    styles.forEach(link => link.sheet.media.mediaText = 'all');
+    activeStyles.forEach(link => link.remove());
+    activeStyles = styles;
     document.body.replaceChildren(...next.body.childNodes);
+    positionPage(file, hash, previousEntry);
     document.title = next.title;
-    renderedFile = file;
-    if (push) history.pushState({ portfolioPage: file }, '', pathFor(file) + hash);
-    window.scrollTo(0, 0);
+    normalizeLinks();
 
+    // Loading a slow demo must never move a visitor who has already started reading.
+    const bodyStart = document.body.firstChild;
     for (const pageScript of pageScripts) {
-      if (pageScript.getAttribute('src')?.startsWith('site-router.js')) continue;
+      if (!bodyStart.isConnected) return;
+      const src = pageScript.getAttribute('src');
+      if (src?.startsWith('site-router.js')) continue;
       const copy = document.createElement('script');
-      if (pageScript.src) {
-        copy.src = new URL(pageScript.getAttribute('src'), siteBase);
-        await new Promise((resolve, reject) => {
-          copy.onload = resolve;
-          copy.onerror = reject;
+      if (src) {
+        copy.src = new URL(src, siteBase);
+        await new Promise(resolve => {
+          copy.onload = copy.onerror = resolve;
           document.body.append(copy);
         });
       } else {
@@ -88,44 +123,36 @@
         document.body.append(copy);
       }
     }
-    normalizeLinks();
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }
+
+  function navigate(file, hash, previousEntry) {
+    const id = ++navigationId;
+    if (file === renderedFile) {
+      positions.set(entry, window.scrollY);
+      positionPage(file, hash, previousEntry, previousEntry == null);
+      return;
+    }
+    show(file, hash, previousEntry, id).catch(() => {
+      if (id !== navigationId) return;
+      if (previousEntry != null) location.reload();
+      else location.assign(pathFor(file) + hash);
+    });
   }
 
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute('download')) return;
-    const rawHref = link.getAttribute('href');
-    if (rawHref.startsWith('#')) {
-      const target = document.getElementById(decodeURIComponent(rawHref.slice(1)));
-      if (!target) return;
-      event.preventDefault();
-      history.pushState({ portfolioPage: renderedFile }, '', location.pathname + rawHref);
-      target.scrollIntoView();
-      return;
-    }
-    const url = new URL(link.href);
-    if (url.origin !== location.origin) return;
-    const relative = url.pathname.slice(siteBase.pathname.length);
-    const file = routes.has(relative) ? relative : files.get(relative);
+    const raw = link.getAttribute('href');
+    const url = new URL(raw, raw.startsWith('#') ? location.href : siteBase);
+    const file = fileFor(url);
     if (!file) return;
-    if (file === renderedFile && url.hash) {
-      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
-      if (!target) return;
-      event.preventDefault();
-      history.pushState({ portfolioPage: file }, '', location.pathname + url.hash);
-      target.scrollIntoView();
-      return;
-    }
     event.preventDefault();
-    show(file, { hash: url.hash }).catch(() => { location.href = link.href; });
+    navigate(file, url.hash);
   });
 
-  window.addEventListener('popstate', () => {
-    const file = fileForPath();
-    if (file === renderedFile) {
-      if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
-      else window.scrollTo(0, 0);
-    } else if (file) show(file, { push: false, hash: location.hash }).catch(() => location.reload());
+  window.addEventListener('popstate', event => {
+    if (!event.state?.portfolioPage) return;
+    const file = fileFor(location);
+    if (file) navigate(file, location.hash, event.state?.portfolioEntry ?? 0);
   });
 })();

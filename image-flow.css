@@ -365,7 +365,7 @@
   #image-demo .extra-input-phone { margin-inline: auto; padding: 4px; border-radius: 13% / 6.2%; }
   #image-story { display: contents; }
   #image-story h3 { grid-row: 2; font-size: clamp(18px, 5.7cqw, 22px); margin: 0; text-align: center; }
-  #image-story ol { width: min(100%, 345px); margin: auto; }
+  #image-story ol { width: min(100%, 345px); min-height: calc(3 * 42px); margin: auto; }
   .image-guide li button { min-height: 42px; padding-block: 6px; font-size: 14px; gap: 8px; }
   .image-controls { justify-content: center; gap: 10px; margin-top: 0; }
   .image-controls .flow-play { font-size: 14px; }
