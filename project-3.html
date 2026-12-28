@@ -1,98 +1,196 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" type="image/png" sizes="32x32" href="assets/about/tracy-tab-icon-32.png"><link rel="icon" type="image/x-icon" href="favicon.ico?v=doodle-2"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 提效：团队与个人工作流 · Tracy</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="project-3-nav.css?v=69a67f0374"><link rel="stylesheet" href="agent-site.css?v=575b1c4075"><link rel="stylesheet" href="record-story.css?v=aff85ebe03"><link rel="stylesheet" href="intro-shell.css"><link rel="stylesheet" href="studio.css?v=opening-2"><link rel="stylesheet" href="reading-nav.css"></head><body><header class="topbar"><nav class="shell nav" aria-label="主导航"><a class="brand" href="index.html">Tracy / Portfolio</a><div class="links"><a href="index.html" >首页</a><a href="project-1.html" >海外社交项目</a><a href="project-2.html" >QQ 基础</a><a href="project-3.html" aria-current=page>AI 提效</a><a href="about.html">关于我</a></div></nav></header><main><header class="shell intro-shell project-opening">
-<div class="opening-copy"><span class="eyebrow">AI 提效 / Selected work 03</span><h1>让 AI 数字员工<br>和设计师一起工作</h1><p class="lead">我们在 DesignMate 规划了五个分工不同的 AI Agent，让它们在日常设计流程中和设计师协作。我负责搭建设计记录员，并设计和搭建了 DesignMate 初版官网。</p></div>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" type="image/png" sizes="32x32" href="assets/about/tracy-tab-icon-32.png"><link rel="icon" type="image/x-icon" href="favicon.ico?v=doodle-2"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 提效与设计工作流 · Tracy</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="project-3-nav.css?v=weekly-evidence"><link rel="stylesheet" href="agent-site.css"><link rel="stylesheet" href="record-story.css"><link rel="stylesheet" href="intro-shell.css"><link rel="stylesheet" href="studio.css?v=reading-1"><link rel="stylesheet" href="reading-nav.css"></head><body><header class="topbar"><nav class="shell nav" aria-label="主导航"><a class="brand" href="index.html">Tracy / Portfolio</a><div class="links"><a href="index.html" >首页</a><a href="project-1.html" >海外社交项目</a><a href="project-2.html" >QQ 基础</a><a href="project-3.html" aria-current=page>AI 提效</a><a href="about.html">关于我</a></div></nav></header><main><header class="shell intro-shell project-opening">
+<div class="opening-copy">
+  <span class="eyebrow">AI 提效 / Selected work 03</span>
+  <h1>AI 怎样融入<br>设计师的日常工作？</h1>
+  <p class="lead">DesignMate 是设计团队的 AI 协作平台。我搭建了能追溯评审决定的「设计记录员」，也为五位 AI 数字员工设计并搭建了初版官网。</p>
+</div>
 <figure class="project-art partner-art"><img src="assets/agent-site-home.jpg" alt="DesignMate 官网首页"></figure>
-<nav class="intro-links duo" aria-label="案例目录"><a href="#agent"><span>01 / 团队工作流</span><strong>DesignMate 数字员工</strong><small>五个 Agent 的分工与设计记录员实践</small><b>查看案例 ↗</b></a><a href="#daily"><span>02 / 日常 AI 实践</span><strong>周报 Bot 与交互原型</strong><small>回查往期分享，试用小屏方案</small><b>查看案例 ↗</b></a></nav></header><nav class="case-toc reading-nav" aria-label="本页目录"><span>本页目录</span><a href="#agent"><strong>设计记录员</strong></a><a href="#architecture"><strong>系统架构</strong></a><a href="#history"><strong>决策追溯</strong></a><a href="#evaluation"><strong>记录验证</strong></a><a href="#daily"><strong>日常实践 · 周报 Bot</strong></a><a href="#daily-exploration"><strong>IM 导航栏原型</strong></a></nav>
+<nav class="intro-links ai-index" aria-label="案例目录">
+  <a href="#agent"><span>01 / 团队项目 · DesignMate</span><strong>找回设计改动的理由</strong><small>设计记录员、初版官网与推广复盘</small><b>查看案例 ↗</b></a>
+  <a href="#daily"><span>02 / 独立工具 · 南极周报员儿</span><strong>把群里的分享整理成周刊</strong><small>沿用企微群里的分享习惯，已归档 37 期</small><b>查看案例 ↗</b></a>
+  <a href="#daily-exploration"><span>03 / 个人原型 · QQ 聊天导航栏</span><strong>用原型比较窄屏方案</strong><small>和团队确认窄屏下优先保留昵称</small><b>查看案例 ↗</b></a>
+</nav>
+</header>
+<nav class="case-toc reading-nav" aria-label="本页目录">
+  <span>本页目录</span>
+  <a href="#agent"><strong>DesignMate 数字员工</strong></a>
+  <a href="#architecture"><strong>从评审纪要到设计记录</strong></a>
+  <a href="#wecom"><strong>在企微追问依据</strong></a>
+  <a href="#history"><strong>在看板对照方案</strong></a>
+  <a href="#designmate"><strong>初版官网</strong></a>
+  <a href="#rollout"><strong>推广与二期取舍</strong></a>
+  <a href="#daily"><strong>南极周报员儿</strong></a>
+  <a href="#daily-exploration"><strong>QQ 导航栏原型</strong></a>
+  <a href="#reflection"><strong>项目复盘</strong></a>
+</nav>
 <div class="case-layout shell">
   
   <div class="case-content">
     <section class="story-section ai-part ai-agent-part" id="agent">
-      <div class="eyebrow">01 / TEAM AI AGENT</div>
-      <h2>我搭建设计记录员，帮团队找回改动原因</h2>
-      <p class="ai-part-lead">设计记录员是 DesignMate 规划的五个 AI 角色之一。团队可以按任务找对应角色，从讨论方案到回查评审结论。</p>
+      <div class="eyebrow">01 / 团队项目 · DesignMate</div>
+      <h2><span class="phrase">设计稿留下了结果，</span><span class="phrase">怎么找回改动的理由？</span></h2>
+      <p class="ai-part-lead">做聊天导航栏时，我想知道能不能沿用消息列表的标识规则。设计稿里能看到标识的尺寸和明度，却看不出当时为什么这样改。</p>
       <div class="record-story">
-        <ul class="roles" role="list" aria-label="五个 AI Agent 的分工">
-          <li><b>设计顾问</b><small>全程咨询</small></li>
-          <li><b>设计审查员</b><small>探索与生图</small></li>
-          <li><b>设计规范助手</b><small>查找规范</small></li>
-          <li><b>设计质检员</b><small>展示前检查</small></li>
-          <li class="owner">
-            <strong>设计记录员</strong><small>我负责搭建</small>
-            <p>设计稿留下了结果，改动原因却散在群聊和纪要里。记录员把每轮决定和原文存到一起，方便团队回查。</p>
-          </li>
-        </ul>
+        <div class="role-overview">
+          <p>在 DesignMate 一期，团队做出了五个能独立完成任务的 AI 原型。我负责的记录员，专门从散落的纪要和需求单里找回决策依据。</p>
+          <ul class="roles" role="list" aria-label="五个 AI Agent 的分工">
+            <li><b>设计顾问</b><small>讨论设计方案</small></li>
+            <li><b>设计审查员</b><small>核对规范执行情况</small></li>
+            <li><b>设计规范助手</b><small>查找规范</small></li>
+            <li><b>设计质检员</b><small>展示前检查</small></li>
+            <li class="owner"><b>设计记录员</b><small>追溯评审决定</small></li>
+          </ul>
+        </div>
         <section id="architecture">
-          <small>01 / 系统架构</small>
-          <h3>先判断意图，再决定是否写入</h3>
-          <div class="route">
-            <div class="wide"><b>企微 Bot / 网页 Agent</b>发来一份会议纪要或需求单</div>
-            <strong aria-hidden="true">↓</strong>
-            <div><b>记录决定</b>关联项目、版本和当轮结论</div>
-            <div><b>查询进展</b>取回项目版本和出处</div>
-            <div><b>整理草稿</b>返回草稿，不写入看板</div>
-            <div class="storage"><b>Skill 与读写脚本</b>比对来源和内容，按需读写</div>
-            <div class="board"><b>企微回查 / 决策看板</b>找回当轮决定、改动原因和出处</div>
+          <small>设计记录员 / 归档</small>
+          <h3><span class="phrase">让记录员把评审决定</span><span class="phrase">和改动依据一起存下</span></h3>
+          <ol class="route" aria-label="设计记录员从接收材料到回查的流程">
+            <li><b>发给记录员</b>设计师把会议纪要或需求单发给企微机器人，也可以从网页提交。</li>
+            <li><b>按项目和版本归档</b>记录员提取当轮结论和理由，用 Skill 和读写脚本关联原文。仅整理草稿时不写入看板。</li>
+            <li><b>下次做方案时回查</b>在企微直接提问，或打开看板对照其他项目的做法。</li>
+          </ol>
+          <p class="record-rule"><strong>怎么区分提案和定案？</strong>原文明确写出结论才标为「已确认」。其余标为「待确认」，保留原文供核对。</p>
+        </section>
+        <section id="wecom" aria-labelledby="wecom-title">
+          <small>设计记录员 / 企微真实对话 · 脱敏重排</small>
+          <h3 id="wecom-title"><span class="phrase">我在企微问记录员，</span><span class="phrase">哪些结论有依据？</span></h3>
+          <div class="wecom-queries">
+            <figure>
+              <h4>列表的标识规则能用在导航栏吗？</h4>
+              <div class="wecom-chat" role="group" aria-label="追问跨场景设计依据的企微对话">
+                <div class="wecom-bar">QQ 设计记录员 <span>BOT</span></div>
+                <blockquote class="wecom-ask" aria-label="我提问">我在做导航栏标题治理。消息列表治理时，<span class="wecom-mask" role="img" aria-label="标识类型已隐藏"></span>为什么改为<span class="wecom-mask" role="img" aria-label="尺寸参数已隐藏"></span>、为什么调整明度？这个结论能否用于导航栏？请给原始依据，并说明两个场景的差别。</blockquote>
+                <blockquote class="wecom-reply" aria-label="记录员回复节选">
+                  <b>本次检索结果</b>
+                  记录库里关于「<span class="wecom-mask" role="img" aria-label="标识类型已隐藏"></span>」的记录只有一条线索，且方向与你的问题相反……
+                  <b>结论</b>
+                  「<span class="wecom-mask" role="img" aria-label="具体改动已隐藏"></span>」这件事，记录库里目前<mark>查不到对应的原始依据</mark>，我不能凭标题或印象替你补出依据，也不把「没记」说成「没发生」。
+                </blockquote>
+              </div>
+              <figcaption>
+                <p>记录员找到了相似材料，但没有查到当时调整标识的原始依据。我只能把旧方案当作参考。</p>
+                <a href="#daily-exploration">独立案例 · 窄屏下的昵称与标识 <span aria-hidden="true">↓</span></a>
+              </figcaption>
+            </figure>
+            <figure>
+              <h4>项目进展到哪一步了？</h4>
+              <div class="wecom-chat" role="group" aria-label="查询项目进展的企微对话">
+                <div class="wecom-bar">QQ 设计记录员 <span>BOT</span></div>
+                <blockquote class="wecom-ask" aria-label="我提问"><span class="wecom-mask" role="img" aria-label="项目名已隐藏"></span>的项目进展</blockquote>
+                <blockquote class="wecom-reply" aria-label="记录员回复节选">
+                  <b>设计决策</b>
+                  <table aria-label="设计决策节选">
+                    <thead><tr><th>事项</th><th>方案与变化</th><th>依据</th></tr></thead>
+                    <tbody><tr><td>整体框架</td><td><span class="wecom-mask" role="img" aria-label="方案细节已隐藏"></span></td><td>整合分散 AI 能力为数字员工</td></tr></tbody>
+                  </table>
+                  <b>缺依据与待验证</b>
+                  <span class="wecom-mask" role="img" aria-label="内部事项已隐藏"></span>说法冲突，<mark>未裁定</mark>。
+                  <b>引用</b>
+                  <div class="wecom-sources">[1] <span class="wecom-mask" role="img" aria-label="会议名称已隐藏"></span>会议纪要（重整版）<br>[2] <span class="wecom-mask" role="img" aria-label="项目名称已隐藏"></span>进展盘点</div>
+                  <div class="wecom-board">项目看板：<span class="wecom-mask" role="img" aria-label="内部地址已隐藏"></span></div>
+                </blockquote>
+              </div>
+              <figcaption>
+                <p>记录员列出决策依据和有冲突的说法。我可以沿着引用回到纪要，核对哪些事已经定了。</p>
+                <a href="#history">看板示例 · 按项目追溯原文 <span aria-hidden="true">↓</span></a>
+              </figcaption>
+            </figure>
           </div>
         </section>
         <section id="history">
-          <small>02 / 看板查询示例 · 虚构数据</small>
-          <h3>同一次改色，能回答两个问题</h3>
-          <div class="sample">
-            <article>
-              <small>按项目看</small>
-              <h4>报名页为什么调整浅灰按钮？</h4>
-              <dl>
-                <div><dt>V1 · 提案</dt><dd>用浅灰弱化「查看详情」。</dd></div>
-                <div><dt>V2 · 评审</dt><dd>浅灰按钮容易被误认为禁用。</dd></div>
-                <div><dt>V3 · 已确认</dt><dd>保留浅灰底、加深文字。见第二轮评审纪要。</dd></div>
-              </dl>
-            </article>
-            <article>
-              <small>按颜色和组件查</small>
-              <h4>浅灰按钮的做法能复用吗？</h4>
-              <dl>
-                <div><dt>报名页 · 已确认</dt><dd>用深色文字区分可用和禁用状态。</dd></div>
-                <div><dt>订单页 · 讨论中</dt><dd>「修改地址」拟改浅灰，待评审。</dd></div>
-                <div><dt>复用前</dt><dd>先核对两个按钮的状态是否一致。</dd></div>
-              </dl>
-            </article>
+          <small>设计记录员 / 看板查询示例 · 虚构数据</small>
+          <h3><span class="phrase">在看板里核对原文，</span><span class="phrase">比较不同项目的做法</span></h3>
+          <p>记得项目名，可以沿时间线找评审原文。只记得一种配色或一个组件，也可以跨项目对照当时的使用条件。</p>
+          <div class="board-demo" data-gallery>
+            <div class="board-views" role="group" aria-label="切换看板查询示例">
+              <button type="button" aria-pressed="true" data-agent-image="assets/recorder-demo-detail.png"
+                data-narrow-image="assets/recorder-demo-detail-narrow.png"
+                data-agent-alt="活动报名项目的评审记录，展示设计结论、改动原因、相关记录和原文入口。">
+                <strong>按项目追溯</strong>
+                <span>在「项目列表」选项目，点「查看原文」，沿时间线追溯改动原因。</span>
+              </button>
+              <button type="button" aria-pressed="false" data-agent-image="assets/recorder-demo-color.png"
+                data-narrow-image="assets/recorder-demo-color-narrow.png"
+                data-agent-alt="颜色维度下，报名页的深灰字方案已确认，订单页的灰底方案仍在讨论。">
+                <strong>按颜色查</strong>
+                <span>在「设计维度」选「颜色」，对照各项目的配色和评审状态。</span>
+              </button>
+              <button type="button" aria-pressed="false" data-agent-image="assets/recorder-demo-component.png"
+                data-narrow-image="assets/recorder-demo-component-narrow.png"
+                data-agent-alt="组件维度下，报名页和订单页的按钮记录分别说明主次操作和可用状态。">
+                <strong>按组件查</strong>
+                <span>在「设计维度」选「组件」，对照使用场景和限制，判断能否复用。</span>
+              </button>
+            </div>
+            <figure class="board-capture">
+              <button class="board-stage" type="button" aria-label="放大查看看板截图" aria-haspopup="dialog">
+                <span class="board-chrome" aria-hidden="true">
+                  <span class="board-lights"><i></i><i></i><i></i></span>
+                  <span class="board-page">设计记录员看板</span>
+                  <span class="board-zoom">放大查看 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2H14v4.5M14 2l-5 5M6.5 14H2V9.5M2 14l5-5"/></svg></span>
+                </span>
+                <picture>
+                  <source media="(max-width: 640px)" width="840" height="1504" srcset="assets/recorder-demo-detail-narrow.png">
+                  <img src="assets/recorder-demo-detail.png" width="2048" height="1500" loading="lazy" alt="活动报名项目的评审记录，展示设计结论、改动原因、相关记录和原文入口。">
+                </picture>
+              </button>
+              <figcaption>根据看板界面重排，项目与评审记录均为虚构。</figcaption>
+            </figure>
+            <dialog class="board-dialog" aria-label="看板截图大图">
+              <div class="board-dialog-header">
+                <span>设计记录员看板 · 虚构数据</span>
+                <button type="button" aria-label="关闭看板大图">×</button>
+              </div>
+              <div class="board-image-scroll"><img alt=""></div>
+            </dialog>
+          </div>
+          <aside class="record-check" id="evaluation" aria-label="记录员验证范围">
+            <p><strong>已验证</strong>看板已上线。我在测试环境中验证了写入和回查，同一份材料原样重发，新增记录为 0 条。</p>
+            <p><strong>待验证</strong>先核对结论和出处，再比较用看板和手动翻纪要分别要花多久。</p>
+          </aside>
+        </section>
+        <div class="agent-site" id="designmate" data-gallery aria-label="我搭建的 AI 设计伙伴官网展示">
+          <div class="agent-site-heading">
+            <span class="eyebrow">DesignMate / 一期官网</span>
+            <h3><span class="phrase">我还设计并搭建了官网，</span><span class="phrase">让团队按任务选角色</span></h3>
+            <p>记录员只是五个角色之一。设计师可以在官网翻转名片查看分工，选好角色后进入对话。截图保留初版角色名称。</p>
+          </div>
+          <button class="agent-site-stage" type="button" aria-label="放大查看当前官网截图" aria-haspopup="dialog">
+            <img src="assets/agent-site-home.jpg" width="3186" height="1864" alt="AI 设计伙伴官网首页，展示五位设计伙伴角色卡与对话输入框" loading="lazy">
+            <span aria-hidden="true">点击放大 ↗</span>
+          </button>
+          <div class="agent-site-views" role="group" aria-label="切换官网截图">
+            <button type="button" data-agent-image="assets/agent-site-home.jpg" data-agent-alt="AI 设计伙伴官网首页，展示五位设计伙伴角色卡与对话输入框" aria-pressed="true"><b>01</b> 角色入口</button>
+            <button type="button" data-agent-image="assets/agent-site-profile.jpg" data-agent-alt="设计记录员角色卡展开，展示角色简介、项目与联系方式" aria-pressed="false"><b>02</b> 角色名片</button>
+            <button type="button" data-agent-image="assets/agent-site-detail.jpg" data-agent-alt="设计记录员能力详情页，展示会议记录、过程归档、行动项整理和复盘沉淀" aria-pressed="false"><b>03</b> 能力详情</button>
+          </div>
+          <dialog class="agent-site-dialog" aria-label="官网截图放大查看"><button class="agent-site-close" type="button" aria-label="关闭放大图片">×</button><img src="assets/agent-site-home.jpg" alt="AI 设计伙伴官网首页"></dialog>
+        </div>
+        <section id="rollout" aria-labelledby="rollout-title">
+          <small>DesignMate / 团队复盘</small>
+          <h3 id="rollout-title"><span class="phrase">五个原型都跑通了，</span><span class="phrase">为什么统一入口难推广？</span></h3>
+          <p>各组已有自己的 Agent 和工作习惯。让设计师为了完成一项任务离开熟悉的工具，是推广时遇到的主要阻力。</p>
+          <div class="phase-change">
+            <div>
+              <span>一期 · 我负责记录员和官网</span>
+              <h4>在官网按任务找角色</h4>
+              <p>官网解决了从哪里找到五个角色的问题。各组要用它，还得调整已有的工作流程。</p>
+            </div>
+            <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h24m-9-9 9 9-9 9"/></svg>
+            <div>
+              <span>二期 · 团队只继续优化设计审查员</span>
+              <h4>把设计审查做成 Skill</h4>
+              <p>目标是让各组在原有工具里调用它，直接从代码检查界面是否符合设计规范。</p>
+            </div>
           </div>
         </section>
-        <section id="evaluation">
-          <small>03 / 工程验收</small>
-          <h3>看板已上线，测试环境跑通写入与回查</h3>
-          <dl class="recorder-tests">
-            <div><dt>重复提交</dt><dd>比对来源和内容。原样重发新增 <strong>0 条</strong>，更新只追加变化。</dd></div>
-            <div><dt>草案和定案</dt><dd>原文明示结论才标为「已确认」。其余标为「待确认」并保留出处。</dd></div>
-            <div><dt>同步延迟</dt><dd>分别检查写入、同步和企微提醒，定位中断环节。</dd></div>
-          </dl>
-          <p class="ai-validation-note"><strong>待验证</strong>用旧材料和看板各查一次，先看能否找到最终版本和出处，再比较用时。</p>
-        </section>
       </div>
-      <div class="agent-site" aria-label="我搭建的 AI 设计伙伴官网展示">
-        <div class="agent-site-heading">
-          <span class="eyebrow">DesignMate 初版官网 · 我设计并搭建</span>
-          <h3>从角色名片发起对话</h3>
-          <p>翻面看分工，进入详情后即可发起对话。</p>
-        </div>
-        <button class="agent-site-stage" type="button" aria-label="放大查看当前官网截图">
-          <img src="assets/agent-site-home.jpg" alt="AI 设计伙伴官网首页，展示五位设计伙伴角色卡与对话输入框" loading="lazy">
-          <span aria-hidden="true">点击放大 ↗</span>
-        </button>
-        <div class="agent-site-views" role="group" aria-label="切换官网截图">
-          <button type="button" data-agent-image="assets/agent-site-home.jpg" data-agent-alt="AI 设计伙伴官网首页，展示五位设计伙伴角色卡与对话输入框" aria-pressed="true"><b>01</b> 角色入口</button>
-          <button type="button" data-agent-image="assets/agent-site-profile.jpg" data-agent-alt="设计记录员角色卡展开，展示角色简介、项目与联系方式" aria-pressed="false"><b>02</b> 角色名片</button>
-          <button type="button" data-agent-image="assets/agent-site-detail.jpg" data-agent-alt="设计记录员能力详情页，展示会议记录、过程归档、行动项整理和复盘沉淀" aria-pressed="false"><b>03</b> 能力详情</button>
-        </div>
-      </div>
-      <dialog class="agent-site-dialog" aria-label="官网截图放大查看"><button class="agent-site-close" type="button" aria-label="关闭放大图片">×</button><img src="assets/agent-site-home.jpg" alt="AI 设计伙伴官网首页"></dialog>
     </section>
     <section class="story-section ai-part ai-daily-part" id="daily">
-      <div class="eyebrow">02 / DAILY AI PRACTICE</div>
-      <h2>日常 AI 实践</h2>
+      <div class="eyebrow">02 / 独立工具 · 南极周报员儿</div>
+      <h2><span class="phrase">周报照常发在群里，</span><span class="phrase">机器人已归档 37 期</span></h2>
+      <p class="ai-part-lead">我为 DesignMate 做了统一的官网入口。搭建「南极周报员儿」时，我把收周报这一步留在大家常用的企微群里。等到要看亮点、查往期，再打开「南极 AI 周刊」。</p>
       <div class="ai-daily-panel" id="daily-workflow">
-        <div class="ai-case-heading">
-          <div><span class="eyebrow">团队工具 / 南极周报员儿</span><h3>把群里的 AI 分享归档成 37 期周刊</h3></div>
-        </div>
         <section class="ai-weekly-case" id="ai-weekly" aria-label="周报归档与回查">
           <figure class="ai-weekly-site ai-weekly-home">
             <a href="assets/ai-weekly-home-anonymized.png" target="_blank" rel="noopener" aria-label="在新标签页查看脱敏后的周报网站大图">
@@ -102,8 +200,7 @@
           </figure>
           <div class="ai-weekly-workflow">
             <div>
-              <h4>一份群里的周报，怎么收进周刊？</h4>
-              <p>组员一直在群里分享。我把收集放在企微，省去二次填报。</p>
+              <h3><span class="phrase">组员在群里 @机器人，</span><span class="phrase">就能收到归档回执</span></h3>
               <ol>
                 <li>组员在企微群发周报链接，@南极周报员儿。</li>
                 <li>机器人读取并归档，在群里回复收录结果和标签。</li>
@@ -119,20 +216,23 @@
           </div>
           <aside class="ai-weekly-feedback" aria-labelledby="weekly-feedback-heading">
             <span>组内反馈</span>
-            <h4 id="weekly-feedback-heading">好用，经常用</h4>
-            <p>同事反馈好用，也会经常按 Muse、小豆等产品名回查历史分享。</p>
+            <h3 id="weekly-feedback-heading">同事会按产品名找回往期分享</h3>
+            <p>同事反馈好用，经常用它查 Muse、小豆等产品的历史分享。</p>
           </aside>
         </section>
       </div>
-      <div class="ai-daily-panel" id="daily-exploration">
-        <div class="ai-case-heading"><div><span class="eyebrow">个人原型 / QQ 聊天导航栏</span><h3>屏幕变窄，优先保住好友昵称</h3></div></div>
+    </section>
+    <section class="story-section ai-part ai-daily-part" id="daily-exploration">
+      <div class="eyebrow">03 / 个人原型 · QQ 聊天导航栏</div>
+      <h2><span class="phrase">我用原型和团队确认，</span><span class="phrase">窄屏下优先保留昵称</span></h2>
+      <p class="ai-part-lead">聊天导航栏里，标识一多就可能挤掉好友昵称。我用 AI 做了可调原型，评审时和团队一起缩窄屏幕，比较不同标识组合对昵称的影响。</p>
+      <div class="ai-daily-panel">
         <section class="ai-nav-case" id="im-navbar" aria-label="聊天导航栏的设计验证">
-          <p>标识一多，昵称就可能被挤掉。我用 AI 做了可调原型，让团队在评审时直接缩窄屏幕。</p>
           <div class="ai-nav-demo-label"><span>组内已确认</span><p>昵称至少留一字和省略号，末尾标识依次收起。</p></div>
           <iframe class="ai-nav-preview" src="demos/im-navbar/index.html?portfolio=1" title="IM 导航栏交互 Demo：可调内容宽度、Avatar 尺寸、秋秋人状态与入口尺寸、展示元素" loading="lazy"></iframe>
           <div class="ai-nav-exploration">
             <span class="eyebrow">个人探索</span>
-            <h4>多余的标识该点开看，还是自动轮播？</h4>
+            <h3><span class="phrase">收起的标识，</span><span class="phrase">点开查看还是自动轮播？</span></h3>
             <p>我倾向点击展开，让聊天顶部保持稳定。下面的原型可以切换两种方案。</p>
             <iframe class="ai-nav-ios-preview" src="demos/im-navbar-ios/index.html?portfolio=1" title="iOS 27 视觉适配个人探索 Demo，可切换展示模式、边界场景与折叠机制" loading="lazy"></iframe>
             <p class="ai-validation-note"><strong>待验证</strong>比较两种方案下辨认联系人、找到指定标识的用时和误判。</p>
@@ -140,5 +240,46 @@
         </section>
       </div>
     </section>
+    <section class="story-section ai-part ai-reflection" id="reflection" aria-labelledby="reflection-title">
+      <div class="eyebrow">项目复盘</div>
+      <h2 id="reflection-title"><span class="phrase">先看同事怎么工作，</span><span class="phrase">再决定 AI 在哪一步出现</span></h2>
+      <p>把 DesignMate 和周报机器人放在一起看，我对自己的工作有了新的理解。设计 AI 产品，也是在设计人与 AI 协作的时机、入口和方式。</p>
+      <div class="ai-reflection-columns">
+        <section aria-labelledby="adoption-heading">
+          <h3 id="adoption-heading">两个项目，差在哪一步？</h3>
+          <ol>
+            <li>
+              <strong>DesignMate 的门槛在选角色之前</strong>
+              <p>做官网时，我想的是怎么帮设计师选对角色。推广时我才意识到，各组已经有顺手的 Agent。我漏问了一句「同事为什么要换工具？」</p>
+            </li>
+            <li>
+              <strong>发周报时多一步，马上能看到结果</strong>
+              <p>这条消息同事本来就要发。我觉得大家愿意顺手 @ 机器人，是因为不用另填一份表，还能在群里确认周报有没有收好、打了什么标签。</p>
+            </li>
+            <li>
+              <strong>两个网站，打开的时机不同</strong>
+              <p>DesignMate 官网希望成为一项任务的起点。周刊网站则在同事有东西要找时派上用场。有同事告诉我，经常会按产品名回查以前的分享。</p>
+            </li>
+          </ol>
+        </section>
+        <section aria-labelledby="collaboration-heading">
+          <h3 id="collaboration-heading">下次设计时，我会先问自己</h3>
+          <ol>
+            <li>
+              <strong>多做这一步的人，什么时候能受益？</strong>
+              <p>今天发纪要和日后查记录的，可能是两位同事。我想试试让记录员收到纪要就回复「定了什么、还有哪些分歧」，方便发件人当场发现遗漏。</p>
+            </li>
+            <li>
+              <strong>哪一步值得让人切换工具？</strong>
+              <p>记录员也能在企微用。发材料、问一句进展，留在聊天里就够了。需要核对几轮评审原文，或并排比较不同项目的做法时，我才会打开看板。</p>
+            </li>
+            <li>
+              <strong>AI 做到哪一步，该交给人判断？</strong>
+              <p>做聊天导航栏时，我用 AI 把屏幕宽度和标识组合做成可调的原型。团队一起试过后，决定窄屏下优先保留好友昵称。</p>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </section>
   </div>
-</div></main><footer class="footer"><div class="shell"><a href="project-2.html">上一个板块</a><a href="index.html">返回首页</a></div></footer><script src="project-3-frame.js"></script><script src="agent-site.js?v=e481ae11bb"></script><script src="reading-nav.js" defer></script><script src="site-router.js?v=3" defer></script></body></html>
+</div></main><footer class="footer"><div class="shell"><a href="project-2.html">上一个板块</a><a href="index.html">返回首页</a></div></footer><script src="project-3-frame.js"></script><script src="agent-site.js"></script><script src="reading-nav.js" defer></script><script src="site-router.js?v=3" defer></script></body></html>
