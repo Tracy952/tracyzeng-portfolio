@@ -1,12 +1,23 @@
 (() => {
-  const trigger = document.querySelector('.gesture-card-trigger');
+  const triggers = document.querySelectorAll('[aria-controls="gesture-document"]');
   const dialog = document.querySelector('.gesture-dialog');
-  if (!trigger || !dialog) return;
+  if (!triggers.length || !dialog) return;
   const image = dialog.querySelector('img');
   const scroll = dialog.querySelector('.gesture-dialog-scroll');
   let zoom = 1;
   const applyZoom = () => { image.style.width = `${zoom * 100}%`; };
-  trigger.addEventListener('click', () => { zoom = 1; applyZoom(); dialog.showModal(); scroll.scrollTop = 0; scroll.scrollLeft = 0; });
+  triggers.forEach(trigger => trigger.addEventListener('click', () => {
+    zoom = 1;
+    applyZoom();
+    dialog.showModal();
+    if (image.dataset.fullSrc && image.getAttribute('src') !== image.dataset.fullSrc) {
+      const preview = image.getAttribute('src');
+      image.addEventListener('error', () => { image.src = preview; }, { once: true });
+      image.loading = 'eager';
+      image.src = image.dataset.fullSrc;
+    }
+    scroll.scrollTo(0, 0);
+  }));
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.querySelectorAll('[data-gesture-zoom]').forEach(button => button.addEventListener('click', () => {
     const action = button.dataset.gestureZoom;

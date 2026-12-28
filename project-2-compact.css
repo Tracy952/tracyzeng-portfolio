@@ -1,3 +1,4 @@
+main.qq-brief { --section-inset: clamp(44px, 5.5vw, 72px); }
 .compact-rules .rebuilt-slide{min-height:0;padding-block:88px}
 .compact-rules .question-break{min-height:0;padding-block:88px}
 .compact-rules .question-break h2{font-size:clamp(38px,4.8vw,62px)}
@@ -24,11 +25,6 @@
 .encounter-chapter-art{height:405px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;border-radius:32px 32px 0 0;box-shadow:0 22px 55px #24334d1c;background:#e8eaf0;align-self:end}
 .encounter-chapter-art img{display:block;width:286px;height:auto;box-shadow:0 10px 32px #0002}
 @media(max-width:760px){.encounter-chapter-inner{min-height:0;grid-template-columns:1fr 125px;gap:18px;padding-block:56px}.encounter-chapter-copy h2{font-size:64px}.encounter-chapter-copy p{font-size:20px;margin-bottom:24px}.encounter-chapter-art{height:205px;border-radius:18px 18px 0 0}.encounter-chapter-art img{width:145px}}
-.system-chapter{background:#f7f8fa}
-.system-chapter .encounter-chapter-copy h2{font-size:clamp(48px,6vw,82px);line-height:1.08;max-width:760px}
-.system-chapter-art{background:#e9edf3}
-.system-chapter-art img{width:320px}
-@media(max-width:760px){.system-chapter .encounter-chapter-copy h2{font-size:clamp(36px,7vw,52px)}.system-chapter-art img{width:165px}}
 .mute-result{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:800px;margin:34px 0 18px;padding:24px 0;border-top:1px solid #dcdfe5;border-bottom:1px solid #dcdfe5}
 .mute-result>div{display:flex;flex-direction:column;gap:10px}
 .mute-result span{font-size:14px;color:#6e6e73}
@@ -38,7 +34,7 @@
 .mute-result-source a{text-decoration:underline;text-underline-offset:2px}
 @media(max-width:760px){.mute-result{grid-template-columns:1fr;gap:24px}.mute-result strong{font-size:48px}}
 
-/* Keep the decision and its evidence on the page; supporting screens open in place. */
+/* Supporting evidence sits beside the decision it explains. */
 .qq-brief .qq-section-intro {
   margin: -12px 0 clamp(22px, 3vw, 34px);
   color: #465163;
@@ -58,48 +54,28 @@
   font-size: 13px;
   font-style: normal;
 }
-.qq-brief details.qq-detail {
-  margin: 24px 0 0;
-  border: 0;
-  border-top: 1px solid #dce2ea;
-  background: transparent;
-  border-radius: 0;
-  padding: 0;
+.weekly-samples { max-width: 1050px; margin-top: 28px; }
+.weekly-samples h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
 }
-.qq-brief details.qq-detail + details.qq-detail { margin-top: 0; }
-.qq-detail > summary {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  width: fit-content;
-  max-width: 100%;
-  cursor: pointer;
-  list-style: none;
-  font-size: 15px;
-  font-weight: 600;
-  color: #235a9f;
+.weekly-samples-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
-.qq-detail > summary::-webkit-details-marker { display: none; }
-.qq-detail > summary::before {
-  content: '';
-  flex: none;
-  width: 7px;
-  height: 7px;
-  box-sizing: border-box;
-  border-right: 1.5px solid;
-  border-bottom: 1.5px solid;
-  transform: rotate(-45deg);
+.weekly-samples-grid figure {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #dce2ea;
+  border-radius: 12px;
+  background: white;
 }
-.qq-detail[open] > summary::before { transform: rotate(45deg); }
-.qq-detail > summary:focus-visible { outline: 2px solid #006ccd; outline-offset: 3px; }
-.qq-detail > summary:hover { color: #003d80; }
-.qq-detail-body { padding-block: 12px 22px; }
-.qq-detail .exact-current-flow { max-width: 600px; margin-inline: auto; }
-.qq-detail-body h3 { font-size: 20px; margin: 12px 0 26px; }
-.qq-detail-body .phone-compare + h3 { margin-top: 48px; }
-.qq-detail .first-plan-phones { margin-inline: auto; }
-.qq-detail .online-results-scale { margin: 0; padding: 0; border: 0; }
+.weekly-samples-grid figcaption {
+  margin-bottom: 6px;
+  color: #566170;
+  font-size: 13px;
+}
 .qq-brief .qq-rule-note {
   margin: clamp(28px, 4vw, 44px) 0 0;
   line-height: 1.7;
@@ -108,6 +84,7 @@
 .qq-rule-note strong { margin-inline-end: .8em; }
 @media (max-width: 600px) {
   .qq-brief .qq-section-intro { margin-top: 0; }
+  .weekly-samples-grid { grid-template-columns: 1fr; }
   .qq-brief .qq-rule-note { font-size: 16px; }
 }
 

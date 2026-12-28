@@ -1,56 +1,44 @@
 (() => {
   const section = document.querySelector('#feedback-detail');
-  if (!section) return;
-  const image = section.querySelector('.online-annotated-image');
-  const source = image?.querySelector('.friend-display');
-  const target = image?.querySelector('.online-target');
-  const lens = image?.querySelector('.online-lens-image');
-  const buttons = [...section.querySelectorAll('[data-online-focus]')];
-  if (!source || !target || !lens || buttons.length !== 6) return;
+  const screen = section?.querySelector('.online-annotated-image');
+  const source = screen?.querySelector('.friend-display');
+  const lens = screen?.querySelector('.online-lens');
+  const buttons = [...(section?.querySelectorAll('[data-online-focus]') || [])];
+  const bands = screen?.querySelectorAll('.encounter-band');
+  if (!source || !lens || !buttons.length || bands.length !== buttons.length) return;
 
+  // Enlarge the same anonymized SVG, keeping all nickname masks intact.
   const detail = source.cloneNode(true);
+  detail.removeAttribute('class');
   lens.replaceChildren(detail);
-  // Coordinates come from the original 428 × 926 design export.
-  const areas = [
-    [16, 151, 28, 29],   // online icon
-    [42, 184, 183, 27],  // explanatory line
-    [190, 276, 57, 27],  // settings link
-    [65, 339, 89, 31],   // recent online state
-    [348, 327, 31, 37],  // tap interaction
-    [141, 342, 157, 29]  // friend's recent activity
-  ];
-  let pinned = 0;
-  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-
-  function show(index) {
-    buttons.forEach((button, i) => {
-      button.classList.toggle('is-active', i + 1 === index);
-      button.setAttribute('aria-pressed', String(i + 1 === pinned));
+  let pinned = null;
+  function show(active) {
+    buttons.forEach((button, index) => {
+      button.classList.toggle('is-active', active === button);
+      bands[index].classList.toggle('is-active', active === button);
+      button.setAttribute('aria-pressed', String(pinned === button));
     });
-    image.classList.toggle('is-focused', Boolean(index));
-    if (!index) return;
-    const [x, y, w, h] = areas[index - 1];
-    const naturalW = source.naturalWidth || 428;
-    const naturalH = source.naturalHeight || 926;
-    target.style.left = `${x / naturalW * 100}%`;
-    target.style.top = `${y / naturalH * 100}%`;
-    target.style.width = `${w / naturalW * 100}%`;
-    target.style.height = `${h / naturalH * 100}%`;
-    lens.style.backgroundSize = `${naturalW}px ${naturalH}px`;
-    const centerX = x + w / 2;
-    const centerY = y + h / 2;
-    const offsetX = clamp(lens.clientWidth / 2 - centerX, lens.clientWidth - naturalW, 0);
-    const offsetY = clamp(lens.clientHeight / 2 - centerY, lens.clientHeight - naturalH, 0);
-    detail.style.transform = `translate(${offsetX}px,${offsetY}px)`;
+    if (active) detail.setAttribute('viewBox', active.dataset.onlineFocus);
+    screen.classList.toggle('is-focused', !!active);
   }
 
-  buttons.forEach((button, i) => {
-    const index = i + 1;
-    button.setAttribute('aria-pressed', 'false');
-    button.addEventListener('pointerenter', () => show(index));
+  buttons.forEach(button => {
+    button.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') show(button);
+    });
     button.addEventListener('pointerleave', () => show(pinned));
-    button.addEventListener('focus', () => show(index));
+    button.addEventListener('focus', () => show(button));
     button.addEventListener('blur', () => show(pinned));
-    button.addEventListener('click', () => { pinned = pinned === index ? 0 : index; show(pinned); });
+    button.addEventListener('click', () => {
+      button.focus({ preventScroll: true });
+      pinned = pinned === button ? null : button;
+      show(pinned);
+    });
+    button.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        pinned = null;
+        show(null);
+      }
+    });
   });
 })();
