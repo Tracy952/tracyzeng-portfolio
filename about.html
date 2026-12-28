@@ -7,10 +7,9 @@
   <title>关于我 · Tracy</title>
   <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="about-vivid.css">
 <link rel="stylesheet" href="intro-shell.css"><link rel="stylesheet" href="studio.css?v=reading-1"><link rel="stylesheet" href="vlogs.css?v=8"><link rel="stylesheet" href="reading-nav.css">
-  <link rel="stylesheet" href="assets/about/flight/intro.css">
+  <link rel="stylesheet" href="assets/about/flight/intro.css?v=manual-1">
 </head>
 <body>
-  <script src="assets/about/flight/intro.js"></script>
   <header class="topbar">
     <nav class="shell nav" aria-label="主导航">
       <a class="brand" href="index.html">Tracy / Portfolio</a>
@@ -168,8 +167,10 @@
   </svg>
   <button class="skip-flight" type="button">跳过动画 <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m5 5 5 5-5 5m9-10v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
-<button type="button" id="trip-replay" aria-label="重播旅行开场" title="重播旅行开场" hidden>
+<button type="button" id="trip-replay" aria-label="点我看开场动画" aria-haspopup="dialog" aria-controls="travel-intro" hidden>
+ <span class="flight-hint" aria-live="polite">点我看开场动画</span>
  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M20.7 3.3c-.6-.6-2.2-.2-3.4.9L13.4 8 4 6.5 2.6 8l7.2 3.9-4 4.5-3-.1-.9 1 3.6 1.3 1.2 3.5 1.1-1-.1-2.9 4.5-4 3.8 7.2 1.5-1.5-1.4-9.4 3.7-3.8c1.1-1.2 1.5-2.8.9-3.4Z"/></svg>
 </button>
+<script src="assets/about/flight/intro.js?v=manual-1" defer></script>
 <script src="vlogs.js?v=8" defer></script><script src="about-gallery.js" defer></script><script src="reading-nav.js" defer></script><script src="site-router.js?v=3" defer></script></body>
 </html>
