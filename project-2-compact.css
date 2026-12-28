@@ -1,63 +1,216 @@
-main.qq-brief { --section-inset: clamp(44px, 5.5vw, 72px); }
-.compact-rules .rebuilt-slide{min-height:0;padding-block:88px}
-.compact-rules .question-break{min-height:0;padding-block:88px}
-.compact-rules .question-break h2{font-size:clamp(38px,4.8vw,62px)}
-.compact-rules .rebuilt-final{padding-block:72px}
-.compact-rules .rule-final-principle{max-width:780px;margin:8px 0 32px;color:#6e6e73;font-size:18px;line-height:1.55}
-@media(max-width:760px){.compact-rules .rebuilt-slide{padding-block:60px}.compact-rules .question-break{padding-block:68px}.compact-rules .rule-final-principle{font-size:16px}}
+/* The three QQ cases share one editorial scale. Phone UI keeps its native type. */
+main.qq-brief {
+  --qq-nav-offset: 57px;
+  --qq-case: clamp(32px, 3.9vw, 52px);
+  --qq-section: clamp(26px, 2.9vw, 38px);
+  --qq-subhead: clamp(20px, 1.9vw, 24px);
+  --qq-body: clamp(16px, 1.45vw, 18px);
+  --qq-note: clamp(15px, 1.25vw, 16px);
+  --qq-meta: 14px;
+  --qq-copy: #485467;
+  --qq-muted: #657084;
+  --qq-gap: clamp(28px, 3vw, 40px);
+  --qq-end: clamp(64px, 7vw, 96px);
+  --section-inset: clamp(40px, 4.6vw, 64px);
+}
+main.qq-brief :is(#rules, #daily-evidence, #feedback, #feedback-detail, #system, #system-detail, #gesture-demo) {
+  scroll-margin-top: var(--qq-nav-offset);
+}
+@media (max-width: 800px) {
+  main.qq-brief { --qq-nav-offset: 94px; }
+}
+@media (max-width: 520px) {
+  main.qq-brief { --qq-nav-offset: 86px; }
+}
+@media (max-width: 700px) {
+  main.qq-brief {
+    --qq-case: clamp(26px, 7.8vw, 34px);
+    --qq-section: clamp(21px, 6.2vw, 26px);
+    --qq-subhead: 19px;
+    --qq-meta: 13px;
+  }
+}
 .qq-reader-hero{min-height:calc(100svh - 56px);padding-block:80px;align-items:stretch}
 .qq-reader-hero h1{font-size:clamp(48px,5.6vw,76px);line-height:1.1;margin:20px 0 24px}
 .qq-reader-hero>p{max-width:920px;font-size:clamp(19px,2vw,23px);line-height:1.55;margin:0;color:#6e6e73}
 .qq-case-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;margin-top:46px}
 .qq-case-map a{display:flex;flex-direction:column;align-items:flex-start;gap:11px;min-height:194px;padding:22px;border:1px solid #e0e2e7;border-radius:18px;background:#f8f9fb;color:#1d1d1f;transition:transform .2s,border-color .2s,box-shadow .2s}
 .qq-case-map a:hover{transform:translateY(-3px);border-color:#0071e3;box-shadow:0 12px 30px #15243a15;color:#1d1d1f}
-.qq-case-map a span{color:#0071e3;font-size:12px;font-weight:700}
-.qq-case-map a strong{font-size:24px;line-height:1.2;letter-spacing:-.04em}
-.qq-case-map a small{font-size:14px;line-height:1.5;color:#6e6e73}
-.qq-case-map a b{align-self:stretch;margin-top:auto;padding-top:13px;border-top:1px solid #dfe3e8;color:#0066cc;font-size:13px;font-weight:650}
+.qq-case-map a span{color:#0071e3;font-size:var(--qq-meta);font-weight:700}
+.qq-case-map a strong{font-size:var(--qq-subhead);line-height:1.2;letter-spacing:-.04em}
+.qq-case-map a small{font-size:var(--qq-meta);line-height:1.5;color:#6e6e73}
+.qq-case-map a b{align-self:stretch;margin-top:auto;padding-top:13px;border-top:1px solid #dfe3e8;color:#0066cc;font-size:var(--qq-meta);font-weight:650}
 @media(max-width:760px){.qq-reader-hero{min-height:0;padding-block:72px}.qq-reader-hero h1{font-size:clamp(42px,9vw,60px)}.qq-case-map{grid-template-columns:1fr;margin-top:32px;gap:10px}.qq-case-map a{min-height:0;padding:17px;gap:7px}.qq-case-map a strong{font-size:21px}.qq-case-map a b{margin-top:5px;padding-top:10px}}
-.encounter-chapter{background:#f5f7fb;border-top:1px solid #e5e8ef;scroll-margin-top:56px;overflow:hidden}
-.encounter-chapter-inner{min-height:490px;display:grid;grid-template-columns:1fr 340px;gap:50px;align-items:center}
-.encounter-chapter-copy>span{display:block;color:#0071e3;font-size:14px;font-weight:700;letter-spacing:.04em}
-.encounter-chapter-copy h2{font-size:clamp(72px,10vw,132px);font-weight:700;line-height:1;letter-spacing:-.075em;margin:18px 0 20px}
-.encounter-chapter-copy p{font-size:clamp(22px,2.5vw,30px);line-height:1.45;letter-spacing:-.035em;max-width:640px;margin:0 0 42px}
-.encounter-chapter-copy small{display:block;color:#86868b;font-size:14px}
-.encounter-chapter-art{height:405px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;border-radius:32px 32px 0 0;box-shadow:0 22px 55px #24334d1c;background:#e8eaf0;align-self:end}
-.encounter-chapter-art img{display:block;width:286px;height:auto;box-shadow:0 10px 32px #0002}
-@media(max-width:760px){.encounter-chapter-inner{min-height:0;grid-template-columns:1fr 125px;gap:18px;padding-block:56px}.encounter-chapter-copy h2{font-size:64px}.encounter-chapter-copy p{font-size:20px;margin-bottom:24px}.encounter-chapter-art{height:205px;border-radius:18px 18px 0 0}.encounter-chapter-art img{width:145px}}
-.mute-result{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:800px;margin:34px 0 18px;padding:24px 0;border-top:1px solid #dcdfe5;border-bottom:1px solid #dcdfe5}
-.mute-result>div{display:flex;flex-direction:column;gap:10px}
-.mute-result span{font-size:14px;color:#6e6e73}
-.mute-result strong{font-size:clamp(38px,5vw,64px);line-height:1;letter-spacing:-.06em;color:#0071e3}
-.rebuilt-final .mute-result-conclusion{max-width:790px;font-size:18px;margin:0 0 16px}
-.rebuilt-final .mute-result-source{display:block;max-width:790px;color:#86868b;font-size:12px;line-height:1.6}
-.mute-result-source a{text-decoration:underline;text-underline-offset:2px}
-@media(max-width:760px){.mute-result{grid-template-columns:1fr;gap:24px}.mute-result strong{font-size:48px}}
 
-/* Supporting evidence sits beside the decision it explains. */
-.qq-brief .qq-section-intro {
-  margin: -12px 0 clamp(22px, 3vw, 34px);
-  color: #465163;
-  font-size: clamp(16px, 1.6vw, 20px);
-  line-height: 1.72;
+/* Chapter changes use a full-width cover. Inside a chapter the page stays white. */
+.qq-case-cover {
+  background: #f2f6fc;
+  border-block: 1px solid var(--edge);
+  overflow: hidden;
 }
-.qq-brief .qq-user-quote {
-  margin: 28px 0;
-  padding-inline-start: 16px;
-  border-inline-start: 3px solid #c2d8fa;
+.qq-cover-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32%;
+  gap: 5%;
+  align-items: center;
+  min-height: clamp(380px, 35vw, 460px);
 }
-.qq-user-quote p { margin: 0; }
-.qq-user-quote cite {
+.qq-cover-info { min-width: 0; padding-block: var(--section-inset); }
+.qq-cover-heading > span, .qq-case-map a span {
+  color: var(--accent);
+  font-size: var(--qq-meta);
+  line-height: 1.5;
+  font-weight: 650;
+  letter-spacing: .035em;
+}
+.qq-cover-heading h2 {
+  font-size: var(--qq-case);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.045em;
+  margin: 14px 0;
+}
+.qq-cover-heading h2 span, .qq-cover-heading p span, .qq-case-heading > span { display: inline-block; }
+.qq-cover-heading p, .qq-outcome p {
+  font-size: var(--qq-body);
+  line-height: 1.7;
+  color: var(--qq-copy);
+  margin: 0;
+}
+.qq-outcome {
+  margin-top: var(--qq-gap);
+  padding-top: 18px;
+  border-top: 1px solid #d3ddeb;
+  max-width: 480px;
+}
+.qq-outcome h3 {
+  margin: 0 0 12px;
+  font-size: var(--qq-meta);
+  font-weight: 600;
+  color: var(--qq-muted);
+  line-height: 1.5;
+}
+.qq-outcome strong { color: var(--ink); font-weight: 600; }
+.qq-metrics {
+  margin: 0;
+  display: grid;
+  grid-template-columns: .96fr 1.04fr;
+  gap: 12px;
+}
+.qq-metrics > div { display: flex; flex-direction: column; gap: 6px; }
+.qq-metrics dt { font-size: var(--qq-note); line-height: 1.5; color: var(--qq-copy); }
+.qq-metrics dd {
+  order: -1;
+  margin: 0;
+  white-space: nowrap;
+  font-size: clamp(32px, 3.25vw, 44px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -.04em;
+  color: var(--accent);
+}
+.mute-result-source {
+  margin-top: 14px;
+  color: var(--qq-muted);
   display: block;
-  margin-top: 8px;
-  color: #566170;
-  font-size: 13px;
-  font-style: normal;
+  font-size: var(--qq-meta);
+  line-height: 1.5;
+}
+.mute-result-source a { text-decoration: underline; text-underline-offset: 3px; }
+.qq-cover-phone {
+  align-self: end;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: clamp(320px, 30vw, 394px);
+  padding-top: 10px;
+}
+.qq-cover-phone :is(.friend-display, img.handset) {
+  width: min(92%, 272px);
+  height: auto;
+  flex: none;
+}
+.qq-cover-layout .system-chapter-art { width: min(100%, 308px); margin-block: 38px; }
+@media (max-width: 700px) {
+  .qq-cover-layout {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) min(32vw, 165px);
+    gap: 0 16px;
+    padding-block: 36px;
+  }
+  .qq-cover-info { display: contents; }
+  .qq-cover-heading { padding-block: 4px 18px; }
+  .qq-cover-heading h2 { margin-block: 10px; }
+  .qq-cover-phone, .qq-cover-layout .system-chapter-art { grid-area: 1 / 2; }
+  .qq-cover-phone { height: min(52vw, 255px); overflow: hidden; }
+  .qq-cover-layout .system-chapter-art { margin-block: 0 16px; border-radius: 10px; }
+  .qq-cover-layout .system-chapter-art > span { font-size: 12px; padding: 9px 6%; }
+  .qq-cover-layout .system-chapter-art svg { width: 14px; }
+  .qq-outcome { grid-column: 1 / -1; max-width: none; margin: 0; }
+  .qq-metrics dd { font-size: clamp(26px, 7.8vw, 34px); }
+  .qq-metrics dt { font-size: var(--qq-meta); }
+}
+@media (max-width: 369px) {
+  .qq-cover-layout { column-gap: 10px; grid-template-columns: minmax(0, 1fr) 30vw; }
+  .qq-cover-heading h2 { font-size: 7.4vw; }
+  .qq-cover-heading p span { display: inline; }
+  .qq-cover-layout .system-chapter-art svg { display: none; }
+}
+
+/* Section headings, small labels and supporting copy. */
+.qq-brief .slide-kicker, .online-one-heading > span, #system-detail .direction-head > span, .gesture-steps span {
+  display: block;
+  margin: 0 0 10px;
+  font-size: var(--qq-meta);
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--qq-muted);
+  letter-spacing: .02em;
+}
+.qq-brief .qq-case-heading {
+  font-size: var(--qq-section);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -.035em;
+  margin: 0 0 14px;
+}
+.qq-brief :is(.qq-section-intro, .online-one-heading p, .gesture-steps p) {
+  font-size: var(--qq-body);
+  line-height: 1.7;
+  margin: 0;
+  color: var(--qq-copy);
+}
+.qq-brief :is(.mute-legacy-ui, .mute-comparison, .gesture-examples) h4,
+.qq-brief .gesture-card-copy strong {
+  font-size: var(--qq-subhead);
+  font-weight: 650;
+  letter-spacing: -.02em;
+  line-height: 1.35;
+}
+.qq-brief .compact-rules .rebuilt-slide {
+  min-height: 0;
+  background: white;
+  border: none;
+}
+main.qq-brief .rebuilt-slide + .rebuilt-slide { padding-top: 0; }
+.qq-brief .rebuilt-slide + .rebuilt-slide > .rebuilt-inner {
+  border-top: 1px solid var(--edge);
+  padding-top: var(--section-inset);
+}
+main.qq-brief .rebuilt-slide:last-child, main.qq-brief #feedback-detail, main.qq-brief #system-detail {
+  padding-bottom: var(--qq-end);
+}
+.qq-brief .large-data-figure { margin-block: var(--qq-gap) 0; }
+.qq-brief .large-data-figure figcaption, .qq-brief .exact-current-flow figcaption,
+.qq-brief .weekly-samples-grid figcaption {
+  color: var(--qq-muted);
+  font-size: var(--qq-meta);
+  line-height: 1.55;
 }
 .weekly-samples { max-width: 1050px; margin-top: 28px; }
-.weekly-samples h3 {
+.weekly-samples h4 {
   margin: 0 0 12px;
-  font-size: 17px;
+  font-size: var(--qq-note);
 }
 .weekly-samples-grid {
   display: grid;
@@ -76,16 +229,8 @@ main.qq-brief { --section-inset: clamp(44px, 5.5vw, 72px); }
   color: #566170;
   font-size: 13px;
 }
-.qq-brief .qq-rule-note {
-  margin: clamp(28px, 4vw, 44px) 0 0;
-  line-height: 1.7;
-  font-size: 17px;
-}
-.qq-rule-note strong { margin-inline-end: .8em; }
 @media (max-width: 600px) {
-  .qq-brief .qq-section-intro { margin-top: 0; }
   .weekly-samples-grid { grid-template-columns: 1fr; }
-  .qq-brief .qq-rule-note { font-size: 16px; }
 }
 
 /* Each annotation is anchored to a row within its own phone screen. */
@@ -94,10 +239,10 @@ main.qq-brief { --section-inset: clamp(44px, 5.5vw, 72px); }
   padding-block: clamp(28px, 4vw, 54px);
   border-top: 1px solid #dce2ea;
 }
-.mute-comparison h3 {
+.mute-comparison:first-of-type { margin-top: var(--qq-gap); }
+.mute-comparison:last-child { padding-bottom: 0; }
+.mute-comparison h4 {
   margin: 0 0 clamp(36px, 4vw, 52px);
-  font-size: clamp(21px, 2.4vw, 32px);
-  line-height: 1.3;
 }
 .mute-pair {
   --phone: clamp(148px, 21cqi, 230px);
@@ -138,7 +283,7 @@ main.qq-brief { --section-inset: clamp(44px, 5.5vw, 72px); }
   position: absolute;
   bottom: calc(100% + 6px);
   right: 0;
-  font-size: 15px;
+  font-size: var(--qq-note);
   font-weight: 650;
 }
 .mute-after .mute-label { right: auto; left: 0; }
@@ -167,7 +312,7 @@ main.qq-brief { --section-inset: clamp(44px, 5.5vw, 72px); }
   transform: translateY(-.8em);
   text-align: right;
   color: var(--ink);
-  font-size: clamp(15px, 1.7cqi, 20px);
+  font-size: var(--qq-body);
   line-height: 1.5;
   font-weight: 600;
 }
