@@ -30,13 +30,16 @@
     moveTrack(event.key === 'ArrowLeft' ? -1 : 1);
   });
 
-  track.onclick = event => {
+  function enlarge(event) {
     const img = event.target.closest('button')?.querySelector('img');
     if (!img) return;
+    picture.classList.toggle('handset', img.classList.contains('handset'));
     picture.src = img.src;
     picture.alt = img.alt;
     viewer.showModal();
-  };
+  }
+  track.addEventListener('click', enlarge);
+  document.querySelector('.menu-original')?.addEventListener('click', enlarge);
   viewer.onclick = () => viewer.close();
 
 })();

@@ -3,20 +3,19 @@
   if (!demo || demo.dataset.ready) return;
   demo.dataset.ready = 'true';
 
-  // Coordinates in the 428 × 926 Figma frames. Each numbered chapter can span multiple frames.
+  // Each chapter links to its first frame in the 428 × 926 Figma sequence.
   const preview = { screen: 'preview', enter: 'photo-open', target: [78, 864], label: '从图片预览进入 AI 编辑' };
   const edit = { screen: 'edit', enter: 'present', target: [61, 769], label: '选择换风格' };
   const processing = { screen: 'processing', label: '生成中，保留原画布与工具', duration: 1450 };
   const save = { screen: 'result', target: [397, 71], label: '确认并保存新图' };
   const routes = {
     new: {
-      heading: '第一次设头像，从一句话开始',
+      heading: '没有照片，也能设置头像',
       chapters: [
-        [0, '从个人资料页进入 AI Avatar'],
-        [1, '输入描述生成头像，也可以添加参考图'],
-        [4, '点「✓」直接使用新头像，回到资料页']
+        [0, '在资料页点 AI Avatar'],
+        [1, '用文字或参考图生成头像'],
+        [4, '填回新头像，继续完善资料']
       ],
-      decision: '我把 AI 生图和相册选图并列。即使手边没有合适的照片，用户也能继续完善资料。',
       steps: [
         { screen: 'profile', target: [289, 299, 148], label: '在个人资料页点 AI Avatar' },
         { screen: 'empty', enter: 'present', target: [149, 548], label: '从灵感词、文字或参考图开始' },
@@ -27,13 +26,12 @@
       ]
     },
     existing: {
-      heading: '更换头像前，先看圆形裁切效果',
+      heading: '确认更换前，保留原头像',
       chapters: [
-        [0, '从头像裁切页或查看页进入 AI 画笔'],
-        [1, '在圆形预览里换风格或背景，点「✓」保存候选图'],
-        [4, '点 Apply 确认更换，回到个人资料页']
+        [0, '在头像裁切页打开 AI 画笔'],
+        [1, '换风格，预览圆形裁切效果'],
+        [4, '点 Apply 更换，返回资料页']
       ],
-      decision: '我把保存和替换分成两步。用户可以先看裁切效果，确认前仍保留原头像。',
       steps: [
         { screen: 'crop', target: [61, 863], label: '在裁切页点 AI 画笔' },
         { screen: 'avatar-tools', enter: 'present', target: [91, 780], label: '在圆形画布里编辑' },
@@ -44,13 +42,12 @@
       ]
     },
     sticker: {
-      heading: '把一张竖图做成方形表情',
+      heading: '用完整原图生成方形表情',
       chapters: [
-        [0, '从表情面板开始创作，输入文字或添加参考图'],
-        [2, '保留整张参考图，选好风格后生成方形表情'],
-        [4, '点「✓」回到表情预览，直接发送或继续编辑']
+        [0, '打开表情面板'],
+        [2, '输入描述或用整张参考图生成'],
+        [4, '回到预览，发送或继续编辑']
       ],
-      decision: '表情可能用到照片边缘的人或物。我保留整张参考图，生成后再填满方形画布。',
       steps: [
         { screen: 'add-sticker', target: [214, 292], label: '点「＋」添加参考图' },
         { screen: 'photo-library', enter: 'sheet-up', target: [71, 651, 135, 136], label: '从最近照片中选一张天空照片' },
@@ -61,13 +58,12 @@
       ]
     },
     chat: {
-      heading: '先保存新图，再决定发不发',
+      heading: '原消息保留，新图另发',
       chapters: [
-        [0, '在聊天里点开照片，从预览页进入 AI 画笔'],
-        [2, '保留原图比例，换风格后点「✓」保存新图'],
-        [5, '预览满意后点 Send，作为新消息发回原会话']
+        [0, '点开聊天里的照片'],
+        [2, '用 AI 画笔换风格，保存新图'],
+        [5, '点 Send，发回原会话']
       ],
-      decision: '我保留了图片和原会话的关联。用户可以先看效果，想发送时也不用重新找图、选人。',
       steps: [
         { screen: 'conversation', target: [284, 344], label: '点开会话里的照片' },
         preview, edit, processing, save,
@@ -76,13 +72,12 @@
       ]
     },
     picker: {
-      heading: '改一张照片，保留整组选图',
+      heading: '只改一张，其余照片仍选中',
       chapters: [
-        [0, '在多选预览里，点当前照片的 AI 画笔'],
-        [1, '编辑这张照片，点「✓」确认'],
-        [4, '回到多选预览，继续选图或整组发送']
+        [0, '在多选预览里选一张照片'],
+        [1, '用 AI 画笔换风格'],
+        [4, '回到多选页，继续选图或发送']
       ],
-      decision: '我让新图回到原来的位置，保留其余照片的顺序和选中状态，用户无需重新选图。',
       steps: [
         { screen: 'picker', target: [60, 864], label: '从多选预览进入 AI 画笔' },
         edit, processing, { ...save, label: '点「✓」更新当前图片' },
@@ -90,13 +85,12 @@
       ]
     },
     assistant: {
-      heading: '替换附件，保留写好的问题',
+      heading: '只换附件，保留提问草稿',
       chapters: [
-        [0, '点开提问框里的附件，从图片预览进入 AI 画笔'],
-        [2, '编辑后点「✓」保存，预览新的配图'],
-        [5, '点 Done 替换附件，回到提问草稿']
+        [0, '点开提问框里的图片附件'],
+        [2, '用 AI 画笔编辑，预览新图'],
+        [5, '点 Done，回到草稿继续写']
       ],
-      decision: '改图时，问题可能已经写了一半。我让新图只替换附件，保留文字，方便用户接着写。',
       steps: [
         { screen: 'draft', target: [60, 412], label: '点开提问框里的附件' },
         preview, edit, processing, save,
@@ -116,7 +110,7 @@
   const play = guide.querySelector('.flow-play');
   const prev = guide.querySelector('.flow-previous');
   const next = guide.querySelector('.flow-next');
-  const mode = guide.querySelector('.image-mode');
+  const stages = ['入口', '操作', '确认后'];
   const navigation = demo.querySelector('.image-navigation');
   const avatarOptions = navigation.querySelector('.image-avatar-options');
   const cancelPicker = device.querySelector('.image-cancel-picker');
@@ -252,7 +246,6 @@
     clearClock();
     const running = playing && visible && !document.hidden;
     demo.classList.toggle('is-running', running);
-    mode.textContent = playing ? '自动循环演示' : '分步演示';
     play.textContent = playing ? '暂停演示' : next.disabled ? '重新播放' : index === 0 ? '播放演示' : '继续播放';
     if (!running) return;
     const step = route.steps[index];
@@ -307,14 +300,15 @@
       button.setAttribute('aria-pressed', button.dataset.avatarPath === avatarPath);
     }
     if (visible) loadRouteImages();
-    guide.querySelector('h4').textContent = route.heading;
-    guide.querySelector('.image-decision').textContent = route.decision;
-    list.replaceChildren(...route.chapters.map(([start, title]) => {
+    guide.querySelector('h3').textContent = route.heading;
+    list.replaceChildren(...route.chapters.map(([start, title], i) => {
       const item = document.createElement('li');
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.start = start;
-      button.textContent = title;
+      const label = document.createElement('span');
+      label.textContent = stages[i];
+      button.append(label, title);
       item.append(button);
       return item;
     }));
@@ -371,5 +365,5 @@
     visibility.disconnect();
     lifetime.abort();
   }, {once:true});
-  choose('new');
+  choose('chat');
 })();

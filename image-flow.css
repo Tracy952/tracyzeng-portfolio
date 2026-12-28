@@ -292,36 +292,81 @@
 .image-viewport .chat-avatar { border-radius: 50%; width: 32px; height: 32px }
 .chat-nav small { font-size: 12px; color: #a3a4a7; line-height: 14px; gap: 2px }
 
-.image-guide { min-width: 0 }
-.image-case .image-guide h4 {
-  font-size: clamp(26px, 3vw, 36px);
-  line-height: 1.2;
-  letter-spacing: -.04em;
-  margin: 12px 0 18px;
+.image-guide { min-width: 0; width: min(100%, 31rem); }
+#image-story h3 {
+  font-size: clamp(21px, 2.55cqw, 30px);
+  line-height: 1.35;
+  letter-spacing: -.035em;
+  margin: 0 0 16px;
 }
-.image-guide li { position: relative; align-items: baseline }
-.image-guide li button { flex: 1; text-align: left; line-height: inherit }
-.image-guide li button::after { content: ""; position: absolute; inset: 0 }
-.image-guide li button[aria-current] { color: var(--ink); font-weight: 600 }
-.image-controls { display: flex; align-items: center; gap: 6px; color: var(--accent) }
-.image-controls button { min-width: 36px; height: 38px; font-size: 19px }
-.image-controls button:disabled { color: #aeb8c6; cursor: default }
-.image-controls .flow-play {
-  font-size: 15px; font-weight: 600; height: 36px;
-  border-bottom: 1px solid currentColor;
+.image-guide ol { list-style: none; margin: 0; padding: 0; }
+.image-guide li { position: relative; }
+.image-guide li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  height: 100%;
+  width: 1px;
+  background: #d4dae5;
 }
-.image-controls .flow-play { margin-right: 10px }
-#image-case .extra-input-note { font-size: 16px; color: #606573; margin-top: 32px; padding: 22px 24px; border-radius: 16px; background: #f5f5f7; line-height: 1.65 }
-@container (max-width: 760px) {
-  .image-demo { grid-template-columns: minmax(0, 1fr); gap: 20px }
-  .image-demo .extra-input-phone {
-    width: min(62cqw, 22svh, 290px); min-width: min(168px, 100%);
-    margin: auto; padding: 4px; border-radius: 13% / 6.2%;
+.image-guide li button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 15px 3.1em minmax(0,1fr);
+  gap: .75em;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding-block: 8px;
+  font-size: clamp(15px, 1.5cqw, 17px);
+  text-align: left;
+  line-height: 1.5;
+  color: #495366;
+}
+.image-guide li button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  justify-self: center;
+  border-radius: 50%;
+  background: #bac3d2;
+  box-shadow: 0 0 0 4px #f6f7f9;
+}
+.image-guide li button span { font-size: .87em; color: #616b7e; }
+.image-guide li button[aria-current] { color: var(--ink); font-weight: 600; }
+.image-guide li button[aria-current] span { color: var(--accent); }
+.image-guide li button[aria-current]::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px #dce8fc;
+}
+@media (hover: hover) {
+  .image-guide li button:hover, .image-controls button:enabled:hover { color: var(--accent); }
+}
+.image-controls { display: flex; gap: 6px; align-items: center; color: var(--accent); margin-top: 18px; }
+.image-controls button { min-width: 42px; height: 42px; font-size: 19px; }
+.image-controls button:disabled { color: #aeb8c6; cursor: default; }
+.image-controls .flow-play { font-size: 15px; font-weight: 600; margin-right: 14px; }
+.image-controls button:not(.flow-play) { background: white; border: 1px solid #e0e4eb; border-radius: 50%; }
+
+@container (min-width: 740px) {
+  #image-demo {
+    grid-template-columns: 44% minmax(0,1fr);
+    column-gap: clamp(32px, 5cqw, 64px);
   }
-  .image-case .image-guide h4 { font-size: clamp(20px, 5.7cqw, 26px); margin: 8px 0 12px }
-  .image-guide li { padding-block: 10px; font-size: 14px; gap: 8px }
-  .image-guide p { font-size: 14px; margin-block: 14px }
-  .image-controls { gap: 2px }
-  .image-controls .flow-play { font-size: 14px }
-  #image-case .extra-input-note { padding: 16px; font-size: 15px }
+  #image-demo .extra-input-phone { justify-self: center; }
+}
+@container (max-width: 650px) {
+  #image-demo {
+    --demo-phone-width: min(60cqw, 22svh, 218px);
+    grid-template-columns: minmax(0,1fr);
+    row-gap: 12px;
+  }
+  #image-demo .extra-input-phone { margin-inline: auto; padding: 4px; border-radius: 13% / 6.2%; }
+  #image-story { display: contents; }
+  #image-story h3 { grid-row: 2; font-size: clamp(18px, 5.7cqw, 22px); margin: 0; text-align: center; }
+  #image-story ol { width: min(100%, 345px); margin: auto; }
+  .image-guide li button { min-height: 42px; padding-block: 6px; font-size: 14px; gap: 8px; }
+  .image-controls { justify-content: center; gap: 10px; margin-top: 0; }
+  .image-controls .flow-play { font-size: 14px; }
 }
