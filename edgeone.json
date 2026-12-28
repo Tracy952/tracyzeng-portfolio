@@ -1,0 +1,4 @@
+{
+  "buildCommand": "sh .github/build-edgeone.sh",
+  "outputDirectory": "./public"
+}
