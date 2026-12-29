@@ -24,6 +24,9 @@
   let renderedFile = fileFor(location);
   if (!renderedFile) return;
   let navigationId = 0;
+  let navigating = false;
+  let checking = false;
+  const version = document.head.querySelector('meta[name="portfolio-version"]');
   let entry = history.state?.portfolioEntry ?? 0;
   let activeStyles = [...document.head.querySelectorAll('link[rel="stylesheet"]')];
   const positions = new Map();
@@ -63,11 +66,18 @@
     }
   }
 
-  async function show(file, hash, previousEntry, id) {
-    const response = await fetch(new URL(file, siteBase));
+  async function show(file, hash, previousEntry, id, refresh = false) {
+    // Direct visits and in-site navigation must revalidate the same URL.
+    const response = await fetch(pathFor(file), { cache: 'no-cache' });
     if (!response.ok) throw new Error(`Page unavailable: ${file}`);
-    const next = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const html = await response.text();
     if (id !== navigationId) return;
+    // Avoid parsing or initiating any resource loads when the version is unchanged.
+    if (refresh && html.includes(`<meta name="portfolio-version" content="${version.content}">`)) return;
+    const next = new DOMParser().parseFromString(html, 'text/html');
+    const nextVersion = next.head.querySelector('meta[name="portfolio-version"]')?.content;
+    if (refresh && (!nextVersion || nextVersion === version.content || document.hidden)) return;
+    if (!next.querySelector('main')) throw new Error('Missing page content');
 
     // Keep the current page's layout intact until the new styles and content are ready.
     const styles = [...next.head.querySelectorAll('link[rel="stylesheet"]')].map(link => {
@@ -87,7 +97,7 @@
       styles.forEach(link => link.remove());
       throw error;
     }
-    if (id !== navigationId) {
+    if (id !== navigationId || (refresh && document.hidden)) {
       styles.forEach(link => link.remove());
       return;
     }
@@ -103,6 +113,7 @@
     document.body.replaceChildren(...next.body.childNodes);
     positionPage(file, hash, previousEntry);
     document.title = next.title;
+    if (version && nextVersion) version.content = nextVersion;
     normalizeLinks();
 
     // Loading a slow demo must never move a visitor who has already started reading.
@@ -127,17 +138,40 @@
 
   function navigate(file, hash, previousEntry) {
     const id = ++navigationId;
-    if (file === renderedFile) {
+    navigating = file !== renderedFile;
+    if (!navigating) {
       positions.set(entry, window.scrollY);
       positionPage(file, hash, previousEntry, previousEntry == null);
+      if (!hash && previousEntry == null) checkForUpdate();
       return;
     }
     show(file, hash, previousEntry, id).catch(() => {
       if (id !== navigationId) return;
       if (previousEntry != null) location.reload();
       else location.assign(pathFor(file) + hash);
+    }).finally(() => {
+      if (id === navigationId) navigating = false;
     });
   }
+
+  // Reuse the existing history entry and reading position on a real update.
+  // A failed network check must leave the current page usable.
+  async function checkForUpdate() {
+    if (!version || document.hidden || navigating || checking) return;
+    checking = true;
+    try {
+      await show(renderedFile, location.hash, entry, navigationId, true);
+    } catch {
+      // Retry on the next visit, including after coming back online.
+    } finally {
+      checking = false;
+    }
+  }
+  document.addEventListener('visibilitychange', checkForUpdate);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) checkForUpdate();
+  });
+  window.addEventListener('online', checkForUpdate);
 
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href]');

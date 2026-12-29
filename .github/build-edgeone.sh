@@ -4,10 +4,11 @@ set -eu
 mkdir -p public
 cp ./*.html ./*.css ./*.js favicon.ico apple-touch-icon.png public/
 cp -R assets demos public/
+node .github/version-assets.cjs public
 
 publish_route() {
     mkdir -p "public/$1"
-    sed 's|<head>|<head><base href="../">|' "$2" > "public/$1/index.html"
+    sed 's|<head>|<head><base href="../">|' "public/$2" > "public/$1/index.html"
 }
 
 publish_route overseas-social project-1.html

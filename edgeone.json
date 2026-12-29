@@ -1,4 +1,12 @@
 {
   "buildCommand": "sh .github/build-edgeone.sh",
-  "outputDirectory": "./public"
+  "outputDirectory": "./public",
+  "headers": [
+    {"source": "/*.html", "headers": [{"key": "Cache-Control", "value": "public, no-cache, max-age=0, must-revalidate"}]},
+    {"source": "/", "headers": [{"key": "Cache-Control", "value": "public, no-cache, max-age=0, must-revalidate"}]},
+    {"source": "/overseas-social/", "headers": [{"key": "Cache-Control", "value": "public, no-cache, max-age=0, must-revalidate"}]},
+    {"source": "/qq-basics/", "headers": [{"key": "Cache-Control", "value": "public, no-cache, max-age=0, must-revalidate"}]},
+    {"source": "/ai-workflow/", "headers": [{"key": "Cache-Control", "value": "public, no-cache, max-age=0, must-revalidate"}]},
+    {"source": "/about/", "headers": [{"key": "Cache-Control", "value": "public, no-cache, max-age=0, must-revalidate"}]}
+  ]
 }
