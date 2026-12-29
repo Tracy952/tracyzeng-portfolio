@@ -11,7 +11,7 @@ main.qq-brief {
   --qq-muted: #657084;
   --qq-gap: clamp(28px, 3vw, 40px);
   --qq-end: clamp(64px, 7vw, 96px);
-  --section-inset: clamp(40px, 4.6vw, 64px);
+  --section-inset: clamp(44px, 5.5vw, 72px);
 }
 main.qq-brief :is(#rules, #daily-evidence, #feedback, #feedback-detail, #system, #system-detail, #gesture-demo) {
   scroll-margin-top: var(--qq-nav-offset);
