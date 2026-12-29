@@ -1,0 +1,75 @@
+/* A common closing section for the three project pages. */
+#reflection.qq-reflection {
+  padding-block: var(--section-inset);
+  border-top: 1px solid var(--edge);
+  scroll-margin-top: var(--qq-nav-offset);
+}
+#reflection > .eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+#reflection-title {
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.28;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  margin: 10px 0 0;
+}
+#reflection-title span { display: inline-block; }
+.reflection-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px clamp(32px, 5vw, 72px);
+  margin-top: clamp(24px, 2.4vw, 36px);
+}
+.reflection-columns h3 {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--edge);
+  font-size: clamp(20px, 1.85vw, 24px);
+  line-height: 1.4;
+  letter-spacing: -.02em;
+}
+.reflection-columns ol {
+  display: grid;
+  row-gap: 20px;
+  padding-left: 1.85em;
+  margin: 18px 0 0;
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.5;
+  list-style: decimal-leading-zero;
+}
+.reflection-columns li::marker {
+  content: counter(list-item, decimal-leading-zero) " ";
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.reflection-columns strong { display: block; font-weight: 650; text-wrap: pretty; }
+.reflection-columns li p {
+  margin: 4px 0 0;
+  color: #414955;
+  font-size: clamp(15px, 1.22vw, 17px);
+  line-height: 1.65;
+  letter-spacing: -.012em;
+}
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 821px) {
+    .reflection-columns > section, .reflection-columns ol {
+      display: grid;
+      grid-template-rows: subgrid;
+    }
+    .reflection-columns > section { grid-row: span 3; }
+    .reflection-columns ol { grid-row: span 2; margin-top: 0; }
+  }
+}
+@media (max-width: 820px) {
+  #reflection.ai-reflection { scroll-margin-top: 96px; }
+  #reflection-title { font-size: clamp(22px, 6.2vw, 28px); }
+  .reflection-columns { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .reflection-columns h3 { font-size: 19px; padding-bottom: 9px; }
+  .reflection-columns ol { margin-top: 14px; row-gap: 15px; }
+}
